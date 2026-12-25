@@ -56,11 +56,16 @@ void main(){
   // Species cone mapping (identity matrix when color effect is not simulated)
   lin = uConeMatrix * lin;
   lin = clamp(lin, 0.0, 1.5);
-  // Low-light: brightness + grain (identity/zero when not simulated)
+  // Low-light: physically motivated shadow-only boost & shot noise.
+  // Bright sunlit highlights stay clean (never clipped or covered in fake TV static);
+  // dim-light sensitivity and quantum shot noise emerge naturally in dark regions.
   float luma = dot(lin, vec3(0.2126, 0.7152, 0.0722));
-  lin *= uBrightness;
+  float cl = clamp(luma, 0.0, 1.0);
+  float effBright = mix(uBrightness, 1.0, cl * cl * 0.85);
+  lin *= effBright;
   float n = hash(floor(gl_FragCoord.xy) + floor(uTime * 24.0));
-  float grain = (n - 0.5) * uNoise * 0.35 * (1.0 - clamp(luma, 0.0, 1.0) * 0.6);
+  float shadowMask = pow(1.0 - cl, 2.5);
+  float grain = (n - 0.5) * uNoise * 0.30 * shadowMask;
   lin = clamp(lin + grain, 0.0, 1.5);
   fragColor = vec4(toSrgb(lin), 1.0);
 }`;
@@ -419,11 +424,15 @@ export class CpuVisionRenderer implements VisionRendererLike {
       const gLin = m10 * lr + m11 * lg + m12 * lb;
       const bLin = m20 * lr + m21 * lg + m22 * lb;
       const luma = 0.2126 * rLin + 0.7152 * gLin + 0.0722 * bLin;
-      let r = rLin * opts.brightness;
-      let g = gLin * opts.brightness;
-      let b = bLin * opts.brightness;
+      // Match shader: shadow-weighted brightness boost and shot noise (clean daylight highlights)
+      const cl = Math.min(1, Math.max(0, luma));
+      const effBright = opts.brightness + (1 - opts.brightness) * (cl * cl * 0.85);
+      let r = rLin * effBright;
+      let g = gLin * effBright;
+      let b = bLin * effBright;
       if (noiseAmp > 0) {
-        const grain = (Math.random() - 0.5) * noiseAmp * (1 - Math.min(1, Math.max(0, luma)) * 0.6);
+        const shadowMask = Math.pow(1 - cl, 2.5);
+        const grain = (Math.random() - 0.5) * (opts.noise * 0.30) * shadowMask;
         r += grain; g += grain; b += grain;
       }
       // LUT spans linear 0..1 at 1024 steps — index it in that domain
