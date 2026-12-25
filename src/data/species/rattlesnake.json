@@ -1,0 +1,70 @@
+{
+  "id": "rattlesnake",
+  "name": "Rattlesnake",
+  "scientificName": "Crotalus atrox",
+  "category": "reptile",
+  "summary": "Rattlesnakes have poor color vision but can detect infrared heat with pit organs on their face. Their normal vision is blurry, with a thermal overlay that warm bodies stand out against.",
+  "cones": [
+    {
+      "peakNm": 360,
+      "relativeSensitivity": 1,
+      "label": "Short (SWS1)"
+    },
+    {
+      "peakNm": 550,
+      "relativeSensitivity": 1,
+      "label": "Long (LWS)"
+    }
+  ],
+  "acuity": {
+    "value": 5,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Crotalus atrox"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Crotalus atrox"
+  },
+  "lowLight": {
+    "brightness": 0.75,
+    "noise": 0.3,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Advanced-snake relatives (dichromatic SWS1+LWS opsins, e.g. Davies et al. 2009); Crotalus peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Crotalus atrox"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Properties of an infra‐red receptor",
+      "authors": [
+        "Bullock",
+        "Diecke"
+      ],
+      "year": 1956,
+      "doi": "10.1113/jphysiol.1956.sp005624",
+      "measurementMethod": "Pit-organ electrophysiology (infrared receptor — NOT cone data)",
+      "speciesTested": [
+        "Crotalus atrox"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

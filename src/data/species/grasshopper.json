@@ -1,0 +1,60 @@
+{
+  "id": "grasshopper",
+  "name": "Desert Locust",
+  "scientificName": "Schistocerca gregaria",
+  "category": "insect",
+  "summary": "Locusts have compound eyes with excellent motion detection for avoiding predators. Their vision is adapted for bright daylight conditions with strong contrast sensitivity.",
+  "cones": [
+    {
+      "peakNm": 340,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 430,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 520,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 1,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Schistocerca gregaria"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Schistocerca gregaria"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Schistocerca gregaria"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

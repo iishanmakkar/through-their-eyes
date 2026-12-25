@@ -1,0 +1,81 @@
+{
+  "id": "veiled-chameleon",
+  "name": "Veiled Chameleon",
+  "scientificName": "Chamaeleo calyptratus",
+  "category": "reptile",
+  "summary": "Chameleons have independently moving eyes with a wide field of view. They can see ultraviolet light and have excellent color vision used for social signaling and hunting.",
+  "cones": [
+    {
+      "peakNm": 360,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 440,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 496,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 580,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 20,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Chamaeleo calyptratus"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "INFERRED",
+    "sourceSpecies": "Chamaeleo relatives; turret eyes move independently so instantaneous field is smaller"
+  },
+  "lowLight": {
+    "brightness": 0.8,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Anolis spp."
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Chamaeleo calyptratus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Ultraviolet vision in lizards",
+      "authors": [
+        "Fleishman",
+        "Loew",
+        "Leal"
+      ],
+      "year": 1993,
+      "doi": "10.1038/365397a0",
+      "measurementMethod": "Behavioral/visual modeling in Anolis (not Chamaeleo)",
+      "speciesTested": [
+        "Anolis spp."
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

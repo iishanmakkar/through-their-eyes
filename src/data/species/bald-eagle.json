@@ -1,0 +1,65 @@
+{
+  "id": "bald-eagle",
+  "name": "Bald Eagle",
+  "scientificName": "Haliaeetus leucocephalus",
+  "category": "bird",
+  "summary": "Eagles have among the sharpest vision in the animal kingdom, estimated at several times human acuity. They see fine detail at great distances, with full color vision.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Shortest-wavelength (violet/UV, unconfirmed)"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 540,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 600,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 140,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Aquila audax (wedge-tailed eagle, Reymond 1985) — transferred estimate, NOT measured in Haliaeetus"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Haliaeetus leucocephalus"
+  },
+  "lowLight": {
+    "brightness": 0.95,
+    "noise": 0.05,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Accipitrid relatives; no Haliaeetus leucocephalus MSP located (SWS1 may be violet, not UV)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Haliaeetus leucocephalus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

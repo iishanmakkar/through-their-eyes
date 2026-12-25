@@ -1,0 +1,60 @@
+{
+  "id": "housefly",
+  "name": "Housefly",
+  "scientificName": "Musca domestica",
+  "category": "insect",
+  "summary": "Houseflies have compound eyes with nearly 360-degree vision and extremely fast motion detection. They process visual information much faster than humans, making them hard to swat.",
+  "cones": [
+    {
+      "peakNm": 340,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 430,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 520,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 1,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Musca domestica"
+  },
+  "fieldOfView": {
+    "horizontal": 360,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Musca domestica"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Musca domestica"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

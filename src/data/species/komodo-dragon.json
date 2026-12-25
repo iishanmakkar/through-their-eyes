@@ -1,0 +1,55 @@
+{
+  "id": "komodo-dragon",
+  "name": "Komodo Dragon",
+  "scientificName": "Varanus komodoensis",
+  "category": "reptile",
+  "summary": "Komodo dragons have good color vision and use their forked tongue to sample scents. Their eyes are adapted for daylight hunting with moderate acuity and good motion detection.",
+  "cones": [
+    {
+      "peakNm": 440,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 540,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Varanus komodoensis"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Varanus komodoensis"
+  },
+  "lowLight": {
+    "brightness": 0.85,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Varanus relatives; Varanus komodoensis peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Varanus komodoensis"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

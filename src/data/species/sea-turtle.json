@@ -1,0 +1,81 @@
+{
+  "id": "sea-turtle",
+  "name": "Green Sea Turtle",
+  "scientificName": "Chelonia mydas",
+  "category": "reptile",
+  "summary": "Sea turtles have vision adapted for underwater life. They see well in water with sensitivity to blue-green light that penetrates ocean depths, and can see ultraviolet near the surface.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Chelonia mydas"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Chelonia mydas"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Chelonia mydas (Liebman & Granda 1971; peaks pending full-text check)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Chelonia mydas"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Microspectrophotometric measurements of visual pigments in two species of turtle, Pseudemys scripta and Chelonia mydas",
+      "authors": [
+        "Liebman",
+        "Granda"
+      ],
+      "year": 1971,
+      "doi": "10.1016/0042-6989(71)90227-6",
+      "measurementMethod": "Microspectrophotometry (turtles incl. Chelonia mydas; exact peaks to confirm in full text)",
+      "speciesTested": [
+        "Chelonia mydas",
+        "other turtles"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

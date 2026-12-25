@@ -1,0 +1,65 @@
+{
+  "id": "duck",
+  "name": "Mallard Duck",
+  "scientificName": "Anas platyrhynchos",
+  "category": "bird",
+  "summary": "Ducks are tetrachromats with ultraviolet vision. They see well underwater and in air, with color vision used for foraging, mate selection, and predator detection.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 20,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Anas platyrhynchos"
+  },
+  "fieldOfView": {
+    "horizontal": 290,
+    "vertical": null,
+    "label": "INFERRED",
+    "sourceSpecies": "Avian relatives"
+  },
+  "lowLight": {
+    "brightness": 0.85,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Avian relatives; no Anas platyrhynchos photoreceptor study located"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Anas platyrhynchos"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

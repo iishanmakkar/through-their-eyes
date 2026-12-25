@@ -1,0 +1,65 @@
+{
+  "id": "tuna",
+  "name": "Atlantic Bluefin Tuna",
+  "scientificName": "Thunnus thynnus",
+  "category": "fish",
+  "summary": "Tuna are fast-swimming predators with vision adapted for the open ocean. They see well in blue water and have good motion detection for chasing fast-moving prey.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 12,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Thunnus thynnus"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Thunnus thynnus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Pacific bluefin congener opsins (Nakamura et al. 2013, Thunnus orientalis); Thunnus thynnus unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Thunnus thynnus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": "common-cuttlefish",
+  "name": "Common Cuttlefish",
+  "scientificName": "Sepia officinalis",
+  "category": "fish",
+  "summary": "The common cuttlefish is a cephalopod mollusc, not a fish — grouped here with aquatic animals. Cuttlefish have a single photoreceptor type but may see color through chromatic aberration. Their W-shaped pupils give them unique depth perception, and they cannot see color the way vertebrates do.",
+  "cones": [
+    {
+      "peakNm": 490,
+      "relativeSensitivity": 1,
+      "label": "Blue-green (single type)"
+    }
+  ],
+  "acuity": {
+    "value": 6,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sepia officinalis"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sepia officinalis"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Sepia officinalis"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Sepia officinalis"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Spectral discrimination in color blind animals via chromatic aberration and pupil shape",
+      "authors": [
+        "Stubbs",
+        "Stubbs"
+      ],
+      "year": 2016,
+      "doi": "10.1073/pnas.1524578113",
+      "measurementMethod": "Optical modeling and behavioral experiments",
+      "speciesTested": [
+        "Sepia officinalis"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

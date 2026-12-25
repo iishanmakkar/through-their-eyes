@@ -1,0 +1,55 @@
+{
+  "id": "ant",
+  "name": "Leafcutter Ant",
+  "scientificName": "Atta cephalotes",
+  "category": "insect",
+  "summary": "Ants have compound eyes with limited resolution but excellent motion detection. They navigate using polarized light patterns in the sky and pheromone trails.",
+  "cones": [
+    {
+      "peakNm": 355,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 525,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 1,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Atta cephalotes"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Atta cephalotes"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Ant relatives (Cataglyphis navigation/opsin work); Atta cephalotes peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Atta cephalotes"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

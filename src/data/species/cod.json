@@ -1,0 +1,49 @@
+{
+  "id": "cod",
+  "name": "Atlantic Cod",
+  "scientificName": "Gadus morhua",
+  "category": "fish",
+  "summary": "Cod have vision adapted for deeper, dimmer waters. They are sensitive to blue-green light that penetrates ocean depths and have good low-light sensitivity.",
+  "cones": [
+    {
+      "peakNm": 480,
+      "relativeSensitivity": 1,
+      "label": "Blue-green"
+    }
+  ],
+  "acuity": {
+    "value": 6,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Gadus morhua"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Gadus morhua"
+  },
+  "lowLight": {
+    "brightness": 1.1,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Gadus morhua"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "UNKNOWN",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

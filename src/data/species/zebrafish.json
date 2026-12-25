@@ -1,0 +1,65 @@
+{
+  "id": "zebrafish",
+  "name": "Zebrafish",
+  "scientificName": "Danio rerio",
+  "category": "fish",
+  "summary": "Zebrafish are tetrachromats with ultraviolet vision. They are a major model organism for vision research, with well-characterized cone sensitivities and color vision behavior.",
+  "cones": [
+    {
+      "peakNm": 355,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet (SWS1)"
+    },
+    {
+      "peakNm": 416,
+      "relativeSensitivity": 1,
+      "label": "Blue (SWS2)"
+    },
+    {
+      "peakNm": 486,
+      "relativeSensitivity": 1,
+      "label": "Green (RH2, range midpoint)"
+    },
+    {
+      "peakNm": 558,
+      "relativeSensitivity": 1,
+      "label": "Red (LWS)"
+    }
+  ],
+  "acuity": {
+    "value": 5,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Danio rerio"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Danio rerio"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Danio rerio pigment reconstitution (Chinen et al. 2003); DOI to be added after manual check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Danio rerio"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

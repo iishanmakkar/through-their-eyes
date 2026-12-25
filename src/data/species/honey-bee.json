@@ -1,0 +1,75 @@
+{
+  "id": "honey-bee",
+  "name": "Honey Bee",
+  "scientificName": "Apis mellifera",
+  "category": "insect",
+  "summary": "Bees are trichromats sensitive to ultraviolet, blue, and green. They cannot see red, but see UV patterns on flowers that are invisible to humans.",
+  "cones": [
+    {
+      "peakNm": 344,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 436,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 544,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 0.5,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Apis mellifera compound-eye sampling (~2-3 deg interommatidial angle)"
+  },
+  "fieldOfView": {
+    "horizontal": 280,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Apis mellifera"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.05,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Apis mellifera"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Apis mellifera"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Color Vision Honey Bees: Phenomena and Physiological Mechanisms",
+      "authors": [
+        "Menzel",
+        "Backhaus"
+      ],
+      "year": 1989,
+      "doi": "10.1007/978-3-642-74082-4_14",
+      "measurementMethod": "Behavioral conditioning and electrophysiology (book chapter)",
+      "speciesTested": [
+        "Apis mellifera"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

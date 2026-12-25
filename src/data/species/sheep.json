@@ -1,0 +1,72 @@
+{
+  "id": "sheep",
+  "name": "Sheep",
+  "scientificName": "Ovis aries",
+  "category": "mammal",
+  "summary": "Sheep are dichromats with blue and green sensitivity. They have excellent peripheral vision to detect predators, with rectangular pupils giving a wide horizontal field of view.",
+  "cones": [
+    {
+      "peakNm": 449,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 554,
+      "relativeSensitivity": 1,
+      "label": "Medium-to-long (green-yellow)"
+    }
+  ],
+  "acuity": {
+    "value": 15,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Ovis aries"
+  },
+  "fieldOfView": {
+    "horizontal": 270,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Ovis aries"
+  },
+  "lowLight": {
+    "brightness": 0.95,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Ovis aries + Bos taurus (Jacobs et al. 1998 ranges)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Ovis aries"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Photopigment basis for dichromatic color vision in cows, goats, and sheep",
+      "authors": [
+        "Jacobs, G. H.",
+        "Deegan, J. F.",
+        "Neitz, J."
+      ],
+      "year": 1998,
+      "doi": "10.1017/s0952523898153154",
+      "measurementMethod": "Electroretinographic flicker photometry",
+      "speciesTested": [
+        "Ovis aries",
+        "Capra hircus"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

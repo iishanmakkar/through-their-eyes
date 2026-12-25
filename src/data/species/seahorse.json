@@ -1,0 +1,54 @@
+{
+  "id": "seahorse",
+  "name": "Lined Seahorse",
+  "scientificName": "Hippocampus erectus",
+  "category": "fish",
+  "summary": "Seahorses have independently moving eyes with excellent acuity for their size. They can focus each eye separately on prey, giving them precise depth perception for striking at small crustaceans.",
+  "cones": [
+    {
+      "peakNm": 440,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 500,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Hippocampus erectus"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Hippocampus erectus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Syngnathid relatives; no Hippocampus erectus vision study located"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

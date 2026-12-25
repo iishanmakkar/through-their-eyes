@@ -1,0 +1,55 @@
+{
+  "id": "cat",
+  "name": "Cat",
+  "scientificName": "Felis catus",
+  "category": "mammal",
+  "summary": "Cats are dichromats with strong low-light vision. They see blues and yellow-greens but have difficulty distinguishing reds, and their world is blurrier than a human's in bright light.",
+  "cones": [
+    {
+      "peakNm": 448,
+      "relativeSensitivity": 1,
+      "label": "Short-wavelength (blue)"
+    },
+    {
+      "peakNm": 549,
+      "relativeSensitivity": 1,
+      "label": "Medium-to-long wavelength (green-yellow)"
+    }
+  ],
+  "acuity": {
+    "value": 15,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Felis catus"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Felis catus"
+  },
+  "lowLight": {
+    "brightness": 0.85,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Felis catus ganglion-cell spectral peaks ~450/550 (Guenther & Zrenner 1993); DOI to be added after manual check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Felis catus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

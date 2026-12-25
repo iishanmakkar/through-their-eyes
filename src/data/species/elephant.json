@@ -1,0 +1,73 @@
+{
+  "id": "elephant",
+  "name": "African Elephant",
+  "scientificName": "Loxodonta africana",
+  "category": "mammal",
+  "summary": "Elephants are dichromats sensitive to blue and green. Their vision is relatively poor compared to their keen sense of smell and hearing, but they can distinguish some colors.",
+  "cones": [
+    {
+      "peakNm": 419,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 552,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Loxodonta africana"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Loxodonta africana"
+  },
+  "lowLight": {
+    "brightness": 0.95,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Loxodonta africana (sequence-based peaks)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Loxodonta africana"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Elephants and Human Color-Blind Deuteranopes Have Identical Sets of Visual Pigments",
+      "authors": [
+        "Yokoyama",
+        "Takenaka",
+        "Agnew",
+        "Shoshani"
+      ],
+      "year": 2005,
+      "doi": "10.1534/genetics.104.039511",
+      "measurementMethod": "Opsin gene sequencing (peak sensitivities predicted from sequence)",
+      "speciesTested": [
+        "Loxodonta africana",
+        "Elephas maximus"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

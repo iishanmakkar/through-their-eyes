@@ -1,0 +1,65 @@
+{
+  "id": "salmon",
+  "name": "Atlantic Salmon",
+  "scientificName": "Salmo salar",
+  "category": "fish",
+  "summary": "Salmon have tetrachromatic vision including ultraviolet. Their color vision changes as they migrate from freshwater to ocean, helping them navigate and find food in different light environments. The ultraviolet channel is a juvenile trait — adults lose it as they mature.",
+  "cones": [
+    {
+      "peakNm": 365,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet (juveniles)"
+    },
+    {
+      "peakNm": 434,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 510,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Salmo salar"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Salmo salar"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Pacific salmonids, juveniles (Cheng et al. 2006 MSP); adult Atlantic salmon lose UV single cones"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Salmo salar"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

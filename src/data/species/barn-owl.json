@@ -1,0 +1,55 @@
+{
+  "id": "barn-owl",
+  "name": "Barn Owl",
+  "scientificName": "Tyto alba",
+  "category": "bird",
+  "summary": "Owls have exceptionally low-light vision with rod-dominated retinas. Their world is nearly monochromatic at night but extremely sensitive to dim light and movement.",
+  "cones": [
+    {
+      "peakNm": 500,
+      "relativeSensitivity": 1,
+      "label": "Rod (blue-green)"
+    },
+    {
+      "peakNm": 555,
+      "relativeSensitivity": 0.2,
+      "label": "Cone (weak green)"
+    }
+  ],
+  "acuity": {
+    "value": 8,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Tyto alba"
+  },
+  "fieldOfView": {
+    "horizontal": 110,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Tyto alba"
+  },
+  "lowLight": {
+    "brightness": 1.4,
+    "noise": 0.3,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Tyto alba relatives (owl opsin literature, e.g. Höglund et al. 2019); exact peaks pending manual DOI check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Tyto alba"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

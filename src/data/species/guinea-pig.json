@@ -1,0 +1,70 @@
+{
+  "id": "guinea-pig",
+  "name": "Guinea Pig",
+  "scientificName": "Cavia porcellus",
+  "category": "mammal",
+  "summary": "Guinea pigs are dichromats with sensitivity to short and medium wavelengths. They have limited red-green discrimination and good low-light vision.",
+  "cones": [
+    {
+      "peakNm": 429,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 529,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 6,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Cavia porcellus"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Cavia porcellus"
+  },
+  "lowLight": {
+    "brightness": 0.95,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Cavia porcellus"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Cavia porcellus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Spectral sensitivity, photopigments, and color vision in the guinea pig (Cavia porcellus).",
+      "authors": [
+        "Jacobs, G. H.",
+        "Deegan, J. F."
+      ],
+      "year": 1994,
+      "doi": "10.1037/0735-7044.108.5.993",
+      "measurementMethod": "Microspectrophotometry and behavioral testing",
+      "speciesTested": [
+        "Cavia porcellus"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

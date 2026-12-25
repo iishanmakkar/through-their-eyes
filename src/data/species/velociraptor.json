@@ -1,0 +1,61 @@
+{
+  "id": "velociraptor",
+  "name": "Velociraptor",
+  "scientificName": "Velociraptor mongoliensis",
+  "category": "reptile",
+  "summary": "Velociraptor vision is inferred from its close bird relatives. As a feathered predator, it likely had sharp binocular vision, excellent color discrimination including ultraviolet, and strong motion detection. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "cones": [
+    {
+      "peakNm": 424,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 502,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 546,
+      "relativeSensitivity": 1,
+      "label": "Long (red-orange)"
+    }
+  ],
+  "acuity": {
+    "value": 25,
+    "label": "INFERRED",
+    "sourceSpecies": "Gallus gallus / Falco peregrinus"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "INFERRED",
+    "sourceSpecies": "Gallus gallus / Falco peregrinus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.1,
+    "label": "INFERRED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

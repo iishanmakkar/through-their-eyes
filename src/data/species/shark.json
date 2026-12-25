@@ -1,0 +1,50 @@
+{
+  "id": "shark",
+  "name": "Great White Shark",
+  "scientificName": "Carcharodon carcharias",
+  "category": "fish",
+  "summary": "Sharks have vision adapted for underwater hunting. Most sharks are thought to be colorblind or have very limited color vision, relying on contrast, movement, and electrical sensing instead.",
+  "cones": [
+    {
+      "peakNm": 480,
+      "relativeSensitivity": 1,
+      "label": "Single cone (blue-green)"
+    }
+  ],
+  "acuity": {
+    "value": 5,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Carcharodon carcharias"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Carcharodon carcharias"
+  },
+  "lowLight": {
+    "brightness": 1.2,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Shark relatives (cone monochromacy per Hart 2020 review); Carcharodon carcharias peak unconfirmed"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Carcharodon carcharias"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

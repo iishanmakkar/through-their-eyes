@@ -1,0 +1,65 @@
+{
+  "id": "ostrich",
+  "name": "Common Ostrich",
+  "scientificName": "Struthio camelus",
+  "category": "bird",
+  "summary": "Ostriches have enormous eyes with tetrachromatic vision including ultraviolet. Their large eyes give them excellent acuity to spot predators across open savannas.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 40,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Struthio camelus"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Struthio camelus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Ratite relatives (emu MSP 376 nm UVS; ostrich MSP vs sequence conflict unresolved)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Struthio camelus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

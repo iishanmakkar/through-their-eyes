@@ -1,0 +1,71 @@
+{
+  "id": "squirrel",
+  "name": "Eastern Gray Squirrel",
+  "scientificName": "Sciurus carolinensis",
+  "category": "mammal",
+  "summary": "Squirrels are dichromats with excellent color vision for finding nuts and seeds. They see blues and yellows well and have strong motion detection for predator avoidance.",
+  "cones": [
+    {
+      "peakNm": 444,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 543,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 15,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sciurus carolinensis"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sciurus carolinensis"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Sciurus carolinensis"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Sciurus carolinensis"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Spectral mechanisms in the tree squirrel retina",
+      "authors": [
+        "Blakeslee",
+        "Jacobs",
+        "Neitz"
+      ],
+      "year": 1988,
+      "doi": "10.1007/BF00610966",
+      "measurementMethod": "Microspectrophotometry",
+      "speciesTested": [
+        "Sciurus carolinensis"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

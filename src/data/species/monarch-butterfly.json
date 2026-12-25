@@ -1,0 +1,60 @@
+{
+  "id": "monarch-butterfly",
+  "name": "Monarch Butterfly",
+  "scientificName": "Danaus plexippus",
+  "category": "insect",
+  "summary": "Butterflies see ultraviolet, blue, and green, with some species having up to fifteen photoreceptor types. They use UV patterns on flowers as nectar guides invisible to human eyes.",
+  "cones": [
+    {
+      "peakNm": 340,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 430,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 520,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 1,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Danaus plexippus"
+  },
+  "fieldOfView": {
+    "horizontal": 320,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Danaus plexippus"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Insect relatives; Danaus plexippus peaks unmeasured (monarch opsin work: Blackiston et al. 2011, DOI pending manual add)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Danaus plexippus"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

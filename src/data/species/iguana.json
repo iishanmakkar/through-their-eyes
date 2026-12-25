@@ -1,0 +1,82 @@
+{
+  "id": "iguana",
+  "name": "Green Iguana",
+  "scientificName": "Iguana iguana",
+  "category": "reptile",
+  "summary": "Iguanas are tetrachromats with ultraviolet vision. They have a parietal (third) eye on top of their head that detects light and dark cycles, though it does not form images.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 15,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Iguana iguana"
+  },
+  "fieldOfView": {
+    "horizontal": 260,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Iguana iguana"
+  },
+  "lowLight": {
+    "brightness": 0.8,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Anolis relatives; Iguana iguana peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Iguana iguana"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [
+    {
+      "title": "Visual pigments and oil droplets in diurnal lizards",
+      "authors": [
+        "Loew",
+        "Fleishman",
+        "Foster",
+        "Provencio"
+      ],
+      "year": 2002,
+      "doi": "10.1242/jeb.205.7.927",
+      "measurementMethod": "Microspectrophotometry of Anolis species (related lizards, not Iguana)",
+      "speciesTested": [
+        "Anolis spp."
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

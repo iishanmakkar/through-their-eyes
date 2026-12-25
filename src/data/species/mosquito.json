@@ -1,0 +1,60 @@
+{
+  "id": "mosquito",
+  "name": "Anopheles Mosquito",
+  "scientificName": "Anopheles gambiae",
+  "category": "insect",
+  "summary": "Mosquitoes use vision combined with heat and carbon dioxide detection to find hosts. Their vision is limited but sensitive to movement and dark shapes against bright backgrounds.",
+  "cones": [
+    {
+      "peakNm": 340,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 430,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 520,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 1,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Anopheles gambiae"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Anopheles gambiae"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Anopheles gambiae"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

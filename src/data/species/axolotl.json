@@ -1,0 +1,50 @@
+{
+  "id": "axolotl",
+  "name": "Axolotl",
+  "scientificName": "Ambystoma mexicanum",
+  "category": "amphibian",
+  "summary": "Axolotls have simple vision adapted for murky water. Their eyes detect movement and light levels but have poor acuity and limited color discrimination.",
+  "cones": [
+    {
+      "peakNm": 500,
+      "relativeSensitivity": 1,
+      "label": "Rod-like (blue-green)"
+    }
+  ],
+  "acuity": {
+    "value": 3,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Ambystoma mexicanum"
+  },
+  "fieldOfView": {
+    "horizontal": 160,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Ambystoma mexicanum"
+  },
+  "lowLight": {
+    "brightness": 1.1,
+    "noise": 0.3,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Salamander relatives (amphibian photoreceptor literature); Ambystoma mexicanum cones unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Ambystoma mexicanum"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

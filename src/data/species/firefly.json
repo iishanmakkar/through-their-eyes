@@ -1,0 +1,50 @@
+{
+  "id": "firefly",
+  "name": "Common Firefly",
+  "scientificName": "Photinus pyralis",
+  "category": "insect",
+  "summary": "Fireflies use bioluminescent signals to find mates. Their vision is sensitive to the specific yellow-green flashes of their own species, with limited color discrimination otherwise.",
+  "cones": [
+    {
+      "peakNm": 545,
+      "relativeSensitivity": 1,
+      "label": "Green-yellow (visual pigment)"
+    }
+  ],
+  "acuity": {
+    "value": 1,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Photinus pyralis"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Photinus pyralis"
+  },
+  "lowLight": {
+    "brightness": 1.3,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Photinus pyralis (Cronin et al. 2000 MSP); DOI to be added after manual check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Photinus pyralis"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

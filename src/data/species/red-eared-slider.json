@@ -1,0 +1,65 @@
+{
+  "id": "red-eared-slider",
+  "name": "Red-eared Slider Turtle",
+  "scientificName": "Trachemys scripta elegans",
+  "category": "reptile",
+  "summary": "Turtles have four cone types including ultraviolet sensitivity. Their color vision is used for foraging and mate selection, and they see well both in water and air.",
+  "cones": [
+    {
+      "peakNm": 372,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 458,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 515,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 617,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 12,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Trachemys scripta elegans"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Trachemys scripta elegans"
+  },
+  "lowLight": {
+    "brightness": 0.85,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Trachemys scripta elegans pigment peaks (Loew & Govardovskii 2001: 372/458/515/617 nm); DOI pending manual add"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Trachemys scripta elegans"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

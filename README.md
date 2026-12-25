@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Through Their Eyes
+
+An interactive **animal vision simulator** built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **WebGL2** (with automatic CPU fallback).
+
+Explore how **68 species** — mammals, birds, reptiles, amphibians, fish, insects, and five inferred dinosaurs — perceive color, visual acuity, low light, and field of view. Everything runs **100% locally on your device** (zero image uploads).
+
+## Features
+
+- **68 Species Atlas** with photorealistic wildlife photography, searchable by common or scientific name, filterable by class + Dinosaurs, and mini photoreceptor spectrum markers (`UV` → `Red`).
+- **Real-Time WebGL2 Simulator** with automatic CPU Canvas 2D fallback:
+  - White-preserving cone sensitivity matrices (monochromacy, dichromacy, trichromacy/tetrachromacy, UV-tail insects)
+  - Multi-pass separable Gaussian blur scaled to species visual acuity (never artificially sharpening species above human acuity)
+  - Low-light brightness & noise grain simulation
+- **4 Built-In Test Scenes** (`Meadow`, `Coral reef`, `Night forest`, `Color chart`) plus **photo upload** and **live webcam** support (front/back flip).
+- **Comparison Modes:** Drag slider, 50/50 split view, or simulation-only mode.
+- **Shareable on X:** One-click **Save share card** exports a branded `1600×920` side-by-side PNG (`Human vs [Species]`), plus **Share on X**, **Copy link**, **Quick switch**, and OpenGraph / `summary_large_image` cards.
+- **Scientific Transparency:** Every species page shows an SVG cone sensitivity chart vs. human reference, polar FOV radar arc, confidence badges (`MEASURED`, `ESTIMATED`, `INFERRED`, `UNKNOWN`), honest UV/IR explanations, and Crossref-checked DOI links (`25` DOIs resolved and metadata-matched; full-text cone values remain pending manual review).
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To build and run in production:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+Optional: set `NEXT_PUBLIC_SITE_URL` in your deployment environment so OpenGraph / X share card image URLs resolve to your live domain.
 
-To learn more about Next.js, take a look at the following resources:
+## Author
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Built by **Ishan Makkar** — [github.com/iishanmakkar](https://github.com/iishanmakkar)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Disclaimer
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Simulations are scientific approximations translated for human eyes, not the animal's subjective experience. Verify every cited DOI directly against the publisher before relying on specific parameter values.

@@ -1,0 +1,65 @@
+{
+  "id": "clownfish",
+  "name": "Clownfish",
+  "scientificName": "Amphiprion ocellaris",
+  "category": "fish",
+  "summary": "Clownfish have color vision adapted for coral reef environments. They see blues and greens that penetrate water well, helping them find their host anemones and avoid predators.",
+  "cones": [
+    {
+      "peakNm": 386,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 497,
+      "relativeSensitivity": 1,
+      "label": "Blue-green"
+    },
+    {
+      "peakNm": 515,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    },
+    {
+      "peakNm": 535,
+      "relativeSensitivity": 1,
+      "label": "Yellow-green/red"
+    }
+  ],
+  "acuity": {
+    "value": 8,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Amphiprion ocellaris"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Amphiprion ocellaris"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Amphiprion ocellaris (Mitchell et al. 2024 MSP); DOI to be added after manual check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Amphiprion ocellaris"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

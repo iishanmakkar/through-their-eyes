@@ -1,0 +1,55 @@
+{
+  "id": "pig",
+  "name": "Pig",
+  "scientificName": "Sus scrofa domesticus",
+  "category": "mammal",
+  "summary": "Pigs are dichromats sensitive to blue and green wavelengths. They have limited color vision but excellent smell and hearing to compensate.",
+  "cones": [
+    {
+      "peakNm": 435,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 552,
+      "relativeSensitivity": 1,
+      "label": "Medium-to-long (green-yellow)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sus scrofa domesticus"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sus scrofa domesticus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Ungulate relatives (cow/sheep photopigment data); no pig-specific study located"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Sus scrofa domesticus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

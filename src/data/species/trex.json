@@ -1,0 +1,61 @@
+{
+  "id": "trex",
+  "name": "Tyrannosaurus Rex",
+  "scientificName": "Tyrannosaurus rex",
+  "category": "reptile",
+  "summary": "T. rex vision is inferred from its closest living relatives — birds and crocodiles. It likely had excellent color vision including ultraviolet, sharp depth perception for hunting, and a wide field of view. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "cones": [
+    {
+      "peakNm": 424,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 502,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 546,
+      "relativeSensitivity": 1,
+      "label": "Long (red-orange)"
+    }
+  ],
+  "acuity": {
+    "value": 30,
+    "label": "INFERRED",
+    "sourceSpecies": "Alligator mississippiensis / Gallus gallus"
+  },
+  "fieldOfView": {
+    "horizontal": 280,
+    "vertical": null,
+    "label": "INFERRED",
+    "sourceSpecies": "Alligator mississippiensis / Gallus gallus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "INFERRED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

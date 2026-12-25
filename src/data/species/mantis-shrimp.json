@@ -1,0 +1,70 @@
+{
+  "id": "mantis-shrimp",
+  "name": "Mantis Shrimp",
+  "scientificName": "Odontodactylus scyllarus",
+  "category": "fish",
+  "summary": "The mantis shrimp is a crustacean, not a fish — grouped here with aquatic animals. Mantis shrimp have up to sixteen photoreceptor types — far more than humans — but may not discriminate colors well. They see ultraviolet and polarized light with specialized eye regions.",
+  "cones": [
+    {
+      "peakNm": 330,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 400,
+      "relativeSensitivity": 1,
+      "label": "Violet"
+    },
+    {
+      "peakNm": 450,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 500,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    },
+    {
+      "peakNm": 560,
+      "relativeSensitivity": 1,
+      "label": "Red"
+    }
+  ],
+  "acuity": {
+    "value": 2,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Odontodactylus scyllarus"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Odontodactylus scyllarus"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Odontodactylus scyllarus relatives (up to 12 midband classes; this 5-peak set is a simplification omitting long-wave classes)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Odontodactylus scyllarus"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

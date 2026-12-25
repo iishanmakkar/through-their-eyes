@@ -1,0 +1,83 @@
+{
+  "id": "parrot",
+  "name": "African Grey Parrot",
+  "scientificName": "Psittacus erithacus",
+  "category": "bird",
+  "summary": "Parrots are tetrachromats with ultraviolet vision. They see rich, vibrant colors and can distinguish subtle hue differences, important for choosing mates and identifying ripe fruit.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 30,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Psittacus erithacus"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Psittacus erithacus"
+  },
+  "lowLight": {
+    "brightness": 0.8,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Psittaciformes relatives; exact Psittacus erithacus peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Psittacus erithacus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [
+    {
+      "title": "Ultraviolet-sensitive vision in long-lived birds",
+      "authors": [
+        "Carvalho",
+        "Knott",
+        "Berg",
+        "Bennett",
+        "Hunt"
+      ],
+      "year": 2010,
+      "doi": "10.1098/rspb.2010.1100",
+      "measurementMethod": "Opsin sequence comparison across Psittaciformes (supports UVS at order level, not this species' exact peaks)",
+      "speciesTested": [
+        "Psittaciformes (order level)"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": "gecko",
+  "name": "Tokay Gecko",
+  "scientificName": "Gekko gecko",
+  "category": "reptile",
+  "summary": "Geckos have excellent night vision with color sensitivity in dim light. Unlike most nocturnal animals, they can distinguish colors at night, which helps them hunt insects after dark.",
+  "cones": [
+    {
+      "peakNm": 440,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 540,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 8,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Gekko gecko"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Gekko gecko"
+  },
+  "lowLight": {
+    "brightness": 1.2,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Tarentola chazaliae (behavioral); Gekko gecko peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Gekko gecko"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Nocturnal colour vision in geckos",
+      "authors": [
+        "Roth",
+        "Kelber"
+      ],
+      "year": 2004,
+      "doi": "10.1098/rsbl.2004.0227",
+      "measurementMethod": "Behavioral experiments (color discrimination at dim light)",
+      "speciesTested": [
+        "Tarentola chazaliae"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

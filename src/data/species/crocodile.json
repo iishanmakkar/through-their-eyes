@@ -1,0 +1,77 @@
+{
+  "id": "crocodile",
+  "name": "Saltwater Crocodile",
+  "scientificName": "Crocodylus porosus",
+  "category": "reptile",
+  "summary": "Crocodiles have vision adapted for both water and air. They have good low-light vision with a reflective tapetum, and their color vision is limited compared to birds.",
+  "cones": [
+    {
+      "peakNm": 424,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 502,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 546,
+      "relativeSensitivity": 1,
+      "label": "Long (red-orange)"
+    }
+  ],
+  "acuity": {
+    "value": 8.8,
+    "label": "MEASURED",
+    "sourceSpecies": "Crocodylus porosus"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Crocodylus porosus"
+  },
+  "lowLight": {
+    "brightness": 1.2,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Crocodylus porosus"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Crocodylus porosus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "MEASURED",
+  "citations": [
+    {
+      "title": "Spatial resolving power and spectral sensitivity of the saltwater crocodile, Crocodylus porosus, and the freshwater crocodile, Crocodylus johnstoni",
+      "authors": [
+        "Nagloo",
+        "Collin",
+        "Hemmi",
+        "Hart"
+      ],
+      "year": 2016,
+      "doi": "10.1242/jeb.135673",
+      "measurementMethod": "Microspectrophotometry and behavioral acuity",
+      "speciesTested": [
+        "Crocodylus porosus"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": "goldfish",
+  "name": "Goldfish",
+  "scientificName": "Carassius auratus",
+  "category": "fish",
+  "summary": "Goldfish have four cone types and can see ultraviolet light. Their underwater world includes colors invisible to humans, and they have strong polarization sensitivity.",
+  "cones": [
+    {
+      "peakNm": 360,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 440,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 537,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 620,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Carassius auratus"
+  },
+  "fieldOfView": {
+    "horizontal": 240,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Carassius auratus"
+  },
+  "lowLight": {
+    "brightness": 0.8,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Carassius auratus single-cone recordings (Palacios et al. 1998: ~356/447/537/623 nm); DOI to be added after manual check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Carassius auratus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

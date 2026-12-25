@@ -1,0 +1,72 @@
+{
+  "id": "cow",
+  "name": "Cow",
+  "scientificName": "Bos taurus",
+  "category": "mammal",
+  "summary": "Cows are dichromats with blue and green cones. They struggle to distinguish reds from greens, which matters for how they perceive their environment and handlers.",
+  "cones": [
+    {
+      "peakNm": 449,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 554,
+      "relativeSensitivity": 1,
+      "label": "Medium-to-long (green-yellow)"
+    }
+  ],
+  "acuity": {
+    "value": 12,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Bos taurus"
+  },
+  "fieldOfView": {
+    "horizontal": 260,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Bos taurus"
+  },
+  "lowLight": {
+    "brightness": 0.95,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Bos taurus + Ovis aries (Jacobs et al. 1998 ranges)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Bos taurus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Photopigment basis for dichromatic color vision in cows, goats, and sheep",
+      "authors": [
+        "Jacobs, G. H.",
+        "Deegan, J. F.",
+        "Neitz, J."
+      ],
+      "year": 1998,
+      "doi": "10.1017/s0952523898153154",
+      "measurementMethod": "Electroretinographic flicker photometry",
+      "speciesTested": [
+        "Bos taurus",
+        "Capra hircus"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,80 @@
+{
+  "id": "flamingo",
+  "name": "Greater Flamingo",
+  "scientificName": "Phoenicopterus roseus",
+  "category": "bird",
+  "summary": "Flamingos are tetrachromats with ultraviolet vision. Their color vision helps them identify food sources and engage in colorful social displays in shallow water habitats.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "INFERRED",
+    "sourceSpecies": "Phoenicopterus ruber / chilensis (Lisney et al. 2020)"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Phoenicopterus roseus"
+  },
+  "lowLight": {
+    "brightness": 0.85,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Avian relatives; no Phoenicopterus roseus MSP located"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Phoenicopterus ruber / chilensis"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [
+    {
+      "title": "Retinal topography in two species of flamingo (Phoenicopteriformes: Phoenicopteridae)",
+      "authors": [
+        "Lisney et al."
+      ],
+      "year": 2020,
+      "doi": "10.1002/cne.24902",
+      "measurementMethod": "Retinal ganglion cell topography (acuity estimate; no cone MSP)",
+      "speciesTested": [
+        "Phoenicopterus ruber",
+        "Phoenicopterus chilensis"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

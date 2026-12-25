@@ -1,0 +1,65 @@
+{
+  "id": "chicken",
+  "name": "Chicken",
+  "scientificName": "Gallus gallus domesticus",
+  "category": "bird",
+  "summary": "Chickens are tetrachromats with four cone types, including violet sensitivity. They see a richer, more colorful world than humans, with UV reflections on feathers and food.",
+  "cones": [
+    {
+      "peakNm": 415,
+      "relativeSensitivity": 1,
+      "label": "Violet"
+    },
+    {
+      "peakNm": 455,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 508,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 571,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 35,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Gallus gallus domesticus"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Gallus gallus domesticus"
+  },
+  "lowLight": {
+    "brightness": 0.7,
+    "noise": 0.25,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Gallus gallus domesticus MSP literature (violet SWS1 ~415 nm); exact source to be added after manual DOI check"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Gallus gallus domesticus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

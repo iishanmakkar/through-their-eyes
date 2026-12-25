@@ -1,0 +1,1101 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Species } from "@/types/species";
+import { createVisionRenderer, type VisionRendererLike } from "@/lib/gl/vision-renderer";
+import { buildConeMatrix, blurSigmaPx } from "@/lib/vision-math";
+import {
+  Camera,
+  CameraOff,
+  Download,
+  ImagePlus,
+  SwitchCamera,
+  ChevronsLeftRight,
+  MonitorPlay,
+  Columns2,
+  SlidersHorizontal,
+  Loader2,
+  Flower2,
+  Waves,
+  MoonStar,
+  Palette,
+  Share2,
+  Check,
+  Copy,
+} from "lucide-react";
+
+type SourceKind = "scene" | "pattern" | "image" | "camera";
+type ViewMode = "slider" | "side" | "sim";
+type SceneId = "meadow" | "reef" | "night" | "chart";
+
+const IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+
+const BUILT_IN_SCENES: {
+  id: SceneId;
+  label: string;
+  src?: string;
+  icon: React.ElementType;
+}[] = [
+  { id: "meadow", label: "Meadow", src: "/images/scene-meadow.jpg", icon: Flower2 },
+  { id: "reef", label: "Coral reef", src: "/images/scene-reef.jpg", icon: Waves },
+  { id: "night", label: "Night forest", src: "/images/scene-night.jpg", icon: MoonStar },
+  { id: "chart", label: "Color chart", icon: Palette },
+];
+
+const NOCTURNAL_IDS = new Set([
+  "barn-owl",
+  "great-horned-owl",
+  "bat",
+  "gecko",
+  "cat",
+  "house-mouse",
+  "rat",
+  "firefly",
+  "toad",
+]);
+
+function defaultSceneFor(species: Species): SceneId {
+  if (species.category === "fish" || species.id === "sea-turtle" || species.id === "mantis-shrimp" || species.id === "common-cuttlefish") {
+    return "reef";
+  }
+  if (NOCTURNAL_IDS.has(species.id)) return "night";
+  return "meadow";
+}
+
+function makePatternCanvas(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = 1280;
+  c.height = 720;
+  const ctx = c.getContext("2d")!;
+  const sky = ctx.createLinearGradient(0, 0, 0, 720);
+  sky.addColorStop(0, "#38bdf8");
+  sky.addColorStop(0.55, "#fef9c3");
+  sky.addColorStop(1, "#4ade80");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 1280, 720);
+  // Sun + clouds
+  ctx.fillStyle = "#facc15";
+  ctx.beginPath();
+  ctx.arc(1080, 120, 56, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  for (const [x, y, s] of [
+    [220, 100, 1],
+    [760, 80, 0.8],
+  ] as const) {
+    ctx.beginPath();
+    ctx.arc(x, y, 42 * s, 0, Math.PI * 2);
+    ctx.arc(x + 48 * s, y + 8 * s, 34 * s, 0, Math.PI * 2);
+    ctx.arc(x - 48 * s, y + 10 * s, 30 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Color bars
+  const colors = [
+    "#ef4444",
+    "#f97316",
+    "#facc15",
+    "#22c55e",
+    "#06b6d4",
+    "#3b82f6",
+    "#8b5cf6",
+    "#ec4899",
+  ];
+  colors.forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(50 + i * 74, 240, 62, 220);
+  });
+  // Neutral grayscale calibration strip
+  for (let i = 0; i < 8; i++) {
+    const v = Math.round((i / 7) * 255);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(50 + i * 74, 480, 62, 48);
+  }
+  // Circles + petals
+  colors.forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(135 + i * 145, 610, 38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.beginPath();
+    ctx.arc(135 + i * 145, 610, 15, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  // Labels
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "700 38px system-ui, sans-serif";
+  ctx.fillText("Red   Orange   Yellow   Green   Blue   Violet", 50, 200);
+  ctx.font = "600 22px system-ui, sans-serif";
+  ctx.fillStyle = "rgba(15,23,42,0.72)";
+  ctx.fillText("Synthetic calibration chart — white stays white", 50, 690);
+  // Crisp architectural silhouette for acuity check
+  ctx.fillStyle = "#78350f";
+  ctx.fillRect(940, 330, 250, 180);
+  ctx.fillStyle = "#451a03";
+  ctx.beginPath();
+  ctx.moveTo(918, 330);
+  ctx.lineTo(1065, 232);
+  ctx.lineTo(1212, 330);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#e0f2fe";
+  ctx.fillRect(980, 372, 52, 52);
+  ctx.fillRect(1098, 372, 52, 52);
+  return c;
+}
+
+interface StaticSource {
+  el: TexImageSource;
+  url: string;
+  w: number;
+  h: number;
+  kind: "scene" | "pattern" | "image";
+  isObjectUrl?: boolean;
+}
+
+export function VisionViewer({ species }: { species: Species }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rendererRef = useRef<VisionRendererLike | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const sourceRef = useRef<TexImageSource | null>(null);
+  const staticRef = useRef<StaticSource | null>(null);
+  const uploadedUrlRef = useRef<string | null>(null);
+  const dirtyRef = useRef(true);
+  const draggingRef = useRef<number | null>(null);
+  const rafRef = useRef<number>(0);
+  const uploadGenRef = useRef(0);
+  const camGenRef = useRef(0);
+  const sceneGenRef = useRef(0);
+  const lastCamSrcSizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+  const lastCamRenderRef = useRef(0);
+
+  const initialScene = useMemo(() => defaultSceneFor(species), [species]);
+
+  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [sourceKind, setSourceKind] = useState<SourceKind>("scene");
+  const [activeScene, setActiveScene] = useState<SceneId | null>(initialScene);
+  const [sceneLoading, setSceneLoading] = useState(false);
+  const [imgUrl, setImgUrl] = useState<string>("");
+  const [aspect, setAspect] = useState(16 / 9);
+  const [mode, setMode] = useState<ViewMode>("slider");
+  const [sliderPos, setSliderPos] = useState(50);
+  const [facing, setFacing] = useState<"user" | "environment">("user");
+  const [cameraOn, setCameraOn] = useState(false);
+  const [cameraBusy, setCameraBusy] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const [compatMode, setCompatMode] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [savingCard, setSavingCard] = useState(false);
+
+  const params = useMemo(() => {
+    const colorOn =
+      species.effects.color.enabled &&
+      species.effects.color.label !== "UNKNOWN" &&
+      species.id !== "human";
+    const sharpOn =
+      species.effects.sharpness.enabled &&
+      species.effects.sharpness.label !== "UNKNOWN" &&
+      species.id !== "human";
+    const lowOn =
+      species.effects.lowLight.enabled &&
+      species.effects.lowLight.label !== "UNKNOWN" &&
+      species.id !== "human";
+    return {
+      colorOn,
+      sharpOn,
+      lowOn,
+      matrix: colorOn ? buildConeMatrix(species.cones) : IDENTITY,
+      brightness: lowOn ? species.lowLight.brightness : 1,
+      noise: lowOn ? species.lowLight.noise : 0,
+    };
+  }, [species]);
+
+  const paramsRef = useRef(params);
+  const facingRef = useRef(facing);
+  const cameraOnRef = useRef(cameraOn);
+  const sourceKindRef = useRef(sourceKind);
+
+  useEffect(() => {
+    paramsRef.current = params;
+    facingRef.current = facing;
+    cameraOnRef.current = cameraOn;
+    sourceKindRef.current = sourceKind;
+  }, [params, facing, cameraOn, sourceKind]);
+
+  const renderNow = useCallback(
+    (time: number) => {
+      const r = rendererRef.current;
+      const src = sourceRef.current;
+      if (!r || !src) return;
+      const p = paramsRef.current;
+      r.render({
+        coneMatrix: p.matrix,
+        blurSigmaPx: p.sharpOn ? blurSigmaPx(species.acuity.value, r.width) : 0,
+        brightness: p.brightness,
+        noise: p.noise,
+        flipX: cameraOnRef.current && facingRef.current === "user",
+        time,
+      });
+    },
+    [species.acuity.value]
+  );
+
+  const applyStatic = useCallback((s: StaticSource) => {
+    const r = rendererRef.current;
+    if (s.isObjectUrl) {
+      if (uploadedUrlRef.current && uploadedUrlRef.current !== s.url) {
+        URL.revokeObjectURL(uploadedUrlRef.current);
+      }
+      uploadedUrlRef.current = s.url;
+    }
+    setError(null);
+    staticRef.current = s;
+    sourceRef.current = s.el;
+    setImgUrl(s.url);
+    setAspect(s.w / s.h);
+    setSourceKind(s.kind);
+    if (r) {
+      r.setSize(s.w, s.h);
+      r.uploadSource(s.el);
+    }
+    dirtyRef.current = true;
+  }, []);
+
+  const stopCamera = useCallback(() => {
+    camGenRef.current++;
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    lastCamSrcSizeRef.current = { w: 0, h: 0 };
+    setCameraOn(false);
+    if (staticRef.current) {
+      const s = staticRef.current;
+      sourceRef.current = s.el;
+      setImgUrl(s.url);
+      setAspect(s.w / s.h);
+      setSourceKind(s.kind);
+      const r = rendererRef.current;
+      if (r) {
+        r.setSize(s.w, s.h);
+        r.uploadSource(s.el);
+      }
+    }
+    dirtyRef.current = true;
+  }, []);
+
+  const loadBuiltInScene = useCallback(
+    (sceneId: SceneId) => {
+      if (cameraOnRef.current) stopCamera();
+      const gen = ++sceneGenRef.current;
+      const meta = BUILT_IN_SCENES.find((s) => s.id === sceneId);
+      setActiveScene(sceneId);
+      if (!meta || sceneId === "chart" || !meta.src) {
+        const pattern = makePatternCanvas();
+        applyStatic({
+          el: pattern,
+          url: pattern.toDataURL("image/png"),
+          w: pattern.width,
+          h: pattern.height,
+          kind: "pattern",
+        });
+        setSceneLoading(false);
+        return;
+      }
+      setSceneLoading(true);
+      const img = new Image();
+      img.onload = () => {
+        if (gen !== sceneGenRef.current) return;
+        applyStatic({
+          el: img,
+          url: meta.src!,
+          w: img.naturalWidth,
+          h: img.naturalHeight,
+          kind: "scene",
+        });
+        setSceneLoading(false);
+      };
+      img.onerror = () => {
+        if (gen !== sceneGenRef.current) return;
+        // Fallback to calibration chart if scene image fails to load
+        const pattern = makePatternCanvas();
+        applyStatic({
+          el: pattern,
+          url: pattern.toDataURL("image/png"),
+          w: pattern.width,
+          h: pattern.height,
+          kind: "pattern",
+        });
+        setSceneLoading(false);
+      };
+      img.src = meta.src;
+    },
+    [applyStatic, stopCamera]
+  );
+
+  const startCamera = useCallback(async (face: "user" | "environment") => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError(
+        "Camera is not available here. Browsers allow camera access only on HTTPS or localhost — upload a photo or explore the built-in scenes instead."
+      );
+      return;
+    }
+    setCameraBusy(true);
+    setCameraError(null);
+    const gen = ++camGenRef.current;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: face },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+        audio: false,
+      });
+      if (gen !== camGenRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = stream;
+      lastCamSrcSizeRef.current = { w: 0, h: 0 };
+      setFacing(face);
+      setActiveScene(null);
+      setSourceKind("camera");
+      setCameraOn(true);
+      const v = videoRef.current;
+      if (v) {
+        v.srcObject = stream;
+        try {
+          await v.play();
+        } catch {
+          if (gen !== camGenRef.current) return;
+          stream.getTracks().forEach((t) => t.stop());
+          streamRef.current = null;
+          setCameraOn(false);
+          setCameraError(
+            "Camera opened, but video playback failed in this browser. Try uploading a photo instead."
+          );
+          return;
+        }
+      }
+    } catch (e) {
+      if (gen !== camGenRef.current) return;
+      setCameraError(
+        e instanceof DOMException && e.name === "NotAllowedError"
+          ? "Camera permission was denied. Allow camera access in your browser settings, or upload a photo instead."
+          : "Could not open the camera. Upload a photo or use a built-in scene instead."
+      );
+    } finally {
+      if (gen === camGenRef.current) setCameraBusy(false);
+    }
+  }, []);
+
+  // Re-attach live stream if <video> remounts
+  useEffect(() => {
+    if (sourceKind !== "camera") return;
+    const v = videoRef.current;
+    const stream = streamRef.current;
+    if (v && stream && v.srcObject !== stream) {
+      v.srcObject = stream;
+      void v.play().catch(() => undefined);
+    }
+  }, [sourceKind, mode]);
+
+  // Renderer lifecycle + initial scene + RAF loop.
+  // Safe under React StrictMode and Next.js 16 <Activity> hide/show cycles.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let renderer: VisionRendererLike | null = null;
+    try {
+      const forceCpu =
+        typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).get("cpu") === "1";
+      const created = createVisionRenderer(canvas, forceCpu);
+      renderer = created.renderer;
+      rendererRef.current = renderer;
+      setCompatMode(!created.webgl2);
+      setReady(true);
+
+      // Re-upload previously active static source if resuming from <Activity>, else load default scene
+      if (staticRef.current) {
+        const s = staticRef.current;
+        sourceRef.current = s.el;
+        renderer.setSize(s.w, s.h);
+        renderer.uploadSource(s.el);
+        dirtyRef.current = true;
+      } else {
+        loadBuiltInScene(initialScene);
+      }
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : "Rendering could not be initialized in this browser."
+      );
+      return;
+    }
+
+    const tick = (t: number) => {
+      const r = rendererRef.current;
+      if (r) {
+        if (cameraOnRef.current && sourceKindRef.current === "camera") {
+          const v = videoRef.current;
+          if (v && v.readyState >= 2 && v.videoWidth > 0 && v.videoHeight > 0) {
+            // Track raw video dimensions (NOT capped r.width) to prevent reallocating FBOs every frame!
+            if (
+              lastCamSrcSizeRef.current.w !== v.videoWidth ||
+              lastCamSrcSizeRef.current.h !== v.videoHeight
+            ) {
+              lastCamSrcSizeRef.current = { w: v.videoWidth, h: v.videoHeight };
+              r.setSize(v.videoWidth, v.videoHeight);
+              setAspect(v.videoWidth / v.videoHeight);
+            }
+            sourceRef.current = v;
+            r.uploadSource(v);
+            if (t - lastCamRenderRef.current >= 33) {
+              lastCamRenderRef.current = t;
+              renderNow(t / 1000);
+            }
+          }
+        } else if (dirtyRef.current) {
+          renderNow(t / 1000);
+          dirtyRef.current = false;
+        }
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      // Increment generation counters to cancel any in-flight async loads/camera requests.
+      /* eslint-disable react-hooks/exhaustive-deps */
+      camGenRef.current++;
+      sceneGenRef.current++;
+      uploadGenRef.current++;
+      /* eslint-enable react-hooks/exhaustive-deps */
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((tr) => tr.stop());
+        streamRef.current = null;
+        lastCamSrcSizeRef.current = { w: 0, h: 0 };
+        setCameraOn(false);
+        if (staticRef.current) {
+          setSourceKind(staticRef.current.kind);
+        }
+      }
+      renderer?.destroy?.();
+      if (rendererRef.current === renderer) {
+        rendererRef.current = null;
+      }
+    };
+  }, [initialScene, loadBuiltInScene, renderNow]);
+
+  // Revoke any uploaded object URL only on full component unmount
+  useEffect(() => {
+    return () => {
+      if (uploadedUrlRef.current) {
+        URL.revokeObjectURL(uploadedUrlRef.current);
+        uploadedUrlRef.current = null;
+      }
+    };
+  }, []);
+
+  // Mark dirty when species params change
+  useEffect(() => {
+    dirtyRef.current = true;
+  }, [params, species.id]);
+
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    if (cameraOn) stopCamera();
+    const gen = ++uploadGenRef.current;
+    sceneGenRef.current++;
+    setActiveScene(null);
+    setSceneLoading(false);
+    const url = URL.createObjectURL(file);
+
+    try {
+      const bitmap = await createImageBitmap(file, {
+        imageOrientation: "from-image",
+      });
+      if (gen !== uploadGenRef.current) {
+        bitmap.close();
+        URL.revokeObjectURL(url);
+        return;
+      }
+      applyStatic({
+        el: bitmap,
+        url,
+        w: bitmap.width,
+        h: bitmap.height,
+        kind: "image",
+        isObjectUrl: true,
+      });
+      return;
+    } catch {
+      /* fall through to <img> decoding */
+    }
+    if (gen !== uploadGenRef.current) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      if (gen !== uploadGenRef.current) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      applyStatic({
+        el: img,
+        url,
+        w: img.naturalWidth,
+        h: img.naturalHeight,
+        kind: "image",
+        isObjectUrl: true,
+      });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (gen !== uploadGenRef.current) return;
+      setError("That file could not be read as an image. Try a JPG, PNG, or WebP.");
+    };
+    img.src = url;
+  };
+
+  const onSnapshot = async () => {
+    const r = rendererRef.current;
+    const simCanvas = canvasRef.current;
+    if (!r || !simCanvas) return;
+    setSavingCard(true);
+    try {
+      renderNow(performance.now() / 1000);
+
+      // Build a tweet-ready side-by-side comparison card PNG (1600×920)
+      const card = document.createElement("canvas");
+      const W = 1600;
+      const H = 920;
+      card.width = W;
+      card.height = H;
+      const ctx = card.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+
+      // Dark editorial background
+      ctx.fillStyle = "#0e0c0b";
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle warm top glow
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, "rgba(251, 191, 36, 0.14)");
+      grad.addColorStop(0.5, "rgba(251, 191, 36, 0.04)");
+      grad.addColorStop(1, "rgba(16, 185, 129, 0.12)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 118);
+
+      // Header text
+      ctx.fillStyle = "#f5efe2";
+      ctx.font = "600 44px Georgia, serif";
+      ctx.fillText(`Human vs ${species.name}`, 48, 66);
+
+      ctx.fillStyle = "#a8a29e";
+      ctx.font = "italic 22px Georgia, serif";
+      ctx.fillText(
+        `${species.scientificName}  ·  ${species.cones.map((c) => `${c.peakNm} nm`).join(" / ")}  ·  ${species.acuity.value} cpd  ·  ${species.fieldOfView.horizontal}° FOV`,
+        48,
+        102
+      );
+
+      // Draw side-by-side panels with object-cover crop
+      const padX = 48;
+      const gap = 24;
+      const panelW = (W - padX * 2 - gap) / 2;
+      const panelH = 680;
+      const panelY = 136;
+
+      const drawCover = (src: CanvasImageSource | null, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number, flipX = false) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(dx, dy, dw, dh, 20);
+        ctx.clip();
+        if (src && sw > 0 && sh > 0) {
+          const srcR = sw / sh;
+          const dstR = dw / dh;
+          let sx = 0, sy = 0, cw = sw, ch = sh;
+          if (srcR > dstR) {
+            cw = sh * dstR;
+            sx = (sw - cw) / 2;
+          } else {
+            ch = sw / dstR;
+            sy = (sh - ch) / 2;
+          }
+          if (flipX) {
+            ctx.translate(dx + dw, dy);
+            ctx.scale(-1, 1);
+            ctx.drawImage(src, sx, sy, cw, ch, 0, 0, dw, dh);
+          } else {
+            ctx.drawImage(src, sx, sy, cw, ch, dx, dy, dw, dh);
+          }
+        } else {
+          ctx.fillStyle = "#1c1917";
+          ctx.fillRect(dx, dy, dw, dh);
+        }
+        ctx.restore();
+      };
+
+      const origEl = sourceRef.current;
+      let ow = 0, oh = 0;
+      if (origEl instanceof HTMLVideoElement) { ow = origEl.videoWidth; oh = origEl.videoHeight; }
+      else if (origEl instanceof HTMLImageElement) { ow = origEl.naturalWidth; oh = origEl.naturalHeight; }
+      else if (origEl instanceof HTMLCanvasElement) { ow = origEl.width; oh = origEl.height; }
+      else if (typeof ImageBitmap !== "undefined" && origEl instanceof ImageBitmap) { ow = origEl.width; oh = origEl.height; }
+
+      drawCover(origEl as CanvasImageSource | null, ow, oh, padX, panelY, panelW, panelH, cameraOnRef.current && facingRef.current === "user");
+      drawCover(simCanvas, simCanvas.width, simCanvas.height, padX + panelW + gap, panelY, panelW, panelH, false);
+
+      // Panel labels
+      const drawPill = (text: string, x: number, y: number, bg: string, fg: string) => {
+        ctx.font = "700 18px ui-monospace, SFMono-Regular, monospace";
+        const tw = ctx.measureText(text).width;
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(x, y, tw + 28, 36, 18);
+        ctx.fill();
+        ctx.fillStyle = fg;
+        ctx.fillText(text, x + 14, y + 24);
+      };
+      drawPill("HUMAN · BEFORE", padX + 18, panelY + 18, "rgba(0,0,0,0.68)", "#ffffff");
+      drawPill(`${species.name.toUpperCase()} · APPROX.`, padX + panelW + gap + 18, panelY + 18, "rgba(0,0,0,0.72)", "#fcd34d");
+
+      // Footer branding
+      ctx.fillStyle = "#fcd34d";
+      ctx.font = "700 20px ui-monospace, SFMono-Regular, monospace";
+      ctx.fillText("THROUGH THEIR EYES", padX, 870);
+      ctx.fillStyle = "#a8a29e";
+      ctx.font = "500 18px system-ui, sans-serif";
+      ctx.fillText("Scientific approximation · processed on-device · github.com/iishanmakkar", padX + 260, 870);
+
+      const blob = await new Promise<Blob | null>((resolve) => card.toBlob(resolve, "image/png"));
+      if (!blob) {
+        setError("Share card export failed in this browser. Try taking a screenshot.");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `human-vs-${species.id}-eyes.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch {
+      setError("Could not create the share card PNG. Try again or take a screenshot.");
+    } finally {
+      setSavingCard(false);
+    }
+  };
+
+  const shareOnX = () => {
+    const pageUrl = typeof window !== "undefined" ? window.location.href : "";
+    const text = `Ever wondered how a ${species.name.toLowerCase()} actually sees the world? Try this free on-device animal vision simulator (${species.cones.length} cone${species.cones.length === 1 ? "" : "s"}, ${species.acuity.value} cpd, ${species.fieldOfView.horizontal}° FOV) 👀`;
+    const intent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
+    window.open(intent, "_blank", "noopener,noreferrer");
+  };
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard blocked */
+    }
+  };
+
+  const updateSliderFromClientX = (clientX: number) => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.min(98, Math.max(2, pct)));
+  };
+
+  const isCameraSource = sourceKind === "camera";
+
+  const originalMedia = isCameraSource ? (
+    <video
+      ref={videoRef}
+      autoPlay
+      playsInline
+      muted
+      className={`absolute inset-0 h-full w-full object-cover ${
+        facing === "user" ? "-scale-x-100" : ""
+      }`}
+      aria-label="Your live camera feed (original)"
+    />
+  ) : imgUrl ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={imgUrl}
+      alt={
+        sourceKind === "pattern"
+          ? "Synthetic color calibration chart (original)"
+          : sourceKind === "scene"
+            ? "Selected wild reference scene (original)"
+            : "Your uploaded photo (original)"
+      }
+      className="absolute inset-0 h-full w-full object-cover"
+      draggable={false}
+    />
+  ) : (
+    <div
+      className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-stone-900 to-amber-950"
+      aria-hidden="true"
+    />
+  );
+
+  const sharpState = !params.sharpOn
+    ? species.id === "human"
+      ? "reference"
+      : "skipped"
+    : species.acuity.value >= 60
+      ? "no blur needed"
+      : "applied";
+
+  const appliedChips = [
+    {
+      label: "Color",
+      text: params.colorOn ? "applied" : species.id === "human" ? "reference" : "skipped",
+      on: params.colorOn,
+    },
+    { label: "Sharpness", text: sharpState, on: sharpState === "applied" },
+    {
+      label: "Low-light",
+      text: params.lowOn ? "applied" : species.id === "human" ? "reference" : "skipped",
+      on: params.lowOn,
+    },
+  ];
+
+  return (
+    <div>
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+        >
+          {error} Try a recent version of Chrome, Edge, Firefox, or Safari.
+        </div>
+      )}
+
+      {/* Scene selector pills */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Built-in test scenes">
+          <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-400">
+            Scene
+          </span>
+          {BUILT_IN_SCENES.map((s) => {
+            const Icon = s.icon;
+            const active = activeScene === s.id && sourceKind !== "camera" && sourceKind !== "image";
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => loadBuiltInScene(s.id)}
+                aria-pressed={active}
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
+                  active
+                    ? "border-transparent bg-stone-900 text-[#faf8f3] shadow-sm dark:bg-amber-300 dark:text-stone-950"
+                    : "border-stone-900/15 bg-white/75 text-stone-700 hover:border-stone-900/35 hover:bg-white dark:border-stone-100/15 dark:bg-stone-900/65 dark:text-stone-200 dark:hover:border-stone-100/40"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {s.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Comparison mode segmented switch */}
+        <div
+          className="inline-flex rounded-full border border-stone-900/15 bg-white/80 p-1 backdrop-blur-sm dark:border-stone-100/15 dark:bg-stone-900/80"
+          role="group"
+          aria-label="Comparison mode"
+        >
+          {(
+            [
+              { id: "slider", label: "Slider", icon: SlidersHorizontal },
+              { id: "side", label: "Split", icon: Columns2 },
+              { id: "sim", label: "Sim only", icon: MonitorPlay },
+            ] as const
+          ).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={mode === m.id}
+              onClick={() => setMode(m.id)}
+              className={`flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+                mode === m.id
+                  ? "bg-stone-900 text-[#faf8f3] dark:bg-amber-300 dark:text-stone-950"
+                  : "text-stone-500 hover:text-foreground dark:text-stone-400"
+              }`}
+            >
+              <m.icon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{m.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Viewer stage */}
+      <div
+        ref={containerRef}
+        className={
+          mode === "side"
+            ? "grid grid-cols-1 gap-4 md:grid-cols-2"
+            : "relative select-none overflow-hidden rounded-3xl border border-stone-900/15 bg-black shadow-2xl shadow-stone-950/20 dark:border-stone-100/15 dark:shadow-black/60"
+        }
+        style={mode === "slider" ? { touchAction: "pan-y", cursor: "ew-resize" } : undefined}
+        onPointerDown={(e) => {
+          if (mode !== "slider" || draggingRef.current !== null) return;
+          draggingRef.current = e.pointerId;
+          (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+          updateSliderFromClientX(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (draggingRef.current === e.pointerId && mode === "slider") {
+            updateSliderFromClientX(e.clientX);
+          }
+        }}
+        onPointerUp={(e) => {
+          if (draggingRef.current === e.pointerId) draggingRef.current = null;
+        }}
+        onPointerCancel={(e) => {
+          if (draggingRef.current === e.pointerId) draggingRef.current = null;
+        }}
+      >
+        {/* Original pane: stays mounted (not display:none) in sim mode so live <video> keeps decoding */}
+        <div
+          className={
+            mode === "slider"
+              ? "absolute inset-0 z-10"
+              : mode === "side"
+                ? "relative w-full min-w-0 overflow-hidden rounded-3xl border border-stone-900/15 bg-black shadow-xl dark:border-stone-100/15"
+                : "pointer-events-none absolute h-px w-px overflow-hidden opacity-0"
+          }
+          style={{
+            aspectRatio: mode === "side" ? `${aspect}` : undefined,
+            clipPath: mode === "slider" ? `inset(0 ${100 - sliderPos}% 0 0)` : undefined,
+          }}
+          aria-hidden={mode === "sim"}
+        >
+          {originalMedia}
+          {(mode === "side" || mode === "slider") && (
+            <span className="absolute left-3.5 top-3.5 z-20 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+              Human · before
+            </span>
+          )}
+        </div>
+
+        {/* Simulation pane (WebGL canvas never remounts across mode changes) */}
+        <div
+          className={
+            mode === "side"
+              ? "relative w-full min-w-0 overflow-hidden rounded-3xl border border-stone-900/15 bg-black shadow-xl dark:border-stone-100/15"
+              : "relative w-full"
+          }
+          style={{ aspectRatio: `${aspect}` }}
+        >
+          <canvas
+            ref={canvasRef}
+            role="img"
+            className="absolute inset-0 h-full w-full"
+            aria-label={`Simulation of ${species.name} vision`}
+          />
+          {(!ready || sceneLoading) && !error && (
+            <div className="absolute inset-0 flex items-center justify-center bg-stone-950/70 text-sm text-stone-200 backdrop-blur-sm">
+              <Loader2 className="mr-2 h-5 w-5 animate-spin text-amber-300" aria-hidden="true" />
+              {ready ? "Loading scene…" : "Starting WebGL renderer…"}
+            </div>
+          )}
+          <span className="absolute right-3.5 top-3.5 rounded-full border border-amber-300/30 bg-black/60 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-200 backdrop-blur-md">
+            {species.name} · approx.
+          </span>
+          {mode === "slider" && (
+            <>
+              <div
+                className="pointer-events-none absolute inset-y-0 z-20 w-[2px] bg-white/95 shadow-[0_0_16px_rgba(0,0,0,0.75)]"
+                style={{ left: `${sliderPos}%` }}
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-stone-950/75 text-amber-200 shadow-2xl backdrop-blur-md"
+                style={{ left: `${sliderPos}%` }}
+                aria-hidden="true"
+              >
+                <ChevronsLeftRight className="h-5 w-5" />
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Accessible keyboard slider control */}
+      {mode === "slider" && (
+        <div className="mt-3 flex items-center gap-3 text-xs font-medium text-stone-500 dark:text-stone-400">
+          <span className="shrink-0">Human</span>
+          <input
+            type="range"
+            min={2}
+            max={98}
+            value={sliderPos}
+            onChange={(e) => setSliderPos(Number(e.target.value))}
+            className="w-full accent-amber-600 dark:accent-amber-300"
+            aria-label="Before and after comparison slider position"
+          />
+          <span className="shrink-0">{species.name}</span>
+          <span className="w-10 shrink-0 text-right font-mono tabular-nums">
+            {Math.round(sliderPos)}%
+          </span>
+        </div>
+      )}
+
+      {/* Action buttons */}
+      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className="btn-primary min-h-[44px] !px-5 !py-2.5 text-xs"
+        >
+          <ImagePlus className="mr-1.5 h-4 w-4" aria-hidden="true" /> Upload your photo
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          aria-label="Upload an image"
+          onChange={(e) => {
+            void onFile(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+
+        {cameraOn ? (
+          <button
+            type="button"
+            onClick={stopCamera}
+            className="btn-outline min-h-[44px] !px-4 !py-2.5 text-xs"
+          >
+            <CameraOff className="mr-1.5 h-4 w-4" aria-hidden="true" /> Stop camera
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={cameraBusy}
+            onClick={() => void startCamera(facing)}
+            className="btn-outline min-h-[44px] !px-4 !py-2.5 text-xs disabled:opacity-60"
+          >
+            {cameraBusy ? (
+              <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Camera className="mr-1.5 h-4 w-4" aria-hidden="true" />
+            )}
+            Use live camera
+          </button>
+        )}
+
+        {cameraOn && (
+          <button
+            type="button"
+            disabled={cameraBusy}
+            onClick={() => {
+              const next = facing === "user" ? "environment" : "user";
+              void startCamera(next);
+            }}
+            className="btn-ghost min-h-[44px] !px-3 !py-2.5 text-xs disabled:opacity-40"
+            aria-label="Switch between front and back camera"
+          >
+            <SwitchCamera className="mr-1.5 h-4 w-4" aria-hidden="true" /> Flip camera
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => void onSnapshot()}
+          disabled={!ready || savingCard}
+          className="btn-outline min-h-[44px] !px-4 !py-2.5 text-xs disabled:opacity-50"
+          title="Download side-by-side comparison PNG ready to post on X"
+        >
+          {savingCard ? (
+            <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />
+          )}
+          Save share card
+        </button>
+
+        <button
+          type="button"
+          onClick={shareOnX}
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-stone-900/20 bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-stone-700 active:scale-[0.98] dark:border-white/20 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+        >
+          <Share2 className="h-3.5 w-3.5" aria-hidden="true" /> Share on X
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void copyLink()}
+          className="btn-ghost min-h-[44px] !px-3 !py-2.5 text-xs"
+          aria-label="Copy link to this species view"
+        >
+          {copied ? (
+            <>
+              <Check className="mr-1 h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              Copied
+            </>
+          ) : (
+            <>
+              <Copy className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+              Copy link
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Effect status chips */}
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+        {appliedChips.map((c) => (
+          <span
+            key={c.label}
+            className={`rounded-full border px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+              c.on
+                ? "border-emerald-300/60 bg-emerald-50 text-emerald-800 dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                : "border-stone-900/10 bg-stone-900/[0.04] text-stone-500 dark:border-stone-100/10 dark:bg-white/[0.05] dark:text-stone-400"
+            }`}
+          >
+            {c.label}: {c.text}
+          </span>
+        ))}
+        {compatMode && (
+          <span className="rounded-full border border-sky-300/60 bg-sky-50 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-sky-800 dark:border-sky-700/60 dark:bg-sky-950/50 dark:text-sky-300">
+            CPU compatibility mode
+          </span>
+        )}
+        <span className="text-[11px] text-stone-500 dark:text-stone-400">
+          On-device processing · nothing uploaded
+        </span>
+      </div>
+
+      {cameraError && (
+        <p
+          className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+          role="alert"
+        >
+          {cameraError}
+        </p>
+      )}
+    </div>
+  );
+}

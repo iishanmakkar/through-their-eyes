@@ -1,0 +1,60 @@
+{
+  "id": "dragonfly",
+  "name": "Common Dragonfly",
+  "scientificName": "Sympetrum frequens",
+  "category": "insect",
+  "summary": "Dragonflies have enormous compound eyes with up to 30,000 facets each. They see nearly 360 degrees, have exceptional motion detection, and can see ultraviolet and polarized light.",
+  "cones": [
+    {
+      "peakNm": 340,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 430,
+      "relativeSensitivity": 1,
+      "label": "Blue"
+    },
+    {
+      "peakNm": 520,
+      "relativeSensitivity": 1,
+      "label": "Green"
+    }
+  ],
+  "acuity": {
+    "value": 2,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sympetrum frequens"
+  },
+  "fieldOfView": {
+    "horizontal": 360,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Sympetrum frequens"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.1,
+    "label": "UNKNOWN"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Libellulid relatives have 15-33 opsin genes (Futahashi et al. 2015); this 3-peak summary is a simplification"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Sympetrum frequens"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

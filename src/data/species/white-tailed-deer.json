@@ -1,0 +1,55 @@
+{
+  "id": "white-tailed-deer",
+  "name": "White-tailed Deer",
+  "scientificName": "Odocoileus virginianus",
+  "category": "mammal",
+  "summary": "Deer are dichromats sensitive to short and medium wavelengths. They see blues well but struggle with oranges and reds — which is why hunter orange appears muted to them.",
+  "cones": [
+    {
+      "peakNm": 455,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 537,
+      "relativeSensitivity": 1,
+      "label": "Medium (green-yellow)"
+    }
+  ],
+  "acuity": {
+    "value": 15,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Odocoileus virginianus"
+  },
+  "fieldOfView": {
+    "horizontal": 310,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Odocoileus virginianus"
+  },
+  "lowLight": {
+    "brightness": 1.1,
+    "noise": 0.1,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Odocoileus virginianus ERG flicker photometry (Jacobs et al. 1994, two cervids; DOI pending manual add)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Odocoileus virginianus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,76 @@
+{
+  "id": "chimpanzee",
+  "name": "Chimpanzee",
+  "scientificName": "Pan troglodytes",
+  "category": "mammal",
+  "summary": "Chimpanzees are trichromats like humans, with red, green, and blue cones. Their color vision is very similar to ours, though subtle differences in cone sensitivity may shift how they perceive hues.",
+  "cones": [
+    {
+      "peakNm": 430,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 530,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 560,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 50,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Pan troglodytes"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Pan troglodytes"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.05,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": false,
+      "label": "MEASURED",
+      "sourceSpecies": "Pan troglodytes"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Pan troglodytes"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "UNKNOWN"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "ERG Measurements of the Spectral Sensitivity of Common Chimpanzee (Pan troglodytes)",
+      "authors": [
+        "Jacobs",
+        "Deegan",
+        "Moran"
+      ],
+      "year": 1996,
+      "doi": "10.1016/0042-6989(95)00335-5",
+      "measurementMethod": "Electroretinography",
+      "speciesTested": [
+        "Pan troglodytes"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

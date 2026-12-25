@@ -1,0 +1,71 @@
+{
+  "id": "rat",
+  "name": "Brown Rat",
+  "scientificName": "Rattus norvegicus",
+  "category": "mammal",
+  "summary": "Rats are dichromats sensitive to ultraviolet and green. Their world is blurry and dominated by motion, with limited color discrimination compared to humans.",
+  "cones": [
+    {
+      "peakNm": 360,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 508,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    }
+  ],
+  "acuity": {
+    "value": 5,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Rattus norvegicus"
+  },
+  "fieldOfView": {
+    "horizontal": 220,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Rattus norvegicus"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Rattus norvegicus"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Rattus norvegicus"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Retinal receptors in rodents maximally sensitive to ultraviolet light",
+      "authors": [
+        "Jacobs",
+        "Neitz",
+        "Deegan"
+      ],
+      "year": 1991,
+      "doi": "10.1038/353655a0",
+      "measurementMethod": "Microspectrophotometry/behavioral (see paper)",
+      "speciesTested": [
+        "Rattus norvegicus"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

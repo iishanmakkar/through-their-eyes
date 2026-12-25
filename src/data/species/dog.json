@@ -1,0 +1,73 @@
+{
+  "id": "dog",
+  "name": "Dog",
+  "scientificName": "Canis lupus familiaris",
+  "category": "mammal",
+  "summary": "Dogs are dichromats with two cone types. They see a world of blues and yellows, with reds and greens appearing muted. They also excel at low-light vision and motion detection.",
+  "cones": [
+    {
+      "peakNm": 432,
+      "relativeSensitivity": 1,
+      "label": "Short-wavelength (blue)"
+    },
+    {
+      "peakNm": 555,
+      "relativeSensitivity": 1,
+      "label": "Medium-to-long wavelength (yellow-green)"
+    }
+  ],
+  "acuity": {
+    "value": 20,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Canis lupus familiaris (behavioral estimates vary)"
+  },
+  "fieldOfView": {
+    "horizontal": 250,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Canis lupus familiaris"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "MEASURED",
+      "sourceSpecies": "Canis lupus familiaris"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Canis lupus familiaris"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "ESTIMATED",
+  "citations": [
+    {
+      "title": "Photopigments of dogs and foxes and their implications for canid vision",
+      "authors": [
+        "Jacobs",
+        "Deegan",
+        "Crognale",
+        "Fenwick"
+      ],
+      "year": 1993,
+      "doi": "10.1017/S0952523800003291",
+      "measurementMethod": "Electroretinographic flicker photometry",
+      "speciesTested": [
+        "Canis lupus familiaris",
+        "Vulpes vulpes"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

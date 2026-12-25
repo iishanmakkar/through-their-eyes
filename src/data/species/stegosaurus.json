@@ -1,0 +1,61 @@
+{
+  "id": "stegosaurus",
+  "name": "Stegosaurus",
+  "scientificName": "Stegosaurus stenops",
+  "category": "reptile",
+  "summary": "Stegosaurus vision is inferred from archosaur relatives. Its small brain and eye placement suggest limited acuity but a wide field of view for detecting threats. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "cones": [
+    {
+      "peakNm": 424,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 502,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 546,
+      "relativeSensitivity": 1,
+      "label": "Long (red-orange)"
+    }
+  ],
+  "acuity": {
+    "value": 8,
+    "label": "INFERRED",
+    "sourceSpecies": "Alligator mississippiensis"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "INFERRED",
+    "sourceSpecies": "Alligator mississippiensis"
+  },
+  "lowLight": {
+    "brightness": 0.8,
+    "noise": 0.2,
+    "label": "INFERRED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

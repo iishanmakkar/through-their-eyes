@@ -1,0 +1,60 @@
+{
+  "id": "betta-fish",
+  "name": "Betta Fish",
+  "scientificName": "Betta splendens",
+  "category": "fish",
+  "summary": "Betta fish have good color vision used for social displays and territorial behavior. Males use bright colors to attract females and intimidate rivals.",
+  "cones": [
+    {
+      "peakNm": 440,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 500,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 560,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 6,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Betta splendens"
+  },
+  "fieldOfView": {
+    "horizontal": 180,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Betta splendens"
+  },
+  "lowLight": {
+    "brightness": 0.9,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Betta splendens opsin transcriptomics (Gerwin et al. 2024); no MSP peaks measured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Betta splendens"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

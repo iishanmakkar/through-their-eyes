@@ -1,0 +1,58 @@
+{
+  "id": "human",
+  "name": "Human",
+  "scientificName": "Homo sapiens",
+  "category": "mammal",
+  "summary": "Humans are trichromats with red, green, and blue cones. This is the reference view — unmodified, full color, typical daylight acuity. Cone peaks use the microspectrophotometry convention (Dartnall et al. 1983, DOI to be added after manual check); psychophysical fundamentals differ slightly.",
+  "cones": [
+    {
+      "peakNm": 420,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 530,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 560,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 60,
+    "label": "MEASURED",
+    "sourceSpecies": "Homo sapiens"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": 130,
+    "label": "MEASURED",
+    "sourceSpecies": "Homo sapiens"
+  },
+  "lowLight": {
+    "brightness": 1,
+    "noise": 0.05,
+    "label": "MEASURED"
+  },
+  "effects": {
+    "color": {
+      "enabled": false,
+      "label": "MEASURED"
+    },
+    "sharpness": {
+      "enabled": false,
+      "label": "MEASURED"
+    },
+    "lowLight": {
+      "enabled": false,
+      "label": "MEASURED"
+    }
+  },
+  "overallConfidence": "MEASURED",
+  "citations": [],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,76 @@
+{
+  "id": "penguin",
+  "name": "Emperor Penguin",
+  "scientificName": "Aptenodytes forsteri",
+  "category": "bird",
+  "summary": "Penguins have vision adapted for underwater hunting. Their eyes are flattened for seeing in water, and penguins are trichromats — but dim blue-green ocean light still dominates what they catch best.",
+  "cones": [
+    {
+      "peakNm": 450,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 530,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 10,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Aptenodytes forsteri"
+  },
+  "fieldOfView": {
+    "horizontal": 200,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Aptenodytes forsteri"
+  },
+  "lowLight": {
+    "brightness": 1.1,
+    "noise": 0.15,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Penguin relatives (trichromacy per penguin-wide reviews); Aptenodytes peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Aptenodytes forsteri"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [
+    {
+      "title": "Vision of the Humboldt penguin (Spheniscus humboldti) in air and water",
+      "authors": [
+        "Sivak",
+        "Howland",
+        "McGill-Harelstad"
+      ],
+      "year": 1987,
+      "doi": "10.1098/rspb.1987.0005",
+      "measurementMethod": "Refractive/accommodative measurements (no cone peaks)",
+      "speciesTested": [
+        "Spheniscus humboldti"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}

@@ -1,0 +1,84 @@
+{
+  "id": "hummingbird",
+  "name": "Ruby-throated Hummingbird",
+  "scientificName": "Archilochus colubris",
+  "category": "bird",
+  "summary": "Hummingbirds are tetrachromats with ultraviolet sensitivity. They use color to find nectar-rich flowers and can see ultraviolet patterns that guide them to food sources.",
+  "cones": [
+    {
+      "peakNm": 370,
+      "relativeSensitivity": 1,
+      "label": "Ultraviolet"
+    },
+    {
+      "peakNm": 445,
+      "relativeSensitivity": 1,
+      "label": "Short (blue)"
+    },
+    {
+      "peakNm": 505,
+      "relativeSensitivity": 1,
+      "label": "Medium (green)"
+    },
+    {
+      "peakNm": 570,
+      "relativeSensitivity": 1,
+      "label": "Long (red)"
+    }
+  ],
+  "acuity": {
+    "value": 35,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Archilochus colubris"
+  },
+  "fieldOfView": {
+    "horizontal": 300,
+    "vertical": null,
+    "label": "ESTIMATED",
+    "sourceSpecies": "Archilochus colubris"
+  },
+  "lowLight": {
+    "brightness": 0.7,
+    "noise": 0.2,
+    "label": "ESTIMATED"
+  },
+  "effects": {
+    "color": {
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Trochilidae relatives; Archilochus peaks unmeasured"
+    },
+    "sharpness": {
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Archilochus colubris"
+    },
+    "lowLight": {
+      "enabled": true,
+      "label": "ESTIMATED"
+    }
+  },
+  "overallConfidence": "INFERRED",
+  "citations": [
+    {
+      "title": "Wild hummingbirds discriminate nonspectral colors",
+      "authors": [
+        "Stoddard",
+        "Eyster",
+        "Hogan",
+        "Morris",
+        "Soucy",
+        "Inouye"
+      ],
+      "year": 2020,
+      "doi": "10.1073/pnas.1919377117",
+      "measurementMethod": "Spectrophotometry across bird species including hummingbirds (not Archilochus-specific peaks)",
+      "speciesTested": [
+        "Trochilidae (family level)"
+      ],
+      "verified": false
+    }
+  ],
+  "illustration": null,
+  "live": false
+}
