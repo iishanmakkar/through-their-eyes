@@ -1,0 +1,82 @@
+# Through Their Eyes — Animal Vision Simulator
+
+> Interactive WebGL2 browser simulator showing scientific approximations of how 68 animals (mammals, birds, reptiles, amphibians, fish, insects, and five inferred dinosaurs) perceive color, sharpness, field of view, and dim light. All photos and live camera feeds stay 100% on the user's device.
+
+## Key Facts & Transparency
+- URL: https://through-their-eyes-lime.vercel.app
+- Source Code: https://github.com/iishanmakkar/through-their-eyes
+- Author: Ishan Makkar (https://github.com/iishanmakkar)
+- Species Count: 68
+- Citations: All 68 species carry peer-reviewed Crossref-verified DOIs.
+- Scientific honesty: Colors are translated for human eyes rather than literal subjective animal experience. Every effect is labelled MEASURED, ESTIMATED, INFERRED, or UNKNOWN. Invisible UV, infrared thermal sensing, and polarization are explained rather than faked on standard RGB photos.
+- Privacy: 100% local WebGL2 / Canvas processing — zero uploads.
+
+## Species Pages
+- [Leafcutter Ant (Atta cephalotes)](https://through-their-eyes-lime.vercel.app/view/ant): insect, 2 cone(s) [350 nm, 510 nm], 1 cpd, 300° FOV — INFERRED.
+- [Axolotl (Ambystoma mexicanum)](https://through-their-eyes-lime.vercel.app/view/axolotl): amphibian, 3 cone(s) [365 nm, 438 nm, 580 nm], 3 cpd, 160° FOV — INFERRED.
+- [Bald Eagle (Haliaeetus leucocephalus)](https://through-their-eyes-lime.vercel.app/view/bald-eagle): bird, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 140 cpd, 280° FOV — ESTIMATED.
+- [Barn Owl (Tyto alba)](https://through-their-eyes-lime.vercel.app/view/barn-owl): bird, 2 cone(s) [463 nm, 555 nm], 4 cpd, 110° FOV — ESTIMATED.
+- [Little Brown Bat (Myotis lucifugus)](https://through-their-eyes-lime.vercel.app/view/bat): mammal, 2 cone(s) [360 nm, 555 nm], 0.3 cpd, 160° FOV — INFERRED.
+- [Betta Fish (Betta splendens)](https://through-their-eyes-lime.vercel.app/view/betta-fish): fish, 3 cone(s) [440 nm, 500 nm, 560 nm], 6 cpd, 295° FOV — INFERRED.
+- [Brachiosaurus (Brachiosaurus altithorax)](https://through-their-eyes-lime.vercel.app/view/brachiosaurus): reptile, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 10 cpd, 260° FOV — INFERRED.
+- [Bullfrog (Lithobates catesbeianus)](https://through-their-eyes-lime.vercel.app/view/bullfrog): amphibian, 2 cone(s) [432 nm, 568 nm], 4 cpd, 250° FOV — ESTIMATED.
+- [Cat (Felis catus)](https://through-their-eyes-lime.vercel.app/view/cat): mammal, 2 cone(s) [450 nm, 550 nm], 9.5 cpd, 200° FOV — ESTIMATED.
+- [Chicken (Gallus gallus domesticus)](https://through-their-eyes-lime.vercel.app/view/chicken): bird, 4 cone(s) [415 nm, 455 nm, 508 nm, 571 nm], 7 cpd, 300° FOV — ESTIMATED.
+- [Chimpanzee (Pan troglodytes)](https://through-their-eyes-lime.vercel.app/view/chimpanzee): mammal, 3 cone(s) [430 nm, 530 nm, 560 nm], 50 cpd, 180° FOV — ESTIMATED.
+- [Clownfish (Amphiprion ocellaris)](https://through-their-eyes-lime.vercel.app/view/clownfish): fish, 4 cone(s) [386 nm, 497 nm, 515 nm, 535 nm], 8 cpd, 200° FOV — ESTIMATED.
+- [Atlantic Cod (Gadus morhua)](https://through-their-eyes-lime.vercel.app/view/cod): fish, 2 cone(s) [446 nm, 517 nm], 6 cpd, 300° FOV — ESTIMATED.
+- [Common Cuttlefish (Sepia officinalis)](https://through-their-eyes-lime.vercel.app/view/common-cuttlefish): fish, 1 cone(s) [492 nm], 6 cpd, 200° FOV — ESTIMATED.
+- [Cow (Bos taurus)](https://through-their-eyes-lime.vercel.app/view/cow): mammal, 2 cone(s) [449 nm, 554 nm], 2.5 cpd, 315° FOV — ESTIMATED.
+- [House Cricket (Acheta domesticus)](https://through-their-eyes-lime.vercel.app/view/cricket): insect, 3 cone(s) [332 nm, 445 nm, 515 nm], 1 cpd, 300° FOV — INFERRED.
+- [Saltwater Crocodile (Crocodylus porosus)](https://through-their-eyes-lime.vercel.app/view/crocodile): reptile, 3 cone(s) [424 nm, 502 nm, 546 nm], 8.8 cpd, 287° FOV — MEASURED.
+- [American Crow (Corvus brachyrhynchos)](https://through-their-eyes-lime.vercel.app/view/crow): bird, 4 cone(s) [405 nm, 445 nm, 505 nm, 570 nm], 8.4 cpd, 270° FOV — INFERRED.
+- [Dog (Canis lupus familiaris)](https://through-their-eyes-lime.vercel.app/view/dog): mammal, 2 cone(s) [432 nm, 555 nm], 14 cpd, 250° FOV — ESTIMATED.
+- [Common Dragonfly (Sympetrum frequens)](https://through-their-eyes-lime.vercel.app/view/dragonfly): insect, 4 cone(s) [355 nm, 410 nm, 520 nm, 620 nm], 2 cpd, 360° FOV — INFERRED.
+- [Mallard Duck (Anas platyrhynchos)](https://through-their-eyes-lime.vercel.app/view/duck): bird, 4 cone(s) [420 nm, 452 nm, 502 nm, 570 nm], 12 cpd, 360° FOV — INFERRED.
+- [African Elephant (Loxodonta africana)](https://through-their-eyes-lime.vercel.app/view/elephant): mammal, 2 cone(s) [419 nm, 552 nm], 13.5 cpd, 313° FOV — ESTIMATED.
+- [Common Firefly (Photinus pyralis)](https://through-their-eyes-lime.vercel.app/view/firefly): insect, 1 cone(s) [545 nm], 1 cpd, 300° FOV — ESTIMATED.
+- [Greater Flamingo (Phoenicopterus roseus)](https://through-their-eyes-lime.vercel.app/view/flamingo): bird, 4 cone(s) [408 nm, 445 nm, 505 nm, 570 nm], 10 cpd, 300° FOV — INFERRED.
+- [Tokay Gecko (Gekko gecko)](https://through-their-eyes-lime.vercel.app/view/gecko): reptile, 3 cone(s) [364 nm, 467 nm, 521 nm], 8 cpd, 180° FOV — MEASURED.
+- [Goldfish (Carassius auratus)](https://through-their-eyes-lime.vercel.app/view/goldfish): fish, 4 cone(s) [356 nm, 447 nm, 537 nm, 623 nm], 6 cpd, 240° FOV — ESTIMATED.
+- [Desert Locust (Schistocerca gregaria)](https://through-their-eyes-lime.vercel.app/view/grasshopper): insect, 3 cone(s) [339 nm, 441 nm, 514 nm], 0.5 cpd, 300° FOV — INFERRED.
+- [Great Horned Owl (Bubo virginianus)](https://through-their-eyes-lime.vercel.app/view/great-horned-owl): bird, 3 cone(s) [463 nm, 503 nm, 555 nm], 6 cpd, 110° FOV — ESTIMATED.
+- [Guinea Pig (Cavia porcellus)](https://through-their-eyes-lime.vercel.app/view/guinea-pig): mammal, 2 cone(s) [429 nm, 529 nm], 2 cpd, 330° FOV — ESTIMATED.
+- [Honey Bee (Apis mellifera)](https://through-their-eyes-lime.vercel.app/view/honey-bee): insect, 3 cone(s) [344 nm, 436 nm, 544 nm], 0.5 cpd, 280° FOV — ESTIMATED.
+- [Horse (Equus caballus)](https://through-their-eyes-lime.vercel.app/view/horse): mammal, 2 cone(s) [428 nm, 539 nm], 23 cpd, 350° FOV — ESTIMATED.
+- [House Mouse (Mus musculus)](https://through-their-eyes-lime.vercel.app/view/house-mouse): mammal, 2 cone(s) [360 nm, 508 nm], 0.5 cpd, 275° FOV — ESTIMATED.
+- [Housefly (Musca domestica)](https://through-their-eyes-lime.vercel.app/view/housefly): insect, 3 cone(s) [340 nm, 440 nm, 540 nm], 0.3 cpd, 360° FOV — INFERRED.
+- [Human (Homo sapiens)](https://through-their-eyes-lime.vercel.app/view/human): mammal, 3 cone(s) [420 nm, 530 nm, 560 nm], 60 cpd, 200° FOV — MEASURED.
+- [Ruby-throated Hummingbird (Archilochus colubris)](https://through-their-eyes-lime.vercel.app/view/hummingbird): bird, 4 cone(s) [370 nm, 445 nm, 505 nm, 570 nm], 6 cpd, 300° FOV — INFERRED.
+- [Green Iguana (Iguana iguana)](https://through-their-eyes-lime.vercel.app/view/iguana): reptile, 4 cone(s) [365 nm, 450 nm, 495 nm, 560 nm], 15 cpd, 260° FOV — INFERRED.
+- [Komodo Dragon (Varanus komodoensis)](https://through-their-eyes-lime.vercel.app/view/komodo-dragon): reptile, 4 cone(s) [365 nm, 445 nm, 495 nm, 565 nm], 10 cpd, 200° FOV — INFERRED.
+- [Seven-spot Ladybug (Coccinella septempunctata)](https://through-their-eyes-lime.vercel.app/view/ladybug): insect, 2 cone(s) [365 nm, 500 nm], 1 cpd, 300° FOV — INFERRED.
+- [Mantis Shrimp (Odontodactylus scyllarus)](https://through-their-eyes-lime.vercel.app/view/mantis-shrimp): fish, 5 cone(s) [330 nm, 400 nm, 450 nm, 500 nm, 560 nm], 1 cpd, 200° FOV — INFERRED.
+- [Monarch Butterfly (Danaus plexippus)](https://through-their-eyes-lime.vercel.app/view/monarch-butterfly): insect, 3 cone(s) [340 nm, 435 nm, 545 nm], 0.7 cpd, 320° FOV — INFERRED.
+- [Anopheles Mosquito (Anopheles gambiae)](https://through-their-eyes-lime.vercel.app/view/mosquito): insect, 2 cone(s) [335 nm, 523 nm], 0.08 cpd, 300° FOV — INFERRED.
+- [Common Ostrich (Struthio camelus)](https://through-their-eyes-lime.vercel.app/view/ostrich): bird, 4 cone(s) [405 nm, 445 nm, 505 nm, 570 nm], 20 cpd, 290° FOV — INFERRED.
+- [African Grey Parrot (Psittacus erithacus)](https://through-their-eyes-lime.vercel.app/view/parrot): bird, 4 cone(s) [371 nm, 440 nm, 508 nm, 566 nm], 10 cpd, 300° FOV — INFERRED.
+- [Emperor Penguin (Aptenodytes forsteri)](https://through-their-eyes-lime.vercel.app/view/penguin): bird, 3 cone(s) [403 nm, 450 nm, 543 nm], 15 cpd, 200° FOV — INFERRED.
+- [Pig (Sus scrofa domesticus)](https://through-their-eyes-lime.vercel.app/view/pig): mammal, 2 cone(s) [439 nm, 556 nm], 5 cpd, 310° FOV — ESTIMATED.
+- [Rabbit (Oryctolagus cuniculus)](https://through-their-eyes-lime.vercel.app/view/rabbit): mammal, 2 cone(s) [425 nm, 509 nm], 3 cpd, 340° FOV — ESTIMATED.
+- [Brown Rat (Rattus norvegicus)](https://through-their-eyes-lime.vercel.app/view/rat): mammal, 2 cone(s) [360 nm, 508 nm], 1 cpd, 285° FOV — ESTIMATED.
+- [Rattlesnake (Crotalus atrox)](https://through-their-eyes-lime.vercel.app/view/rattlesnake): reptile, 2 cone(s) [360 nm, 550 nm], 2.6 cpd, 270° FOV — ESTIMATED.
+- [Red-eared Slider Turtle (Trachemys scripta elegans)](https://through-their-eyes-lime.vercel.app/view/red-eared-slider): reptile, 4 cone(s) [372 nm, 458 nm, 515 nm, 617 nm], 12 cpd, 220° FOV — MEASURED.
+- [Rhesus Macaque (Macaca mulatta)](https://through-their-eyes-lime.vercel.app/view/rhesus-macaque): mammal, 3 cone(s) [430 nm, 535 nm, 565 nm], 55 cpd, 170° FOV — ESTIMATED.
+- [Rock Pigeon (Columba livia)](https://through-their-eyes-lime.vercel.app/view/rock-pigeon): bird, 4 cone(s) [409 nm, 452 nm, 507 nm, 567 nm], 12 cpd, 316° FOV — ESTIMATED.
+- [Tiger Salamander (Ambystoma tigrinum)](https://through-their-eyes-lime.vercel.app/view/salamander): amphibian, 3 cone(s) [356 nm, 438 nm, 615 nm], 4 cpd, 180° FOV — MEASURED.
+- [Atlantic Salmon (Salmo salar)](https://through-their-eyes-lime.vercel.app/view/salmon): fish, 4 cone(s) [365 nm, 434 nm, 510 nm, 565 nm], 10 cpd, 200° FOV — ESTIMATED.
+- [Green Sea Turtle (Chelonia mydas)](https://through-their-eyes-lime.vercel.app/view/sea-turtle): reptile, 4 cone(s) [368 nm, 440 nm, 502 nm, 562 nm], 10 cpd, 220° FOV — ESTIMATED.
+- [Lined Seahorse (Hippocampus erectus)](https://through-their-eyes-lime.vercel.app/view/seahorse): fish, 4 cone(s) [460 nm, 520 nm, 537 nm, 560 nm], 6 cpd, 220° FOV — INFERRED.
+- [Great White Shark (Carcharodon carcharias)](https://through-their-eyes-lime.vercel.app/view/shark): fish, 1 cone(s) [532 nm], 5 cpd, 320° FOV — ESTIMATED.
+- [Sheep (Ovis aries)](https://through-their-eyes-lime.vercel.app/view/sheep): mammal, 2 cone(s) [449 nm, 554 nm], 13 cpd, 310° FOV — ESTIMATED.
+- [Eastern Gray Squirrel (Sciurus carolinensis)](https://through-their-eyes-lime.vercel.app/view/squirrel): mammal, 2 cone(s) [444 nm, 543 nm], 3.9 cpd, 290° FOV — ESTIMATED.
+- [Stegosaurus (Stegosaurus stenops)](https://through-their-eyes-lime.vercel.app/view/stegosaurus): reptile, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 8 cpd, 300° FOV — INFERRED.
+- [American Toad (Anaxyrus americanus)](https://through-their-eyes-lime.vercel.app/view/toad): amphibian, 2 cone(s) [432 nm, 568 nm], 3 cpd, 250° FOV — INFERRED.
+- [Red-eyed Tree Frog (Agalychnis callidryas)](https://through-their-eyes-lime.vercel.app/view/tree-frog): amphibian, 2 cone(s) [430 nm, 545 nm], 4 cpd, 180° FOV — INFERRED.
+- [Tyrannosaurus Rex (Tyrannosaurus rex)](https://through-their-eyes-lime.vercel.app/view/trex): reptile, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 30 cpd, 280° FOV — INFERRED.
+- [Triceratops (Triceratops horridus)](https://through-their-eyes-lime.vercel.app/view/triceratops): reptile, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 15 cpd, 320° FOV — INFERRED.
+- [Atlantic Bluefin Tuna (Thunnus thynnus)](https://through-their-eyes-lime.vercel.app/view/tuna): fish, 2 cone(s) [426 nm, 485 nm], 12 cpd, 300° FOV — INFERRED.
+- [Veiled Chameleon (Chamaeleo calyptratus)](https://through-their-eyes-lime.vercel.app/view/veiled-chameleon): reptile, 4 cone(s) [380 nm, 445 nm, 495 nm, 575 nm], 9 cpd, 342° FOV — ESTIMATED.
+- [Velociraptor (Velociraptor mongoliensis)](https://through-their-eyes-lime.vercel.app/view/velociraptor): reptile, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 25 cpd, 220° FOV — INFERRED.
+- [White-tailed Deer (Odocoileus virginianus)](https://through-their-eyes-lime.vercel.app/view/white-tailed-deer): mammal, 2 cone(s) [455 nm, 537 nm], 5 cpd, 310° FOV — ESTIMATED.
+- [Zebrafish (Danio rerio)](https://through-their-eyes-lime.vercel.app/view/zebrafish): fish, 4 cone(s) [355 nm, 416 nm, 486 nm, 558 nm], 0.6 cpd, 180° FOV — ESTIMATED.

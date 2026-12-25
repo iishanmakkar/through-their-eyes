@@ -12,6 +12,8 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { ArrowRight, Microscope, UploadCloud, ShieldCheck, Share2 } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
 import { BrandLogo } from "@/components/brand-logo";
+import { HOME_FAQS } from "@/lib/site";
+import { ChevronDown } from "lucide-react";
 
 const featureSteps = [
   {
@@ -241,9 +243,9 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
           <ScrollReveal>
             <div className="glass grid gap-8 rounded-3xl p-8 md:grid-cols-2 md:items-center md:p-10">
               <div>
-                <h3 className="font-serif text-3xl font-medium tracking-tight text-stone-900 dark:text-stone-50">
+                <h2 className="font-serif text-3xl font-medium tracking-tight text-stone-900 dark:text-stone-50">
                   Science you can check yourself
-                </h3>
+                </h2>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-600 dark:text-stone-300 md:text-base">
                   Every value is labelled measured, estimated, inferred, or unknown. Missing
                   effects are skipped honestly instead of guessed — and each DOI link is ready
@@ -264,6 +266,42 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
                   </li>
                 ))}
               </ul>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* Frequently Asked Questions (synced 1:1 with FAQPage JSON-LD) */}
+        <section
+          id="faq"
+          className="mx-auto max-w-4xl scroll-mt-20 px-4 pb-20 md:px-8 lg:px-12"
+        >
+          <ScrollReveal>
+            <div className="mb-10 text-center">
+              <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-amber-800 dark:text-amber-300">
+                Common questions
+              </p>
+              <h2 className="font-serif text-3xl font-medium tracking-tight text-stone-900 dark:text-stone-50 md:text-4xl">
+                Frequently asked questions
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {HOME_FAQS.map((item) => (
+                <details
+                  key={item.question}
+                  className="glass group rounded-2xl px-6 py-4 transition-colors open:border-amber-600/30 dark:open:border-amber-300/30"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-stone-900 dark:text-stone-50">
+                    <span>{item.question}</span>
+                    <ChevronDown
+                      className="h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 group-open:rotate-180 dark:text-stone-400"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
             </div>
           </ScrollReveal>
         </section>

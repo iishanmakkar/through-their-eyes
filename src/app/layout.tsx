@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import {
+  AUTHOR_NAME,
+  GITHUB_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,33 +27,54 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3005");
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Through Their Eyes — Animal Vision Simulator",
-  description:
-    "See the world through 68 animal eyes — dogs, honey bees, eagles, owls, sharks, and dinosaurs. Real-time WebGL simulations of color, sharpness, and dim light right in your browser.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: `${SITE_NAME} — ${SITE_TAGLINE} (68 Species)`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "animal vision simulator",
-    "how dogs see",
-    "bee ultraviolet vision",
-    "eagle vision",
-    "photoreceptors",
-    "WebGL",
+    "how animals see the world",
+    "how dogs see color",
+    "how cats see at night",
+    "honey bee ultraviolet vision",
+    "bald eagle vision acuity",
+    "mantis shrimp color vision",
+    "barn owl night vision",
+    "t rex vision",
+    "photoreceptor wavelengths",
+    "visual acuity cpd",
+    "WebGL vision simulator",
   ],
-  authors: [{ name: "Ishan Makkar", url: "https://github.com/iishanmakkar" }],
-  creator: "Ishan Makkar",
+  authors: [{ name: AUTHOR_NAME, url: GITHUB_URL }],
+  creator: AUTHOR_NAME,
+  publisher: SITE_NAME,
+  category: "science",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Through Their Eyes — Animal Vision Simulator",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "Upload a photo or open your camera and see how 68 animals — from honey bees to T. rex — actually see the world.",
+      "Upload a photo or open your live camera and see how 68 animals — from dogs and honey bees to eagles, sharks, and T. rex — perceive the world.",
+    url: SITE_URL,
     type: "website",
-    siteName: "Through Their Eyes",
+    locale: "en_US",
+    siteName: SITE_NAME,
     images: [
       {
         url: "/images/hero-wildlife.jpg",
@@ -57,10 +86,20 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Through Their Eyes — Animal Vision Simulator",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "Upload a photo or use your camera to see the world as 68 animals do — dogs, bees, eagles, owls, sharks & dinosaurs.",
-    images: ["/images/hero-wildlife.jpg"],
+      "See the world through 68 animal eyes — dogs, bees, eagles, owls, sharks & T. rex. Free real-time WebGL simulator, 100% on your device.",
+    images: [
+      {
+        url: "/images/hero-wildlife.jpg",
+        alt: "Golden eagle overlooking a misty valley — Through Their Eyes animal vision simulator",
+      },
+    ],
+  },
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
   },
 };
 
