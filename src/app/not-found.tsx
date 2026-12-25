@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Eye, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Nav } from "@/components/nav";
+import { BrandLogo } from "@/components/brand-logo";
 import { speciesRegistry } from "@/data/species/registry";
 
 const QUICK_PICKS = [
@@ -33,9 +34,7 @@ export default function NotFound() {
 
       <main className="relative z-10 mx-auto flex flex-1 w-full max-w-2xl flex-col items-center justify-center px-4 pb-16 pt-28 text-center">
         <div className="w-full rounded-[2rem] border border-white/15 bg-black/45 p-8 shadow-2xl backdrop-blur-md sm:p-12">
-          <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/10">
-            <Eye className="h-7 w-7 text-amber-200" aria-hidden="true" />
-          </span>
+          <BrandLogo variant="dark" className="mx-auto mb-6 h-16 w-16 drop-shadow-[0_6px_24px_rgba(245,158,11,0.35)]" />
 
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-200/90">
             404 · Out of range

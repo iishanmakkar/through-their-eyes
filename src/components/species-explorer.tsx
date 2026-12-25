@@ -9,8 +9,9 @@ import { FilterPills, type FilterValue } from "@/components/filter-pills";
 import { SpeciesCard, DINO_IDS } from "@/components/species-card";
 import { Hero, StatsBanner, type HeroStats } from "@/components/hero";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { Eye, ArrowRight, Microscope, UploadCloud, ShieldCheck, Share2 } from "lucide-react";
+import { ArrowRight, Microscope, UploadCloud, ShieldCheck, Share2 } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
+import { BrandLogo } from "@/components/brand-logo";
 
 const featureSteps = [
   {
@@ -327,9 +328,7 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-8 lg:px-12">
           <div className="flex flex-col gap-1.5">
             <span className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-stone-900/20 text-stone-800 dark:border-amber-300/30 dark:text-amber-200">
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
+              <BrandLogo className="h-8 w-8 shrink-0" />
               <span className="font-serif text-lg font-medium text-stone-900 dark:text-stone-50">
                 Through Their Eyes
               </span>

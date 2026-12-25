@@ -3,8 +3,9 @@
 import Link from "next/link";
 import React from "react";
 import { useTheme } from "@/components/theme-provider";
-import { Sun, Moon, MonitorSmartphone, Menu, X, Eye } from "lucide-react";
+import { Sun, Moon, MonitorSmartphone, Menu, X } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
+import { BrandLogo } from "@/components/brand-logo";
 
 const GITHUB_URL = "https://github.com/iishanmakkar";
 
@@ -64,28 +65,27 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8 lg:px-12">
           <Link
             href="/"
-            className="group flex items-center gap-2.5"
+            className="group flex items-center gap-3"
             onClick={() => setOpen(false)}
             aria-label="Through Their Eyes — home"
           >
-            <span
-              className={`flex h-9 w-9 items-center justify-center rounded-full border transition-transform duration-300 group-hover:scale-105 ${
-                heroMode
-                  ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
-                  : "border-stone-900/20 bg-stone-900/5 text-stone-900 dark:border-amber-300/30 dark:bg-amber-300/10 dark:text-amber-200"
-              }`}
-            >
-              <Eye className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span className="font-serif text-[21px] font-medium leading-none tracking-tight">
-              Through Their Eyes
-            </span>
-            <span
-              className={`mt-1 hidden font-mono text-[8px] uppercase tracking-[0.24em] lg:inline ${
-                heroMode ? "text-white/55" : "text-stone-400 dark:text-stone-500"
-              }`}
-            >
-              Field Atlas
+            <BrandLogo
+              variant={heroMode ? "dark" : "auto"}
+              className="h-10 w-10 shrink-0 drop-shadow-[0_2px_10px_rgba(245,158,11,0.28)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[4deg]"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-serif text-[21px] font-medium leading-none tracking-tight">
+                Through Their Eyes
+              </span>
+              <span
+                className={`mt-1 hidden font-mono text-[8px] font-semibold uppercase tracking-[0.28em] sm:inline ${
+                  heroMode
+                    ? "text-amber-200/80"
+                    : "text-amber-800/75 dark:text-amber-300/75"
+                }`}
+              >
+                Animal Vision Atlas
+              </span>
             </span>
           </Link>
 
@@ -183,9 +183,7 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
           >
             <div className="mb-10 flex items-center justify-between">
               <span className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-900/20 text-stone-900 dark:border-amber-300/30 dark:text-amber-200">
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <BrandLogo className="h-9 w-9 shrink-0" />
                 <span className="font-serif text-xl font-medium text-stone-900 dark:text-stone-50">
                   Through Their Eyes
                 </span>
