@@ -345,26 +345,71 @@ export function VisionViewer({ species }: { species: Species }) {
     setCameraBusy(true);
     setCameraError(null);
     const gen = ++camGenRef.current;
+
+    // On iOS Safari & Android, two cameras cannot be held open at once;
+    // stop the current stream before requesting the switched lens.
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+      lastCamSrcSizeRef.current = { w: 0, h: 0 };
+    }
+
+    let stream: MediaStream | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: face },
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-        },
-        audio: false,
-      });
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: face },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
+          audio: false,
+        });
+      } catch (constraintErr) {
+        // Retry with minimal constraints if a device rejects ideal 720p/facingMode
+        if (
+          constraintErr instanceof DOMException &&
+          (constraintErr.name === "OverconstrainedError" ||
+            constraintErr.name === "ConstraintNotSatisfiedError")
+        ) {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+        } else {
+          throw constraintErr;
+        }
+      }
+
       if (gen !== camGenRef.current) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+
+      // Detect actual facingMode from the granted track so mirror matches reality
+      const videoTrack = stream.getVideoTracks()[0];
+      const reportedFacing = videoTrack?.getSettings?.().facingMode;
+      const resolvedFacing: "user" | "environment" =
+        reportedFacing === "environment" || reportedFacing === "user"
+          ? reportedFacing
+          : face;
+
+      // Cleanly fall back if the OS/user disconnects or revokes the camera
+      videoTrack?.addEventListener("ended", () => {
+        if (streamRef.current === stream) {
+          stopCamera();
+          setCameraError("Camera disconnected. Restart the camera or pick a scene to continue.");
+        }
+      });
+
       streamRef.current = stream;
       lastCamSrcSizeRef.current = { w: 0, h: 0 };
-      setFacing(face);
+      setFacing(resolvedFacing);
+      facingRef.current = resolvedFacing;
       setActiveScene(null);
       setSourceKind("camera");
       setCameraOn(true);
+
       const v = videoRef.current;
       if (v) {
         v.srcObject = stream;
@@ -375,6 +420,7 @@ export function VisionViewer({ species }: { species: Species }) {
           stream.getTracks().forEach((t) => t.stop());
           streamRef.current = null;
           setCameraOn(false);
+          if (staticRef.current) setSourceKind(staticRef.current.kind);
           setCameraError(
             "Camera opened, but video playback failed in this browser. Try uploading a photo instead."
           );
@@ -383,24 +429,52 @@ export function VisionViewer({ species }: { species: Species }) {
       }
     } catch (e) {
       if (gen !== camGenRef.current) return;
-      setCameraError(
-        e instanceof DOMException && e.name === "NotAllowedError"
-          ? "Camera permission was denied. Allow camera access in your browser settings, or upload a photo instead."
-          : "Could not open the camera. Upload a photo or use a built-in scene instead."
-      );
+      setCameraOn(false);
+      if (staticRef.current) setSourceKind(staticRef.current.kind);
+      const name = e instanceof DOMException ? e.name : "";
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        setCameraError(
+          "Camera permission was denied. Allow camera access in your browser address bar/settings, or upload a photo instead."
+        );
+      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        setCameraError(
+          "No camera was detected on this device. Upload a photo or try one of the built-in scenes instead."
+        );
+      } else if (name === "NotReadableError" || name === "TrackStartError") {
+        setCameraError(
+          "Your camera appears to be in use by another app or tab. Close it and try again."
+        );
+      } else {
+        setCameraError(
+          "Could not open the camera. Upload a photo or use a built-in scene instead."
+        );
+      }
     } finally {
       if (gen === camGenRef.current) setCameraBusy(false);
     }
-  }, []);
+  }, [stopCamera]);
 
-  // Re-attach live stream if <video> remounts
+  // Re-attach live stream whenever <video> mounts (first camera start or mode switch).
   useEffect(() => {
     if (sourceKind !== "camera") return;
     const v = videoRef.current;
     const stream = streamRef.current;
-    if (v && stream && v.srcObject !== stream) {
+    if (!v || !stream) return;
+    if (v.srcObject !== stream) {
       v.srcObject = stream;
-      void v.play().catch(() => undefined);
+    }
+    if (v.paused) {
+      void v.play().catch(() => {
+        if (streamRef.current === stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          streamRef.current = null;
+          setCameraOn(false);
+          if (staticRef.current) setSourceKind(staticRef.current.kind);
+          setCameraError(
+            "Camera opened, but autoplay was blocked. Tap Use live camera again or upload a photo."
+          );
+        }
+      });
     }
   }, [sourceKind, mode]);
 
@@ -446,19 +520,20 @@ export function VisionViewer({ species }: { species: Species }) {
         if (cameraOnRef.current && sourceKindRef.current === "camera") {
           const v = videoRef.current;
           if (v && v.readyState >= 2 && v.videoWidth > 0 && v.videoHeight > 0) {
-            // Track raw video dimensions (NOT capped r.width) to prevent reallocating FBOs every frame!
-            if (
-              lastCamSrcSizeRef.current.w !== v.videoWidth ||
-              lastCamSrcSizeRef.current.h !== v.videoHeight
-            ) {
-              lastCamSrcSizeRef.current = { w: v.videoWidth, h: v.videoHeight };
-              r.setSize(v.videoWidth, v.videoHeight);
-              setAspect(v.videoWidth / v.videoHeight);
-            }
-            sourceRef.current = v;
-            r.uploadSource(v);
+            // Throttle camera texture upload + render together to ~30fps (saves GPU/battery).
             if (t - lastCamRenderRef.current >= 33) {
               lastCamRenderRef.current = t;
+              // Track raw video dimensions (NOT capped r.width) so FBOs never thrash.
+              if (
+                lastCamSrcSizeRef.current.w !== v.videoWidth ||
+                lastCamSrcSizeRef.current.h !== v.videoHeight
+              ) {
+                lastCamSrcSizeRef.current = { w: v.videoWidth, h: v.videoHeight };
+                r.setSize(v.videoWidth, v.videoHeight);
+                setAspect(v.videoWidth / v.videoHeight);
+              }
+              sourceRef.current = v;
+              r.uploadSource(v);
               renderNow(t / 1000);
             }
           }

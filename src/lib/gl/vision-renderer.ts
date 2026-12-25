@@ -143,6 +143,9 @@ export class VisionRenderer {
       e.preventDefault();
       this.lost = true;
     });
+    canvas.addEventListener("webglcontextrestored", () => {
+      this.lost = false;
+    });
     this.blurProg = program(gl, FRAG_BLUR);
     this.mainProg = program(gl, FRAG_MAIN);
     this.blurLocs = {
