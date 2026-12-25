@@ -5,6 +5,13 @@ import type { Species } from "@/types/species";
 import { createVisionRenderer, type VisionRendererLike } from "@/lib/gl/vision-renderer";
 import { buildConeMatrix, blurSigmaPx } from "@/lib/vision-math";
 import {
+  buildComparisonCardBlob,
+  buildSinglePhotoBlob,
+  shareImageOrDownload,
+  triggerDownload,
+  type ExportMode,
+} from "@/lib/export-card";
+import {
   Camera,
   CameraOff,
   Download,
@@ -22,6 +29,7 @@ import {
   Share2,
   Check,
   Copy,
+  ImageDown,
 } from "lucide-react";
 
 type SourceKind = "scene" | "pattern" | "image" | "camera";
@@ -189,7 +197,8 @@ export function VisionViewer({ species }: { species: Species }) {
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [compatMode, setCompatMode] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [savingCard, setSavingCard] = useState(false);
+  const [exportBusy, setExportBusy] = useState<null | "card" | "photo" | "share">(null);
+  const [shareNotice, setShareNotice] = useState<string | null>(null);
 
   const params = useMemo(() => {
     const colorOn =
@@ -642,133 +651,80 @@ export function VisionViewer({ species }: { species: Species }) {
     img.src = url;
   };
 
-  const onSnapshot = async () => {
+  const flashNotice = (msg: string) => {
+    setShareNotice(msg);
+    setTimeout(() => setShareNotice((prev) => (prev === msg ? null : prev)), 4000);
+  };
+
+  const buildExport = async (kind: ExportMode): Promise<{ blob: Blob; filename: string } | null> => {
     const r = rendererRef.current;
     const simCanvas = canvasRef.current;
-    if (!r || !simCanvas) return;
-    setSavingCard(true);
+    if (!r || !simCanvas) return null;
+    renderNow(performance.now() / 1000);
+
+    if (kind === "photo") {
+      const blob = await buildSinglePhotoBlob({ species, simCanvas });
+      if (!blob) return null;
+      return { blob, filename: `${species.id}-vision-through-their-eyes.png` };
+    }
+    const blob = await buildComparisonCardBlob({
+      species,
+      origSource: sourceRef.current,
+      simCanvas,
+      flipOriginal: cameraOnRef.current && facingRef.current === "user",
+    });
+    if (!blob) return null;
+    return { blob, filename: `human-vs-${species.id}-eyes.png` };
+  };
+
+  const onDownload = async (kind: ExportMode) => {
+    setExportBusy(kind);
     try {
-      renderNow(performance.now() / 1000);
-
-      // Build a tweet-ready side-by-side comparison card PNG (1600×920)
-      const card = document.createElement("canvas");
-      const W = 1600;
-      const H = 920;
-      card.width = W;
-      card.height = H;
-      const ctx = card.getContext("2d");
-      if (!ctx) throw new Error("Canvas unavailable");
-
-      // Dark editorial background
-      ctx.fillStyle = "#0e0c0b";
-      ctx.fillRect(0, 0, W, H);
-
-      // Subtle warm top glow
-      const grad = ctx.createLinearGradient(0, 0, W, 0);
-      grad.addColorStop(0, "rgba(251, 191, 36, 0.14)");
-      grad.addColorStop(0.5, "rgba(251, 191, 36, 0.04)");
-      grad.addColorStop(1, "rgba(16, 185, 129, 0.12)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, 118);
-
-      // Header text
-      ctx.fillStyle = "#f5efe2";
-      ctx.font = "600 44px Georgia, serif";
-      ctx.fillText(`Human vs ${species.name}`, 48, 66);
-
-      ctx.fillStyle = "#a8a29e";
-      ctx.font = "italic 22px Georgia, serif";
-      ctx.fillText(
-        `${species.scientificName}  ·  ${species.cones.map((c) => `${c.peakNm} nm`).join(" / ")}  ·  ${species.acuity.value} cpd  ·  ${species.fieldOfView.horizontal}° FOV`,
-        48,
-        102
-      );
-
-      // Draw side-by-side panels with object-cover crop
-      const padX = 48;
-      const gap = 24;
-      const panelW = (W - padX * 2 - gap) / 2;
-      const panelH = 680;
-      const panelY = 136;
-
-      const drawCover = (src: CanvasImageSource | null, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number, flipX = false) => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(dx, dy, dw, dh, 20);
-        ctx.clip();
-        if (src && sw > 0 && sh > 0) {
-          const srcR = sw / sh;
-          const dstR = dw / dh;
-          let sx = 0, sy = 0, cw = sw, ch = sh;
-          if (srcR > dstR) {
-            cw = sh * dstR;
-            sx = (sw - cw) / 2;
-          } else {
-            ch = sw / dstR;
-            sy = (sh - ch) / 2;
-          }
-          if (flipX) {
-            ctx.translate(dx + dw, dy);
-            ctx.scale(-1, 1);
-            ctx.drawImage(src, sx, sy, cw, ch, 0, 0, dw, dh);
-          } else {
-            ctx.drawImage(src, sx, sy, cw, ch, dx, dy, dw, dh);
-          }
-        } else {
-          ctx.fillStyle = "#1c1917";
-          ctx.fillRect(dx, dy, dw, dh);
-        }
-        ctx.restore();
-      };
-
-      const origEl = sourceRef.current;
-      let ow = 0, oh = 0;
-      if (origEl instanceof HTMLVideoElement) { ow = origEl.videoWidth; oh = origEl.videoHeight; }
-      else if (origEl instanceof HTMLImageElement) { ow = origEl.naturalWidth; oh = origEl.naturalHeight; }
-      else if (origEl instanceof HTMLCanvasElement) { ow = origEl.width; oh = origEl.height; }
-      else if (typeof ImageBitmap !== "undefined" && origEl instanceof ImageBitmap) { ow = origEl.width; oh = origEl.height; }
-
-      drawCover(origEl as CanvasImageSource | null, ow, oh, padX, panelY, panelW, panelH, cameraOnRef.current && facingRef.current === "user");
-      drawCover(simCanvas, simCanvas.width, simCanvas.height, padX + panelW + gap, panelY, panelW, panelH, false);
-
-      // Panel labels
-      const drawPill = (text: string, x: number, y: number, bg: string, fg: string) => {
-        ctx.font = "700 18px ui-monospace, SFMono-Regular, monospace";
-        const tw = ctx.measureText(text).width;
-        ctx.fillStyle = bg;
-        ctx.beginPath();
-        ctx.roundRect(x, y, tw + 28, 36, 18);
-        ctx.fill();
-        ctx.fillStyle = fg;
-        ctx.fillText(text, x + 14, y + 24);
-      };
-      drawPill("HUMAN · BEFORE", padX + 18, panelY + 18, "rgba(0,0,0,0.68)", "#ffffff");
-      drawPill(`${species.name.toUpperCase()} · APPROX.`, padX + panelW + gap + 18, panelY + 18, "rgba(0,0,0,0.72)", "#fcd34d");
-
-      // Footer branding
-      ctx.fillStyle = "#fcd34d";
-      ctx.font = "700 20px ui-monospace, SFMono-Regular, monospace";
-      ctx.fillText("THROUGH THEIR EYES", padX, 870);
-      ctx.fillStyle = "#a8a29e";
-      ctx.font = "500 18px system-ui, sans-serif";
-      ctx.fillText("Scientific approximation · processed on-device · github.com/iishanmakkar", padX + 260, 870);
-
-      const blob = await new Promise<Blob | null>((resolve) => card.toBlob(resolve, "image/png"));
-      if (!blob) {
-        setError("Share card export failed in this browser. Try taking a screenshot.");
+      const res = await buildExport(kind);
+      if (!res) {
+        setError("Image export failed in this browser. Try taking a screenshot.");
         return;
       }
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `human-vs-${species.id}-eyes.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      triggerDownload(res.blob, res.filename);
+      flashNotice(
+        kind === "photo"
+          ? "Saved watermarked animal-vision photo!"
+          : "Saved watermarked side-by-side comparison card!"
+      );
     } catch {
-      setError("Could not create the share card PNG. Try again or take a screenshot.");
+      setError("Could not create the PNG image. Try again or take a screenshot.");
     } finally {
-      setSavingCard(false);
+      setExportBusy(null);
+    }
+  };
+
+  const onShareImage = async () => {
+    setExportBusy("share");
+    try {
+      // Export the comparison card in slider/side modes, or the single animal photo in sim-only mode
+      const exportKind: ExportMode = mode === "sim" ? "photo" : "card";
+      const res = await buildExport(exportKind);
+      if (!res) {
+        setError("Could not prepare the image to share. Try taking a screenshot.");
+        return;
+      }
+      const pageUrl = typeof window !== "undefined" ? window.location.href : "";
+      const outcome = await shareImageOrDownload({
+        blob: res.blob,
+        filename: res.filename,
+        title: `Human vs ${species.name} — Through Their Eyes`,
+        text: `See how a ${species.name.toLowerCase()} sees the world (${species.cones.length} cone${species.cones.length === 1 ? "" : "s"}, ${species.acuity.value} cpd, ${species.fieldOfView.horizontal}° FOV). Try it yourself:`,
+        url: pageUrl,
+      });
+      if (outcome === "shared") {
+        flashNotice("Shared!");
+      } else if (outcome === "downloaded") {
+        flashNotice("Image saved with watermark — attach it to WhatsApp, Instagram, X, or any chat!");
+      }
+    } catch {
+      setError("Could not share the image. Try downloading it instead.");
+    } finally {
+      setExportBusy(null);
     }
   };
 
@@ -997,6 +953,12 @@ export function VisionViewer({ species }: { species: Species }) {
           <span className="absolute right-3.5 top-3.5 rounded-full border border-amber-300/30 bg-black/60 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-200 backdrop-blur-md">
             {species.name} · approx.
           </span>
+          <span
+            className="pointer-events-none absolute bottom-2.5 right-3 z-20 rounded-full border border-white/10 bg-black/45 px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.06em] text-white/75 backdrop-blur-sm"
+            aria-hidden="true"
+          >
+            Through Their Eyes · through-their-eyes-lime.vercel.app
+          </span>
           {mode === "slider" && (
             <>
               <div
@@ -1098,17 +1060,47 @@ export function VisionViewer({ species }: { species: Species }) {
 
         <button
           type="button"
-          onClick={() => void onSnapshot()}
-          disabled={!ready || savingCard}
-          className="btn-outline min-h-[44px] !px-4 !py-2.5 text-xs disabled:opacity-50"
-          title="Download side-by-side comparison PNG ready to post on X"
+          onClick={() => void onShareImage()}
+          disabled={!ready || exportBusy !== null}
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-amber-300 px-4 py-2.5 text-xs font-semibold text-stone-950 shadow-sm transition-all hover:bg-amber-200 active:scale-[0.98] disabled:opacity-50"
+          title="Share watermarked PNG to WhatsApp, Instagram, Telegram, Messages, X, or save it"
         >
-          {savingCard ? (
+          {exportBusy === "share" ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          ) : (
+            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          Share image
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void onDownload("card")}
+          disabled={!ready || exportBusy !== null}
+          className="btn-outline min-h-[44px] !px-4 !py-2.5 text-xs disabled:opacity-50"
+          title="Download watermarked side-by-side Human vs animal comparison PNG"
+        >
+          {exportBusy === "card" ? (
             <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
             <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />
           )}
-          Save share card
+          Download card
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void onDownload("photo")}
+          disabled={!ready || exportBusy !== null}
+          className="btn-outline min-h-[44px] !px-4 !py-2.5 text-xs disabled:opacity-50"
+          title="Download watermarked animal-vision photo only"
+        >
+          {exportBusy === "photo" ? (
+            <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <ImageDown className="mr-1.5 h-4 w-4" aria-hidden="true" />
+          )}
+          Download photo
         </button>
 
         <button
@@ -1116,7 +1108,7 @@ export function VisionViewer({ species }: { species: Species }) {
           onClick={shareOnX}
           className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-stone-900/20 bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-stone-700 active:scale-[0.98] dark:border-white/20 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
         >
-          <Share2 className="h-3.5 w-3.5" aria-hidden="true" /> Share on X
+          <Share2 className="h-3.5 w-3.5" aria-hidden="true" /> Post on X
         </button>
 
         <button
@@ -1138,6 +1130,16 @@ export function VisionViewer({ species }: { species: Species }) {
           )}
         </button>
       </div>
+
+      {shareNotice && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-3 rounded-xl border border-emerald-300/60 bg-emerald-50/90 px-4 py-2 text-xs font-medium text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/50 dark:text-emerald-200"
+        >
+          {shareNotice}
+        </p>
+      )}
 
       {/* Effect status chips */}
       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
