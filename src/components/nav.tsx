@@ -7,7 +7,7 @@ import { Sun, Moon, MonitorSmartphone, Menu, X } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
 import { BrandLogo } from "@/components/brand-logo";
 
-const GITHUB_URL = "https://github.com/iishanmakkar";
+const REPO_URL = "https://github.com/iishanmakkar/through-their-eyes";
 
 const icons: Record<string, React.ElementType> = {
   light: Sun,
@@ -121,7 +121,7 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
               Simulator
             </Link>
             <a
-              href={GITHUB_URL}
+              href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
@@ -129,8 +129,8 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
                   ? "border-white/25 bg-white/10 text-white hover:border-amber-300/60 hover:text-amber-200"
                   : "border-stone-900/15 bg-white/60 text-stone-700 hover:border-stone-900/40 dark:border-stone-100/20 dark:bg-white/5 dark:text-stone-200 dark:hover:border-amber-300/50 dark:hover:text-amber-200"
               }`}
-              aria-label="GitHub profile — github.com/iishanmakkar"
-              title="github.com/iishanmakkar"
+              aria-label="Source code on GitHub — through-their-eyes"
+              title="Source on GitHub"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -222,14 +222,14 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
                 Launch simulator
               </Link>
               <a
-                href={GITHUB_URL}
+                href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 border-b border-stone-900/10 py-4 font-serif text-xl text-stone-700 dark:border-stone-100/10 dark:text-stone-200"
                 onClick={() => setOpen(false)}
               >
                 <GitHubIcon className="h-5 w-5" />
-                github.com/iishanmakkar
+                Source on GitHub
               </a>
             </nav>
 

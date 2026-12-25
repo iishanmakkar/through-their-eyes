@@ -283,15 +283,25 @@ export function SpeciesView({
           <footer className="relative z-10 border-t border-stone-900/10 bg-[#efeae0]/80 py-8 backdrop-blur-sm dark:border-stone-100/10 dark:bg-[#14110f]/85">
             <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 text-xs text-stone-500 dark:text-stone-400 sm:flex-row sm:items-center md:px-8 lg:px-12">
               <p>Through Their Eyes · scientific approximation · processed locally on your device</p>
-              <a
-                href="https://github.com/iishanmakkar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono font-semibold text-stone-800 transition-colors hover:text-amber-700 dark:text-stone-200 dark:hover:text-amber-300"
-              >
-                <GitHubIcon className="h-3.5 w-3.5" />
-                github.com/iishanmakkar
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://github.com/iishanmakkar/through-their-eyes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono font-semibold text-stone-800 transition-colors hover:text-amber-700 dark:text-stone-200 dark:hover:text-amber-300"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  Source on GitHub
+                </a>
+                <a
+                  href="https://github.com/iishanmakkar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-stone-500 transition-colors hover:text-amber-700 dark:text-stone-400 dark:hover:text-amber-300"
+                >
+                  github.com/iishanmakkar
+                </a>
+              </div>
             </div>
           </footer>
         </>

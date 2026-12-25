@@ -376,15 +376,25 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
               experience. Verify each DOI citation before treating any value as confirmed.
             </p>
           </div>
-          <a
-            href="https://github.com/iishanmakkar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full border border-stone-900/15 bg-white/75 px-4 py-2 font-mono text-xs font-semibold text-stone-800 transition-all hover:border-amber-600/50 hover:text-amber-900 dark:border-stone-100/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-amber-300/50 dark:hover:text-amber-200"
-          >
-            <GitHubIcon className="h-4 w-4" />
-            github.com/iishanmakkar
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://github.com/iishanmakkar/through-their-eyes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full border border-stone-900/15 bg-white/75 px-4 py-2 font-mono text-xs font-semibold text-stone-800 transition-all hover:border-amber-600/50 hover:text-amber-900 dark:border-stone-100/15 dark:bg-white/5 dark:text-stone-100 dark:hover:border-amber-300/50 dark:hover:text-amber-200"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              Source on GitHub
+            </a>
+            <a
+              href="https://github.com/iishanmakkar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full border border-stone-900/12 bg-transparent px-4 py-2 font-mono text-xs font-medium text-stone-600 transition-all hover:border-amber-600/50 hover:text-amber-900 dark:border-stone-100/12 dark:text-stone-300 dark:hover:border-amber-300/50 dark:hover:text-amber-200"
+            >
+              github.com/iishanmakkar
+            </a>
+          </div>
         </div>
       </footer>
     </div>
