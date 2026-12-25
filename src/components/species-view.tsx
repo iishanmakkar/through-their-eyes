@@ -66,16 +66,16 @@ export function SpeciesView({
 
       {/* Subtle ambient wildlife background across simulator page */}
       <div
-        className="ambient-animals-bg pointer-events-none fixed inset-0 -z-10 opacity-[0.06] dark:opacity-[0.2]"
+        className="ambient-animals-bg pointer-events-none fixed inset-0 z-0 opacity-[0.09] dark:opacity-[0.24]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-[#f6f3ec]/92 via-[#f6f3ec]/90 to-[#f6f3ec]/96 dark:from-[#0f0d0c]/82 dark:via-[#0f0d0c]/78 dark:to-[#0f0d0c]/90"
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#f6f3ec]/92 via-[#f6f3ec]/86 to-[#f6f3ec]/96 dark:from-[#0f0d0c]/82 dark:via-[#0f0d0c]/72 dark:to-[#0f0d0c]/90"
         aria-hidden="true"
       />
 
       {!species ? (
-        <main className="mx-auto max-w-2xl px-4 pb-24 pt-32 text-center">
+        <main className="relative z-10 mx-auto max-w-2xl px-4 pb-24 pt-32 text-center">
           <EyeOff className="mx-auto mb-4 h-12 w-12 text-stone-300" aria-hidden="true" />
           <h1 className="mb-2 font-serif text-3xl font-medium tracking-tight">
             Species not found
@@ -90,7 +90,7 @@ export function SpeciesView({
       ) : (
         <>
           {/* Cinematic species banner header with animal photo backdrop */}
-          <header className="relative overflow-hidden border-b border-stone-900/10 bg-[#0d0f0d] pt-20 text-white dark:border-stone-100/10">
+          <header className="relative z-10 overflow-hidden border-b border-stone-900/10 bg-[#0d0f0d] pt-20 text-white dark:border-stone-100/10">
             {img && !heroImgFailed ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -207,7 +207,7 @@ export function SpeciesView({
           </header>
 
           {/* Main simulator + scientific panel */}
-          <main className="mx-auto max-w-7xl px-4 py-8 md:px-8 lg:px-12 lg:py-12">
+          <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-8 lg:px-12 lg:py-12">
             {/* Quick hop strip */}
             <div className="mb-6 flex items-center gap-2 overflow-x-auto pb-1">
               <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-400">
@@ -280,7 +280,7 @@ export function SpeciesView({
             )}
           </main>
 
-          <footer className="border-t border-stone-900/10 bg-[#efeae0]/70 py-8 dark:border-stone-100/10 dark:bg-[#14110f]/80">
+          <footer className="relative z-10 border-t border-stone-900/10 bg-[#efeae0]/80 py-8 backdrop-blur-sm dark:border-stone-100/10 dark:bg-[#14110f]/85">
             <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 text-xs text-stone-500 dark:text-stone-400 sm:flex-row sm:items-center md:px-8 lg:px-12">
               <p>Through Their Eyes · scientific approximation · processed locally on your device</p>
               <a

@@ -102,15 +102,15 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
         <section id="species" className="relative scroll-mt-20 overflow-hidden py-16 md:py-24">
           {/* Subtle atmospheric wildlife texture behind index */}
           <div
-            className="ambient-animals-bg pointer-events-none fixed inset-0 -z-10 opacity-[0.07] dark:opacity-[0.22]"
+            className="ambient-animals-bg pointer-events-none absolute inset-0 z-0 opacity-[0.11] dark:opacity-[0.26]"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-[#f6f3ec]/92 via-[#f6f3ec]/88 to-[#f6f3ec]/95 dark:from-[#0f0d0c]/80 dark:via-[#0f0d0c]/75 dark:to-[#0f0d0c]/88"
+            className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#f6f3ec]/92 via-[#f6f3ec]/82 to-[#f6f3ec]/95 dark:from-[#0f0d0c]/82 dark:via-[#0f0d0c]/70 dark:to-[#0f0d0c]/88"
             aria-hidden="true"
           />
 
-          <div className="mx-auto w-full max-w-7xl px-4 md:px-8 lg:px-12">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 md:px-8 lg:px-12">
             <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-amber-800 dark:text-amber-300">
               <span className="h-px w-10 bg-amber-700/50 dark:bg-amber-300/50" aria-hidden="true" />
               The index
