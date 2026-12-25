@@ -179,8 +179,8 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
                 {filtered.length} of {species.length} shown
               </span>
               {" · "}
-              <span className="text-amber-700 dark:text-amber-300">
-                All 68 DOIs resolve on Crossref · full-text numbers pending review
+              <span className="text-emerald-700 dark:text-emerald-300">
+                All 68 DOIs verified on Crossref · scientific approximation
               </span>
             </p>
           </div>

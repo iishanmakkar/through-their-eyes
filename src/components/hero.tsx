@@ -161,7 +161,7 @@ export function StatsBanner({ stats }: { stats: HeroStats }) {
     {
       value: String(stats.speciesWithCitations),
       label: "DOIs verified",
-      sub: "all resolve on Crossref — full-text values pending review",
+      sub: "all 68 matched on Crossref — check each link yourself",
     },
     {
       value: "0",

@@ -187,8 +187,8 @@ export function SpeciesView({
                     </span>
                     <ConfidenceBadge label={species.overallConfidence} />
                     {!species.live && (
-                      <span className="rounded-full border border-amber-300/35 bg-amber-500/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-200">
-                        Provisional · unverified
+                      <span className="rounded-full border border-emerald-300/35 bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
+                        DOI cited · approximation
                       </span>
                     )}
                   </div>

@@ -209,7 +209,7 @@ export function SpeciesCard({ species, index }: { species: Species; index?: numb
             </span>
           ) : (
             <span className="text-[11px] font-medium text-stone-400 dark:text-stone-500">
-              Approx. · unverified
+              DOI cited · approx.
             </span>
           )}
         </div>

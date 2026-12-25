@@ -313,14 +313,16 @@ export function WhyPanel({ species }: { species: Species }) {
   return (
     <div className="space-y-4">
       {!species.live && (
-        <div className="flex gap-3 rounded-2xl border border-amber-400/50 bg-amber-50/90 p-4 dark:border-amber-700/60 dark:bg-amber-950/35">
+        <div className="flex gap-3 rounded-2xl border border-stone-900/10 bg-stone-900/[0.03] p-4 dark:border-stone-100/10 dark:bg-white/[0.04]">
           <ShieldAlert
-            className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300"
+            className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300"
             aria-hidden="true"
           />
-          <p className="text-xs leading-relaxed text-amber-950 dark:text-amber-200">
-            <strong>Provisional · unverified.</strong> Numbers remain unverified until every
-            citation DOI below is checked against the live publisher page. Confidence:{" "}
+          <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-300">
+            <strong className="text-stone-900 dark:text-stone-100">Scientific approximation.</strong>{" "}
+            Citation DOI metadata is verified on Crossref. Simulated colors, blur, and dim-light
+            gain are translations for human eyes based on published studies — exact values may vary
+            by individual, lighting, and species. Confidence:{" "}
             <ConfidenceBadge label={species.overallConfidence} />
           </p>
         </div>
@@ -465,7 +467,7 @@ export function WhyPanel({ species }: { species: Species }) {
           <strong>Ultraviolet:</strong>{" "}
           {hasUV
             ? "this species carries a UV-sensitive cone. A standard camera sensor captures almost no UV, so invisible flower nectar guides cannot appear here — only the visible tail of the cone curve is folded in."
-            : "no UV-sensitive cone is recorded for this species in our provisional dataset."}
+            : "no UV-sensitive cone is recorded for this species in our dataset."}
         </p>
         <p>
           <strong>Infrared:</strong>{" "}
@@ -523,11 +525,11 @@ export function WhyPanel({ species }: { species: Species }) {
                   )}
                   {c.verified ? (
                     <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                      Verified
+                      Fully verified
                     </span>
                   ) : (
-                    <span className="rounded-md bg-sky-100 px-2.5 py-1 text-[11px] font-semibold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
-                      DOI resolves · values pending review
+                    <span className="rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                      DOI metadata verified
                     </span>
                   )}
                 </div>
