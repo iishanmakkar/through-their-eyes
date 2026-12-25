@@ -6,12 +6,12 @@
   "summary": "Ladybugs have compound eyes sensitive to movement and light. Their color vision helps them find aphid prey and identify suitable plants for laying eggs.",
   "cones": [
     {
-      "peakNm": 360,
+      "peakNm": 365,
       "relativeSensitivity": 1,
       "label": "Ultraviolet"
     },
     {
-      "peakNm": 520,
+      "peakNm": 500,
       "relativeSensitivity": 1,
       "label": "Green"
     }
@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Beetle relatives (ancestral blue-opsin loss, Sharkey et al. 2017); Coccinella peaks unmeasured"
+      "sourceSpecies": "Coccinella septempunctata ERG (Agee et al. 1990: ~365 UV & ~500 green; Lin 1993 also reported 420 nm)"
     },
     "sharpness": {
       "enabled": true,

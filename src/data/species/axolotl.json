@@ -3,12 +3,22 @@
   "name": "Axolotl",
   "scientificName": "Ambystoma mexicanum",
   "category": "amphibian",
-  "summary": "Axolotls have simple vision adapted for murky water. Their eyes detect movement and light levels but have poor acuity and limited color discrimination.",
+  "summary": "Axolotls are not colorblind rod monochromats — they retain ultraviolet sensitivity (~360–370 nm) alongside inferred blue and red cones plus sensitive rods (~500 nm) adapted for dim aquatic habitats.",
   "cones": [
     {
-      "peakNm": 500,
+      "peakNm": 365,
       "relativeSensitivity": 1,
-      "label": "Rod-like (blue-green)"
+      "label": "Ultraviolet (SWS1)"
+    },
+    {
+      "peakNm": 438,
+      "relativeSensitivity": 1,
+      "label": "Blue (SWS2, inferred)"
+    },
+    {
+      "peakNm": 580,
+      "relativeSensitivity": 1,
+      "label": "Red (LWS, inferred)"
     }
   ],
   "acuity": {
@@ -31,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Salamander relatives (amphibian photoreceptor literature); Ambystoma mexicanum cones unmeasured"
+      "sourceSpecies": "Ambystoma mexicanum UV (Deutschlander & Phillips 1995) + blue/red inferred from A. tigrinum (Ma et al. 2001)"
     },
     "sharpness": {
       "enabled": true,

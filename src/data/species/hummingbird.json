@@ -3,12 +3,12 @@
   "name": "Ruby-throated Hummingbird",
   "scientificName": "Archilochus colubris",
   "category": "bird",
-  "summary": "Hummingbirds are tetrachromats with ultraviolet sensitivity. They use color to find nectar-rich flowers and can see ultraviolet patterns that guide them to food sources.",
+  "summary": "Hummingbirds are tetrachromats capable of seeing nonspectral colors combining ultraviolet/violet and red. Behavioral and ERG studies show near-UV sensitivity (~370 nm), though their SWS1 sequence sits in the VS clade (~405 nm).",
   "cones": [
     {
       "peakNm": 370,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Near-UV / Violet (paradox, see note)"
     },
     {
       "peakNm": 445,
@@ -27,9 +27,9 @@
     }
   ],
   "acuity": {
-    "value": 35,
+    "value": 6,
     "label": "ESTIMATED",
-    "sourceSpecies": "Archilochus colubris"
+    "sourceSpecies": "Calypte anna / Amazilia tzacatl ~5–6.3 cpd (Lisney 2015 / Goller 2019)"
   },
   "fieldOfView": {
     "horizontal": 300,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Trochilidae relatives; Archilochus peaks unmeasured"
+      "sourceSpecies": "Trochilidae: functional near-UV (~370 nm ERG, Herrera 2008 / Stoddard 2020) despite VS-type SWS1 sequence"
     },
     "sharpness": {
       "enabled": true,

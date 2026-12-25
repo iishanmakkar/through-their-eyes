@@ -45,8 +45,8 @@
   "effects": {
     "color": {
       "enabled": true,
-      "label": "ESTIMATED",
-      "sourceSpecies": "Trachemys scripta elegans pigment peaks (Loew & Govardovskii 2001: 372/458/515/617 nm)"
+      "label": "MEASURED",
+      "sourceSpecies": "Trachemys scripta elegans MSP (Loew & Govardovskii 2001: 372/458/515/617 nm)"
     },
     "sharpness": {
       "enabled": true,
@@ -58,7 +58,7 @@
       "label": "ESTIMATED"
     }
   },
-  "overallConfidence": "ESTIMATED",
+  "overallConfidence": "MEASURED",
   "citations": [
     {
       "title": "Photoreceptors and visual pigments in the red-eared turtle, Trachemys scripta elegans",

@@ -3,22 +3,27 @@
   "name": "Stegosaurus",
   "scientificName": "Stegosaurus stenops",
   "category": "reptile",
-  "summary": "Stegosaurus vision is inferred from archosaur relatives. Its small brain and eye placement suggest limited acuity but a wide field of view for detecting threats. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "summary": "Stegosaurus vision is inferred from living archosaurs (birds and crocodilians). Small lateral eyes suggest wide panoramic predator surveillance with ancestral tetrachromatic color pigments.",
   "cones": [
     {
-      "peakNm": 424,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Violet / SWS1 (inferred)"
     },
     {
-      "peakNm": 502,
+      "peakNm": 445,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Blue / SWS2 (inferred)"
     },
     {
-      "peakNm": 546,
+      "peakNm": 505,
       "relativeSensitivity": 1,
-      "label": "Long (red-orange)"
+      "label": "Green / RH2 (inferred)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Red / LWS (inferred)"
     }
   ],
   "acuity": {
@@ -41,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+      "sourceSpecies": "Inferred ancestral archosaur tetrachromacy (Emerling 2016/2017)"
     },
     "sharpness": {
       "enabled": true,

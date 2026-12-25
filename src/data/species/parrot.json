@@ -27,9 +27,9 @@
     }
   ],
   "acuity": {
-    "value": 30,
+    "value": 10,
     "label": "ESTIMATED",
-    "sourceSpecies": "Psittacus erithacus"
+    "sourceSpecies": "Transferred from Melopsittacus undulatus ~6.9–9.8 cpd (Lind et al. 2012); unmeasured in Psittacus erithacus"
   },
   "fieldOfView": {
     "horizontal": 300,

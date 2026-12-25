@@ -6,20 +6,20 @@
   "summary": "Rabbits are dichromats with eyes positioned high on the sides of their head, giving nearly 360-degree vision. They see blues and greens but little red, with excellent motion detection.",
   "cones": [
     {
-      "peakNm": 430,
+      "peakNm": 425,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 515,
+      "peakNm": 509,
       "relativeSensitivity": 1,
       "label": "Medium (green)"
     }
   ],
   "acuity": {
-    "value": 8,
+    "value": 3,
     "label": "ESTIMATED",
-    "sourceSpecies": "Oryctolagus cuniculus"
+    "sourceSpecies": "Oryctolagus cuniculus (1.6–3 cpd, Vaney 1980 / Hughes 1972)"
   },
   "fieldOfView": {
     "horizontal": 340,
@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Oryctolagus cuniculus literature (~425/509 nm reported)"
+      "sourceSpecies": "Oryctolagus cuniculus (~425/509 nm in-vitro opsin; ~523 nm in-vivo ERG)"
     },
     "sharpness": {
       "enabled": true,

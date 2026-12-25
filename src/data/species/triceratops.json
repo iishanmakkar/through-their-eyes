@@ -3,22 +3,27 @@
   "name": "Triceratops",
   "scientificName": "Triceratops horridus",
   "category": "reptile",
-  "summary": "Triceratops vision is inferred from archosaur relatives. As a herbivore, it likely had a wide field of view to detect predators, with color vision for finding vegetation. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "summary": "Triceratops vision is inferred from extant archosaurs (birds and crocodilians). Ancestral archosaur opsin reconstruction (Emerling 2016/2017) favors tetrachromatic daylight color vision with wide lateral panoramic awareness.",
   "cones": [
     {
-      "peakNm": 424,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Violet / SWS1 (inferred)"
     },
     {
-      "peakNm": 502,
+      "peakNm": 445,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Blue / SWS2 (inferred)"
     },
     {
-      "peakNm": 546,
+      "peakNm": 505,
       "relativeSensitivity": 1,
-      "label": "Long (red-orange)"
+      "label": "Green / RH2 (inferred)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Red / LWS (inferred)"
     }
   ],
   "acuity": {
@@ -41,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+      "sourceSpecies": "Inferred ancestral archosaur tetrachromacy (Emerling 2016/2017)"
     },
     "sharpness": {
       "enabled": true,

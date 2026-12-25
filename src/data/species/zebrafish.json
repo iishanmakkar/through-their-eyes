@@ -13,23 +13,23 @@
     {
       "peakNm": 416,
       "relativeSensitivity": 1,
-      "label": "Blue (SWS2)"
+      "label": "Violet-blue (SWS2)"
     },
     {
       "peakNm": 486,
       "relativeSensitivity": 1,
-      "label": "Green (RH2, range midpoint)"
+      "label": "Green (RH2 midpoint: 467–505)"
     },
     {
       "peakNm": 558,
       "relativeSensitivity": 1,
-      "label": "Red (LWS)"
+      "label": "Red (LWS-1)"
     }
   ],
   "acuity": {
-    "value": 5,
+    "value": 0.6,
     "label": "ESTIMATED",
-    "sourceSpecies": "Danio rerio"
+    "sourceSpecies": "Adult Danio rerio behavioral OKR/OMR acuity ~0.5–0.6 cpd"
   },
   "fieldOfView": {
     "horizontal": 180,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Danio rerio pigment reconstitution (Chinen et al. 2003); DOI to be added after manual check"
+      "sourceSpecies": "Danio rerio opsin reconstitution (Chinen et al. 2003 Genetics)"
     },
     "sharpness": {
       "enabled": true,

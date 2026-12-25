@@ -3,17 +3,17 @@
   "name": "Bullfrog",
   "scientificName": "Lithobates catesbeianus",
   "category": "amphibian",
-  "summary": "Frogs have retinas tuned to detect moving objects against a stationary background. They see well in dim light but are largely colorblind to fine detail, responding strongly to motion.",
+  "summary": "Bullfrogs combine simple color vision (including dual-rod dim-light color discrimination) with relatively soft spatial acuity tuned to detect moving prey and predators.",
   "cones": [
     {
-      "peakNm": 430,
+      "peakNm": 432,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Blue (SWS2)"
     },
     {
-      "peakNm": 540,
+      "peakNm": 568,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Red-yellow (LWS)"
     }
   ],
   "acuity": {
@@ -22,7 +22,7 @@
     "sourceSpecies": "Lithobates catesbeianus"
   },
   "fieldOfView": {
-    "horizontal": 180,
+    "horizontal": 250,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Lithobates catesbeianus"

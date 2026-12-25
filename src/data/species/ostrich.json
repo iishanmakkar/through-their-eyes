@@ -27,15 +27,15 @@
     }
   ],
   "acuity": {
-    "value": 40,
+    "value": 20,
     "label": "ESTIMATED",
-    "sourceSpecies": "Struthio camelus"
+    "sourceSpecies": "Struthio camelus RGC streak ~19.3–19.8 cpd (Boire et al. 2001)"
   },
   "fieldOfView": {
-    "horizontal": 300,
+    "horizontal": 290,
     "vertical": null,
     "label": "ESTIMATED",
-    "sourceSpecies": "Struthio camelus"
+    "sourceSpecies": "Struthio camelus 155° mono ×2 − 20° bino = 290° (Martin & Katzir 2000)"
   },
   "lowLight": {
     "brightness": 0.95,

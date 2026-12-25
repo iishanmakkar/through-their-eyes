@@ -24,7 +24,7 @@
   "acuity": {
     "value": 0.5,
     "label": "ESTIMATED",
-    "sourceSpecies": "Apis mellifera compound-eye sampling (~2-3 deg interommatidial angle)"
+    "sourceSpecies": "Apis mellifera vertical acute zone (~1° interommatidial angle; average eye 0.17–0.25 cpd)"
   },
   "fieldOfView": {
     "horizontal": 280,

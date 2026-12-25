@@ -8,12 +8,12 @@
     {
       "peakNm": 430,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Blue (SWS2, inferred)"
     },
     {
-      "peakNm": 540,
+      "peakNm": 545,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Long (LWS, ERG)"
     }
   ],
   "acuity": {
@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Anuran relatives (amphibian photoreceptor literature, e.g. Hárosi 1975); species peaks unmeasured"
+      "sourceSpecies": "Agalychnis callidryas ERG: 545 nm photopic peak & 500 nm scotopic rod (Liebau et al. 2015); 430 nm SWS inferred"
     },
     "sharpness": {
       "enabled": true,

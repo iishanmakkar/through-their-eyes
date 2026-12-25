@@ -17,18 +17,18 @@
     }
   ],
   "acuity": {
-    "value": 15,
+    "value": 13,
     "label": "ESTIMATED",
-    "sourceSpecies": "Ovis aries"
+    "sourceSpecies": "Ovis aries (11.7–14.0 cpd, Sugnaseelan et al. 2013)"
   },
   "fieldOfView": {
-    "horizontal": 270,
+    "horizontal": 310,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Ovis aries"
   },
   "lowLight": {
-    "brightness": 0.95,
+    "brightness": 1.05,
     "noise": 0.03,
     "label": "ESTIMATED"
   },

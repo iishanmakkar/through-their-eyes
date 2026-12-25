@@ -6,17 +6,17 @@
   "summary": "Crickets have compound eyes sensitive to movement and light changes. They are nocturnal and use vision combined with hearing to navigate and find mates.",
   "cones": [
     {
-      "peakNm": 340,
+      "peakNm": 332,
       "relativeSensitivity": 1,
       "label": "Ultraviolet"
     },
     {
-      "peakNm": 430,
+      "peakNm": 445,
       "relativeSensitivity": 1,
-      "label": "Blue"
+      "label": "Blue (DRA)"
     },
     {
-      "peakNm": 520,
+      "peakNm": 515,
       "relativeSensitivity": 1,
       "label": "Green"
     }
@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+      "sourceSpecies": "Gryllus bimaculatus intracellular recordings (Zufall et al. 1989: 332/445/515 nm)"
     },
     "sharpness": {
       "enabled": true,

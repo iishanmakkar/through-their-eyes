@@ -6,9 +6,9 @@
   "summary": "Sharks have vision adapted for underwater hunting. Most sharks are thought to be colorblind or have very limited color vision, relying on contrast, movement, and electrical sensing instead.",
   "cones": [
     {
-      "peakNm": 480,
+      "peakNm": 532,
       "relativeSensitivity": 1,
-      "label": "Single cone (blue-green)"
+      "label": "Single LWS cone (blue-green/green)"
     }
   ],
   "acuity": {
@@ -17,7 +17,7 @@
     "sourceSpecies": "Carcharodon carcharias"
   },
   "fieldOfView": {
-    "horizontal": 180,
+    "horizontal": 320,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Carcharodon carcharias"
@@ -31,7 +31,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Shark relatives (cone monochromacy per Hart 2020 review); Carcharodon carcharias peak unconfirmed"
+      "sourceSpecies": "Comparative shark MSP single LWS cone 532–561 nm (Hart et al. 2011; rods ~484–518 nm)"
     },
     "sharpness": {
       "enabled": true,

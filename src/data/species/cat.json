@@ -6,18 +6,18 @@
   "summary": "Cats are dichromats with strong low-light vision. They see blues and yellow-greens but have difficulty distinguishing reds, and their world is blurrier than a human's in bright light.",
   "cones": [
     {
-      "peakNm": 448,
+      "peakNm": 450,
       "relativeSensitivity": 1,
       "label": "Short-wavelength (blue)"
     },
     {
-      "peakNm": 549,
+      "peakNm": 550,
       "relativeSensitivity": 1,
-      "label": "Medium-to-long wavelength (green-yellow)"
+      "label": "Medium-to-long (green-yellow)"
     }
   ],
   "acuity": {
-    "value": 15,
+    "value": 9.5,
     "label": "ESTIMATED",
     "sourceSpecies": "Felis catus"
   },
@@ -28,15 +28,15 @@
     "sourceSpecies": "Felis catus"
   },
   "lowLight": {
-    "brightness": 0.85,
-    "noise": 0.2,
+    "brightness": 1.2,
+    "noise": 0.04,
     "label": "ESTIMATED"
   },
   "effects": {
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Felis catus ganglion-cell spectral peaks (Guenther & Zrenner 1993)"
+      "sourceSpecies": "Felis catus ganglion-cell peaks ~450/550 nm (Guenther & Zrenner 1993)"
     },
     "sharpness": {
       "enabled": true,

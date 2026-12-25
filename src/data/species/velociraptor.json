@@ -3,22 +3,27 @@
   "name": "Velociraptor",
   "scientificName": "Velociraptor mongoliensis",
   "category": "reptile",
-  "summary": "Velociraptor vision is inferred from its close bird relatives. As a feathered predator, it likely had sharp binocular vision, excellent color discrimination including ultraviolet, and strong motion detection. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "summary": "Velociraptor vision is inferred from fossil orbits and its closest living relatives (birds). As a feathered theropod, it likely retained tetrachromatic color vision with strong binocular overlap (~45–60°, Stevens 2006).",
   "cones": [
     {
-      "peakNm": 424,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Violet / SWS1 (inferred)"
     },
     {
-      "peakNm": 502,
+      "peakNm": 445,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Blue / SWS2 (inferred)"
     },
     {
-      "peakNm": 546,
+      "peakNm": 505,
       "relativeSensitivity": 1,
-      "label": "Long (red-orange)"
+      "label": "Green / RH2 (inferred)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Red / LWS (inferred)"
     }
   ],
   "acuity": {
@@ -30,7 +35,7 @@
     "horizontal": 220,
     "vertical": null,
     "label": "INFERRED",
-    "sourceSpecies": "Gallus gallus / Falco peregrinus"
+    "sourceSpecies": "Stevens (2006) theropod binocular overlap; total horizontal FOV inferred"
   },
   "lowLight": {
     "brightness": 0.95,
@@ -41,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+      "sourceSpecies": "Inferred ancestral archosaur/avian tetrachromacy (Emerling 2016/2017)"
     },
     "sharpness": {
       "enabled": true,

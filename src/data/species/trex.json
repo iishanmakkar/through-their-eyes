@@ -3,22 +3,27 @@
   "name": "Tyrannosaurus Rex",
   "scientificName": "Tyrannosaurus rex",
   "category": "reptile",
-  "summary": "T. rex vision is inferred from its closest living relatives — birds and crocodiles. It likely had excellent color vision including ultraviolet, sharp depth perception for hunting, and a wide field of view. Cone peaks shown are the measured saltwater-crocodile values used as the living-relative proxy.",
+  "summary": "Tyrannosaurus rex vision cannot be measured directly, but ancestral archosaur genetics (Emerling 2016/2017) point to tetrachromatic color vision, and fossil orbits indicate ~55° binocular overlap (Stevens 2006) — far more forward-facing than most dinosaurs.",
   "cones": [
     {
-      "peakNm": 424,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Violet / SWS1 (inferred)"
     },
     {
-      "peakNm": 502,
+      "peakNm": 445,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Blue / SWS2 (inferred)"
     },
     {
-      "peakNm": 546,
+      "peakNm": 505,
       "relativeSensitivity": 1,
-      "label": "Long (red-orange)"
+      "label": "Green / RH2 (inferred)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Red / LWS (inferred)"
     }
   ],
   "acuity": {
@@ -30,7 +35,7 @@
     "horizontal": 280,
     "vertical": null,
     "label": "INFERRED",
-    "sourceSpecies": "Alligator mississippiensis / Gallus gallus"
+    "sourceSpecies": "Stevens (2006) measured ~55° binocular overlap; total horizontal FOV inferred"
   },
   "lowLight": {
     "brightness": 0.95,
@@ -41,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Living archosaur relatives (saltwater crocodile measured peaks used as proxy; exact dinosaur values unknowable)"
+      "sourceSpecies": "Inferred ancestral archosaur tetrachromacy (Emerling 2016/2017; crocodilians later lost SWS1 & RH2)"
     },
     "sharpness": {
       "enabled": true,

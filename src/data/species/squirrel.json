@@ -17,12 +17,12 @@
     }
   ],
   "acuity": {
-    "value": 15,
+    "value": 3.9,
     "label": "ESTIMATED",
-    "sourceSpecies": "Sciurus carolinensis"
+    "sourceSpecies": "Sciurus carolinensis behavioral acuity 3.9 cpd bright daylight (Jacobs et al. 1982)"
   },
   "fieldOfView": {
-    "horizontal": 220,
+    "horizontal": 290,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Sciurus carolinensis"

@@ -6,14 +6,19 @@
   "summary": "Great horned owls have exceptional night vision with rod-dominated retinas. Their world at night is highly sensitive to dim light but largely monochromatic, with acute hearing to locate prey.",
   "cones": [
     {
-      "peakNm": 500,
-      "relativeSensitivity": 1,
-      "label": "Rod (blue-green)"
+      "peakNm": 463,
+      "relativeSensitivity": 0.35,
+      "label": "Short (blue, SWS2)"
+    },
+    {
+      "peakNm": 503,
+      "relativeSensitivity": 0.35,
+      "label": "Medium (green, RH2)"
     },
     {
       "peakNm": 555,
-      "relativeSensitivity": 0.2,
-      "label": "Cone (weak green)"
+      "relativeSensitivity": 0.7,
+      "label": "Long (LWS)"
     }
   ],
   "acuity": {
@@ -28,15 +33,15 @@
     "sourceSpecies": "Bubo virginianus"
   },
   "lowLight": {
-    "brightness": 1.22,
-    "noise": 0.18,
+    "brightness": 1.24,
+    "noise": 0.14,
     "label": "ESTIMATED"
   },
   "effects": {
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Bubo virginianus"
+      "sourceSpecies": "Inferred from Strigidae owls (Strix aluco / Höglund et al. 2019): 3 cones + dominant RH1 rods (~500 nm)"
     },
     "sharpness": {
       "enabled": true,

@@ -8,17 +8,17 @@
     {
       "peakNm": 424,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Violet (SWS2)"
     },
     {
       "peakNm": 502,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Green (RH2-like)"
     },
     {
       "peakNm": 546,
       "relativeSensitivity": 1,
-      "label": "Long (red-orange)"
+      "label": "Yellow-green (LWS)"
     }
   ],
   "acuity": {
@@ -27,10 +27,10 @@
     "sourceSpecies": "Crocodylus porosus"
   },
   "fieldOfView": {
-    "horizontal": 180,
+    "horizontal": 287,
     "vertical": null,
     "label": "ESTIMATED",
-    "sourceSpecies": "Crocodylus porosus"
+    "sourceSpecies": "Crocodylus porosus aerial panoramic FOV ~287° (MacIver et al. 2017)"
   },
   "lowLight": {
     "brightness": 1.2,

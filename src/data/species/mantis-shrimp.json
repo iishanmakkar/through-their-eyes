@@ -32,9 +32,9 @@
     }
   ],
   "acuity": {
-    "value": 2,
+    "value": 1,
     "label": "ESTIMATED",
-    "sourceSpecies": "Odontodactylus scyllarus"
+    "sourceSpecies": "Odontodactylus scyllarus typical ~0.8–1 cpd (narrow acute zone up to ~2.5 cpd)"
   },
   "fieldOfView": {
     "horizontal": 200,

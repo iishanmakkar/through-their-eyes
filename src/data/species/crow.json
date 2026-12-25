@@ -27,9 +27,9 @@
     }
   ],
   "acuity": {
-    "value": 25,
+    "value": 8.4,
     "label": "ESTIMATED",
-    "sourceSpecies": "Corvus brachyrhynchos"
+    "sourceSpecies": "Transferred from Corvus macrorhynchos behavioral acuity ~8.4 cpd"
   },
   "fieldOfView": {
     "horizontal": 270,

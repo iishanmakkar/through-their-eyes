@@ -6,25 +6,25 @@
   "summary": "Locusts have compound eyes with excellent motion detection for avoiding predators. Their vision is adapted for bright daylight conditions with strong contrast sensitivity.",
   "cones": [
     {
-      "peakNm": 340,
+      "peakNm": 339,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet (LoUV)"
     },
     {
-      "peakNm": 430,
+      "peakNm": 441,
       "relativeSensitivity": 1,
-      "label": "Blue"
+      "label": "Blue (Lo2 DRA)"
     },
     {
-      "peakNm": 520,
+      "peakNm": 514,
       "relativeSensitivity": 1,
-      "label": "Green"
+      "label": "Green (Lo1)"
     }
   ],
   "acuity": {
-    "value": 1,
+    "value": 0.5,
     "label": "ESTIMATED",
-    "sourceSpecies": "Schistocerca gregaria"
+    "sourceSpecies": "Schistocerca gregaria minimum ~0.95° interommatidial angle (~0.53 cpd)"
   },
   "fieldOfView": {
     "horizontal": 300,
@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+      "sourceSpecies": "Schistocerca gregaria opsin/electrophysiology (Schmeling et al. 2014: 339/441/514 nm)"
     },
     "sharpness": {
       "enabled": true,

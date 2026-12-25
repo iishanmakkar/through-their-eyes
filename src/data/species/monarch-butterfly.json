@@ -11,18 +11,18 @@
       "label": "Ultraviolet"
     },
     {
-      "peakNm": 430,
+      "peakNm": 435,
       "relativeSensitivity": 1,
       "label": "Blue"
     },
     {
-      "peakNm": 520,
+      "peakNm": 545,
       "relativeSensitivity": 1,
-      "label": "Green"
+      "label": "Green/LW"
     }
   ],
   "acuity": {
-    "value": 1,
+    "value": 0.7,
     "label": "ESTIMATED",
     "sourceSpecies": "Danaus plexippus"
   },
@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Danaus plexippus color vision & learning (Blackiston et al. 2011); peaks are simplified estimates"
+      "sourceSpecies": "Danaus plexippus (Blackiston et al. 2011; UV ~340, blue ~435, LW ~540–545 nm)"
     },
     "sharpness": {
       "enabled": true,

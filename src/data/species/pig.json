@@ -6,23 +6,23 @@
   "summary": "Pigs are dichromats sensitive to blue and green wavelengths. They have limited color vision but excellent smell and hearing to compensate.",
   "cones": [
     {
-      "peakNm": 435,
+      "peakNm": 439,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 552,
+      "peakNm": 556,
       "relativeSensitivity": 1,
-      "label": "Medium-to-long (green-yellow)"
+      "label": "Medium-to-long (yellow-green)"
     }
   ],
   "acuity": {
-    "value": 10,
+    "value": 5,
     "label": "ESTIMATED",
     "sourceSpecies": "Sus scrofa domesticus"
   },
   "fieldOfView": {
-    "horizontal": 220,
+    "horizontal": 310,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Sus scrofa domesticus"
@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Ungulate relatives (cow/sheep photopigment data); no pig-specific study located"
+      "sourceSpecies": "Sus scrofa domesticus ERG flicker photometry (Neitz & Jacobs 1989)"
     },
     "sharpness": {
       "enabled": true,

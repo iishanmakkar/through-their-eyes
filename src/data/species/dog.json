@@ -17,9 +17,9 @@
     }
   ],
   "acuity": {
-    "value": 20,
+    "value": 14,
     "label": "ESTIMATED",
-    "sourceSpecies": "Canis lupus familiaris (behavioral estimates vary)"
+    "sourceSpecies": "Canis lupus familiaris (breed range 5.5–19.5 cpd, typical ~12–16 cpd)"
   },
   "fieldOfView": {
     "horizontal": 250,
@@ -28,8 +28,8 @@
     "sourceSpecies": "Canis lupus familiaris"
   },
   "lowLight": {
-    "brightness": 0.95,
-    "noise": 0.03,
+    "brightness": 1.12,
+    "noise": 0.04,
     "label": "ESTIMATED"
   },
   "effects": {

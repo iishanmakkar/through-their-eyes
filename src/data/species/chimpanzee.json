@@ -35,7 +35,7 @@
   "lowLight": {
     "brightness": 1,
     "noise": 0.05,
-    "label": "ESTIMATED"
+    "label": "UNKNOWN"
   },
   "effects": {
     "color": {

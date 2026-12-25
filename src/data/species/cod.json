@@ -3,12 +3,17 @@
   "name": "Atlantic Cod",
   "scientificName": "Gadus morhua",
   "category": "fish",
-  "summary": "Cod have vision adapted for deeper, dimmer waters. They are sensitive to blue-green light that penetrates ocean depths and have good low-light sensitivity.",
+  "summary": "Atlantic cod are dichromats adapted for cool marine waters, possessing blue (SWS2 ~446 nm) and green (RH2A ~517 nm) cone pigments without red or UV cones, paired with sensitive dim-light rods.",
   "cones": [
     {
-      "peakNm": 480,
+      "peakNm": 446,
       "relativeSensitivity": 1,
-      "label": "Blue-green"
+      "label": "Short (blue, SWS2)"
+    },
+    {
+      "peakNm": 517,
+      "relativeSensitivity": 1,
+      "label": "Medium (green, RH2A)"
     }
   ],
   "acuity": {
@@ -17,7 +22,7 @@
     "sourceSpecies": "Gadus morhua"
   },
   "fieldOfView": {
-    "horizontal": 180,
+    "horizontal": 300,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Gadus morhua"
@@ -31,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Gadus morhua spectral sensitivity (Anthony & Hawkins 1983)"
+      "sourceSpecies": "Gadus morhua SWS2+RH2 opsin repertoire (Valen et al. 2014) & behavioral sensitivity (Anthony & Hawkins 1983)"
     },
     "sharpness": {
       "enabled": true,

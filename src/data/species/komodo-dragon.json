@@ -3,17 +3,27 @@
   "name": "Komodo Dragon",
   "scientificName": "Varanus komodoensis",
   "category": "reptile",
-  "summary": "Komodo dragons have good color vision and use their forked tongue to sample scents. Their eyes are adapted for daylight hunting with moderate acuity and good motion detection.",
+  "summary": "As active diurnal varanid lizards, Komodo dragons retain the four ancestral squamate cone classes (tetrachromatic color vision). Exact MSP peaks are unmeasured, so peaks are inferred from diurnal lizard relatives.",
   "cones": [
     {
-      "peakNm": 440,
+      "peakNm": 365,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Ultraviolet (SWS1, inferred)"
     },
     {
-      "peakNm": 540,
+      "peakNm": 445,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Short (blue, inferred)"
+    },
+    {
+      "peakNm": 495,
+      "relativeSensitivity": 1,
+      "label": "Medium (green, inferred)"
+    },
+    {
+      "peakNm": 565,
+      "relativeSensitivity": 1,
+      "label": "Long (red, inferred)"
     }
   ],
   "acuity": {
@@ -36,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Varanus relatives; Varanus komodoensis peaks unmeasured"
+      "sourceSpecies": "Diurnal squamate tetrachromatic opsin complement (SWS1/SWS2/RH2/LWS); V. komodoensis MSP unmeasured"
     },
     "sharpness": {
       "enabled": true,

@@ -17,19 +17,19 @@
     }
   ],
   "acuity": {
-    "value": 5,
+    "value": 1,
     "label": "ESTIMATED",
-    "sourceSpecies": "Rattus norvegicus"
+    "sourceSpecies": "Rattus norvegicus behavioral visual water task ~1.0 cpd (Prusky & Douglas)"
   },
   "fieldOfView": {
-    "horizontal": 220,
+    "horizontal": 285,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Rattus norvegicus"
   },
   "lowLight": {
-    "brightness": 0.9,
-    "noise": 0.2,
+    "brightness": 1.08,
+    "noise": 0.14,
     "label": "ESTIMATED"
   },
   "effects": {

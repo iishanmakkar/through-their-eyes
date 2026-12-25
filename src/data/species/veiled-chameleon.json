@@ -6,36 +6,36 @@
   "summary": "Chameleons have independently moving eyes with a wide field of view. They can see ultraviolet light and have excellent color vision used for social signaling and hunting.",
   "cones": [
     {
-      "peakNm": 360,
+      "peakNm": 380,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Near-UV (UVS)"
     },
     {
-      "peakNm": 440,
+      "peakNm": 445,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 496,
+      "peakNm": 495,
       "relativeSensitivity": 1,
       "label": "Medium (green)"
     },
     {
-      "peakNm": 580,
+      "peakNm": 575,
       "relativeSensitivity": 1,
       "label": "Long (red)"
     }
   ],
   "acuity": {
-    "value": 20,
+    "value": 9,
     "label": "ESTIMATED",
-    "sourceSpecies": "Chamaeleo calyptratus"
+    "sourceSpecies": "Behavioral acuity ~5–9 cpd in Chamaeleo chamaeleon"
   },
   "fieldOfView": {
-    "horizontal": 300,
+    "horizontal": 342,
     "vertical": null,
     "label": "INFERRED",
-    "sourceSpecies": "Chamaeleo relatives; turret eyes move independently so instantaneous field is smaller"
+    "sourceSpecies": "Turret eyes sweep ~342° combined panoramic FOV (~18° rear blind spot)"
   },
   "lowLight": {
     "brightness": 0.95,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Anolis spp."
+      "sourceSpecies": "Chamaeleonid MSP (Bowmaker, Loew & Ott 2005: 375–385, 440–450, 480–505, 555–610 nm)"
     },
     "sharpness": {
       "enabled": true,

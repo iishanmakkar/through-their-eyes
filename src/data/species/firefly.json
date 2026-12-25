@@ -31,7 +31,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Photinus pyralis (Cronin et al. 2000 MSP); DOI to be added after manual check"
+      "sourceSpecies": "Photinus pyralis visual pigment ~545 nm (Cronin et al. 2000; screening pigments shift peak to ~560 nm)"
     },
     "sharpness": {
       "enabled": true,

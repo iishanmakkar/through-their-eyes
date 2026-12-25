@@ -6,22 +6,22 @@
   "summary": "Iguanas are tetrachromats with ultraviolet vision. They have a parietal (third) eye on top of their head that detects light and dark cycles, though it does not form images.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 365,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet (UVS)"
     },
     {
-      "peakNm": 445,
+      "peakNm": 450,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 505,
+      "peakNm": 495,
       "relativeSensitivity": 1,
       "label": "Medium (green)"
     },
     {
-      "peakNm": 570,
+      "peakNm": 560,
       "relativeSensitivity": 1,
       "label": "Long (red)"
     }
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Anolis relatives; Iguana iguana peaks unmeasured"
+      "sourceSpecies": "Diurnal lizard MSP proxy (Anolis, Loew et al. 2002: ~365/450/495/560 nm)"
     },
     "sharpness": {
       "enabled": true,

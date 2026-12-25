@@ -17,9 +17,9 @@
     }
   ],
   "acuity": {
-    "value": 20,
+    "value": 23,
     "label": "ESTIMATED",
-    "sourceSpecies": "Equus caballus"
+    "sourceSpecies": "Equus caballus behavioral acuity ~23.3 cpd (Timney & Keil 1992)"
   },
   "fieldOfView": {
     "horizontal": 350,
@@ -28,7 +28,7 @@
     "sourceSpecies": "Equus caballus"
   },
   "lowLight": {
-    "brightness": 0.95,
+    "brightness": 1.08,
     "noise": 0.03,
     "label": "ESTIMATED"
   },

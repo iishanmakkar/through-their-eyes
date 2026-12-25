@@ -17,9 +17,9 @@
     }
   ],
   "acuity": {
-    "value": 15,
+    "value": 5,
     "label": "ESTIMATED",
-    "sourceSpecies": "Odocoileus virginianus"
+    "sourceSpecies": "Odocoileus virginianus (D'Angelo et al. 2008 estimate ~4–6 cpd)"
   },
   "fieldOfView": {
     "horizontal": 310,
@@ -29,7 +29,7 @@
   },
   "lowLight": {
     "brightness": 1.1,
-    "noise": 0.03,
+    "noise": 0.04,
     "label": "ESTIMATED"
   },
   "effects": {

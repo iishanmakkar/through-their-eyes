@@ -3,27 +3,17 @@
   "name": "Atlantic Bluefin Tuna",
   "scientificName": "Thunnus thynnus",
   "category": "fish",
-  "summary": "Tuna are fast-swimming predators with vision adapted for the open ocean. They see well in blue water and have good motion detection for chasing fast-moving prey.",
+  "summary": "Adult bluefin and yellowfin tuna are pelagic dichromats tuned to blue-green open ocean light (~426 nm single & ~485 nm twin cones), having lost red sensitivity present only in larvae.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 426,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Violet (single cone)"
     },
     {
-      "peakNm": 445,
+      "peakNm": 485,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
-    },
-    {
-      "peakNm": 505,
-      "relativeSensitivity": 1,
-      "label": "Medium (green)"
-    },
-    {
-      "peakNm": 565,
-      "relativeSensitivity": 1,
-      "label": "Long (red)"
+      "label": "Blue-green (twin cone)"
     }
   ],
   "acuity": {
@@ -32,7 +22,7 @@
     "sourceSpecies": "Thunnus thynnus"
   },
   "fieldOfView": {
-    "horizontal": 180,
+    "horizontal": 300,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Thunnus thynnus"
@@ -46,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Pacific bluefin congener opsins (Nakamura et al. 2013, Thunnus orientalis); Thunnus thynnus unmeasured"
+      "sourceSpecies": "Adult Thunnus albacares MSP (Loew, McFarland & Margulies 2002: 426 & 485 nm)"
     },
     "sharpness": {
       "enabled": true,

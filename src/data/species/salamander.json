@@ -6,14 +6,19 @@
   "summary": "Salamanders have retinas specialized for detecting movement. Their vision is tuned to dim light environments, with limited color discrimination but strong response to moving objects.",
   "cones": [
     {
-      "peakNm": 430,
+      "peakNm": 356,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Ultraviolet (SWS1)"
     },
     {
-      "peakNm": 540,
+      "peakNm": 438,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Blue (SWS2)"
+    },
+    {
+      "peakNm": 615,
+      "relativeSensitivity": 1,
+      "label": "Red (LWS, A2-shifted)"
     }
   ],
   "acuity": {
@@ -35,8 +40,8 @@
   "effects": {
     "color": {
       "enabled": true,
-      "label": "ESTIMATED",
-      "sourceSpecies": "Amphibian relatives (frog retinal studies); Ambystoma tigrinum peaks unmeasured"
+      "label": "MEASURED",
+      "sourceSpecies": "Ambystoma tigrinum MSP/molecular (Ma et al. 2001: 356 UV, 432–444 blue, ~610–620 red; RH1 rods ~500 nm)"
     },
     "sharpness": {
       "enabled": true,
@@ -48,7 +53,7 @@
       "label": "ESTIMATED"
     }
   },
-  "overallConfidence": "ESTIMATED",
+  "overallConfidence": "MEASURED",
   "citations": [
     {
       "title": "What the Frog's Eye Tells the Frog's Brain",

@@ -22,14 +22,14 @@
     "sourceSpecies": "Mus musculus optomotor/VEP grating estimates (~0.5 cpd order)"
   },
   "fieldOfView": {
-    "horizontal": 200,
+    "horizontal": 275,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Mus musculus"
   },
   "lowLight": {
-    "brightness": 0.9,
-    "noise": 0.2,
+    "brightness": 1.08,
+    "noise": 0.14,
     "label": "ESTIMATED"
   },
   "effects": {

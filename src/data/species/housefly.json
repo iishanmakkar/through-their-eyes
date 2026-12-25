@@ -8,23 +8,23 @@
     {
       "peakNm": 340,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet (R7p)"
     },
     {
-      "peakNm": 430,
+      "peakNm": 440,
       "relativeSensitivity": 1,
-      "label": "Blue"
+      "label": "Blue (R8p)"
     },
     {
-      "peakNm": 520,
+      "peakNm": 540,
       "relativeSensitivity": 1,
-      "label": "Green"
+      "label": "Green-yellow (R8y)"
     }
   ],
   "acuity": {
-    "value": 1,
+    "value": 0.3,
     "label": "ESTIMATED",
-    "sourceSpecies": "Musca domestica"
+    "sourceSpecies": "Musca domestica compound eye ~0.1–0.3 cpd"
   },
   "fieldOfView": {
     "horizontal": 360,
@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+      "sourceSpecies": "Musca domestica inner color photoreceptors (Hardie 1986: R7p ~340, R8p ~440, R8y ~540 nm)"
     },
     "sharpness": {
       "enabled": true,

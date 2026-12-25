@@ -11,7 +11,7 @@
       "label": "Violet (VS)"
     },
     {
-      "peakNm": 450,
+      "peakNm": 452,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
@@ -21,7 +21,7 @@
       "label": "Medium (green)"
     },
     {
-      "peakNm": 565,
+      "peakNm": 567,
       "relativeSensitivity": 1,
       "label": "Long (red)"
     }
@@ -32,10 +32,10 @@
     "sourceSpecies": "Columba livia behavioral grating estimates (~10 cpd order)"
   },
   "fieldOfView": {
-    "horizontal": 310,
+    "horizontal": 316,
     "vertical": null,
     "label": "ESTIMATED",
-    "sourceSpecies": "Columba livia"
+    "sourceSpecies": "Columba livia cyclopean horizontal FOV (Martin & Young 1983)"
   },
   "lowLight": {
     "brightness": 0.95,

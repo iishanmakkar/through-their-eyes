@@ -3,7 +3,7 @@
   "name": "Chicken",
   "scientificName": "Gallus gallus domesticus",
   "category": "bird",
-  "summary": "Chickens are tetrachromats with four cone types, including violet sensitivity. They see a richer, more colorful world than humans, with UV reflections on feathers and food.",
+  "summary": "Chickens are tetrachromats with violet (415 nm), blue, green, and red cones. They see richer color discrimination than humans, though their daylight spatial acuity (~7 cpd) is much softer than human 20/20 vision.",
   "cones": [
     {
       "peakNm": 415,
@@ -27,9 +27,9 @@
     }
   ],
   "acuity": {
-    "value": 35,
+    "value": 7,
     "label": "ESTIMATED",
-    "sourceSpecies": "Gallus gallus domesticus"
+    "sourceSpecies": "Gallus gallus behavioral/OKN acuity ~4–8.6 cpd (DeMello 1992 / Gover 2009 / Schmid & Wildsoet 1998)"
   },
   "fieldOfView": {
     "horizontal": 300,

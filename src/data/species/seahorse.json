@@ -6,20 +6,30 @@
   "summary": "Seahorses have independently moving eyes with excellent acuity for their size. They can focus each eye separately on prey, giving them precise depth perception for striking at small crustaceans.",
   "cones": [
     {
-      "peakNm": 440,
+      "peakNm": 460,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Short (blue, single)"
     },
     {
-      "peakNm": 500,
+      "peakNm": 520,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Medium (green, double)"
+    },
+    {
+      "peakNm": 537,
+      "relativeSensitivity": 1,
+      "label": "Yellow-green (double)"
+    },
+    {
+      "peakNm": 560,
+      "relativeSensitivity": 1,
+      "label": "Long (LWS, double)"
     }
   ],
   "acuity": {
-    "value": 10,
+    "value": 6,
     "label": "ESTIMATED",
-    "sourceSpecies": "Hippocampus erectus"
+    "sourceSpecies": "Seahorse foveal photoreceptor limit ~5 arcmin (~6 cpd)"
   },
   "fieldOfView": {
     "horizontal": 220,
@@ -36,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Hippocampus subelongatus / barbouri relatives (Mosk et al. 2007)"
+      "sourceSpecies": "Hippocampus subelongatus / barbouri MSP (Mosk et al. 2007: 460 single + 520/537/560 double cones; rod ~500 nm)"
     },
     "sharpness": {
       "enabled": true,

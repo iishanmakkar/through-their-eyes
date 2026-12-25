@@ -8,7 +8,7 @@
     {
       "peakNm": 386,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet-violet"
     },
     {
       "peakNm": 497,
@@ -23,7 +23,7 @@
     {
       "peakNm": 535,
       "relativeSensitivity": 1,
-      "label": "Yellow-green/red"
+      "label": "Yellow-green"
     }
   ],
   "acuity": {
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Amphiprion ocellaris (Mitchell et al. 2024 MSP); DOI to be added after manual check"
+      "sourceSpecies": "Amphiprion ocellaris MSP (~386/497/515/535 nm; Stieb 2019 studied sister species A. akindynos)"
     },
     "sharpness": {
       "enabled": true,

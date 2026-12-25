@@ -6,15 +6,15 @@
   "summary": "The common cuttlefish is a cephalopod mollusc, not a fish — grouped here with aquatic animals. Cuttlefish have a single photoreceptor type but may see color through chromatic aberration. Their W-shaped pupils give them unique depth perception, and they cannot see color the way vertebrates do.",
   "cones": [
     {
-      "peakNm": 490,
+      "peakNm": 492,
       "relativeSensitivity": 1,
-      "label": "Blue-green (single type)"
+      "label": "Single rhabdomeric rhodopsin (blue-green)"
     }
   ],
   "acuity": {
     "value": 6,
     "label": "ESTIMATED",
-    "sourceSpecies": "Sepia officinalis"
+    "sourceSpecies": "Sepia officinalis anatomical limit ~6 cpd (behavioral ~1.3–6 cpd)"
   },
   "fieldOfView": {
     "horizontal": 200,

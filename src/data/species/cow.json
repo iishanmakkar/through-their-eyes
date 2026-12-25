@@ -17,18 +17,18 @@
     }
   ],
   "acuity": {
-    "value": 12,
+    "value": 2.5,
     "label": "ESTIMATED",
-    "sourceSpecies": "Bos taurus"
+    "sourceSpecies": "Bos taurus behavioral grating acuity (~1.3–2.5 cpd, Entsu et al. 1992)"
   },
   "fieldOfView": {
-    "horizontal": 260,
+    "horizontal": 315,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Bos taurus"
   },
   "lowLight": {
-    "brightness": 0.95,
+    "brightness": 1.05,
     "noise": 0.03,
     "label": "ESTIMATED"
   },
@@ -62,7 +62,8 @@
       "measurementMethod": "Electroretinographic flicker photometry",
       "speciesTested": [
         "Bos taurus",
-        "Capra hircus"
+        "Capra hircus",
+        "Ovis aries"
       ],
       "verified": false
     }

@@ -17,18 +17,18 @@
     }
   ],
   "acuity": {
-    "value": 10,
+    "value": 13.5,
     "label": "ESTIMATED",
-    "sourceSpecies": "Loxodonta africana"
+    "sourceSpecies": "Loxodonta africana RGC acuity 13.2–14.4 cpd (Pettigrew et al. 2010)"
   },
   "fieldOfView": {
-    "horizontal": 200,
+    "horizontal": 313,
     "vertical": null,
     "label": "ESTIMATED",
-    "sourceSpecies": "Loxodonta africana"
+    "sourceSpecies": "Loxodonta africana panoramic horizontal FOV (~123° mono ×2 + 67° bino)"
   },
   "lowLight": {
-    "brightness": 0.95,
+    "brightness": 1.05,
     "noise": 0.03,
     "label": "ESTIMATED"
   },

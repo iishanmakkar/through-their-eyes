@@ -3,28 +3,28 @@
   "name": "Emperor Penguin",
   "scientificName": "Aptenodytes forsteri",
   "category": "bird",
-  "summary": "Penguins have vision adapted for underwater hunting. Their eyes are flattened for seeing in water, and penguins are trichromats — but dim blue-green ocean light still dominates what they catch best.",
+  "summary": "Penguins lost their green (RH2) cone opsin during aquatic evolution, retaining violet, blue, and shifted long-wave cones optimized for underwater blue-green light, plus sharp king/emperor acuity (~15 cpd in air).",
   "cones": [
+    {
+      "peakNm": 403,
+      "relativeSensitivity": 1,
+      "label": "Violet (VS, SWS1)"
+    },
     {
       "peakNm": 450,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Short (blue, SWS2)"
     },
     {
-      "peakNm": 530,
+      "peakNm": 543,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
-    },
-    {
-      "peakNm": 570,
-      "relativeSensitivity": 1,
-      "label": "Long (red)"
+      "label": "Long (LWS, shifted)"
     }
   ],
   "acuity": {
-    "value": 10,
+    "value": 15,
     "label": "ESTIMATED",
-    "sourceSpecies": "Aptenodytes forsteri"
+    "sourceSpecies": "Aptenodytes patagonicus sister species: 15.3 cpd air / 20.4 cpd water (Coimbra et al. 2012)"
   },
   "fieldOfView": {
     "horizontal": 200,
@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Penguin relatives (trichromacy per penguin-wide reviews); Aptenodytes peaks unmeasured"
+      "sourceSpecies": "Spheniscus humboldti MSP (Bowmaker & Martin 1985); RH2 loss in Aptenodytes (Li et al. 2014 Nature)"
     },
     "sharpness": {
       "enabled": true,

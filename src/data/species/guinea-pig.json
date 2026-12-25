@@ -3,7 +3,7 @@
   "name": "Guinea Pig",
   "scientificName": "Cavia porcellus",
   "category": "mammal",
-  "summary": "Guinea pigs are dichromats with sensitivity to short and medium wavelengths. They have limited red-green discrimination and good low-light vision.",
+  "summary": "Guinea pigs are dichromats with panoramic lateral vision (~330°). They see blues and greens well, struggle with reds, and rely on wide awareness rather than sharp distance detail.",
   "cones": [
     {
       "peakNm": 429,
@@ -17,12 +17,12 @@
     }
   ],
   "acuity": {
-    "value": 6,
+    "value": 2,
     "label": "ESTIMATED",
-    "sourceSpecies": "Cavia porcellus"
+    "sourceSpecies": "Cavia porcellus (~0.8–2.4 cpd behavioral/RGC range)"
   },
   "fieldOfView": {
-    "horizontal": 200,
+    "horizontal": 330,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Cavia porcellus"

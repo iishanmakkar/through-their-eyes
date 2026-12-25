@@ -3,28 +3,23 @@
   "name": "Anopheles Mosquito",
   "scientificName": "Anopheles gambiae",
   "category": "insect",
-  "summary": "Mosquitoes use vision combined with heat and carbon dioxide detection to find hosts. Their vision is limited but sensitive to movement and dark shapes against bright backgrounds.",
+  "summary": "Mosquitoes have coarse, bimodal UV-and-green compound eyes (no blue cone) with very low spatial resolution (< 0.1 cpd), relying heavily on CO₂, body heat, and broad silhouette contrast to locate hosts.",
   "cones": [
     {
-      "peakNm": 340,
+      "peakNm": 335,
       "relativeSensitivity": 1,
       "label": "Ultraviolet"
     },
     {
-      "peakNm": 430,
-      "relativeSensitivity": 1,
-      "label": "Blue"
-    },
-    {
-      "peakNm": 520,
+      "peakNm": 523,
       "relativeSensitivity": 1,
       "label": "Green"
     }
   ],
   "acuity": {
-    "value": 1,
+    "value": 0.08,
     "label": "ESTIMATED",
-    "sourceSpecies": "Anopheles gambiae"
+    "sourceSpecies": "Female Aedes aegypti ~6.2° interommatidial angle (~0.08 cpd)"
   },
   "fieldOfView": {
     "horizontal": 300,
@@ -41,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Insect relatives; species-specific peaks unmeasured"
+      "sourceSpecies": "Culicid ERG (Aedes aegypti, Muir et al. 1992: UV 323–345 & green 523 nm; no blue peak)"
     },
     "sharpness": {
       "enabled": true,

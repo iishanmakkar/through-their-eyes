@@ -7,41 +7,36 @@
   "cones": [
     {
       "peakNm": 360,
-      "relativeSensitivity": 0.8,
-      "label": "Ultraviolet (SWS1)"
-    },
-    {
-      "peakNm": 500,
       "relativeSensitivity": 1,
-      "label": "Rod (dim light)"
+      "label": "Short (UV, SWS1)"
     },
     {
       "peakNm": 555,
-      "relativeSensitivity": 0.7,
-      "label": "Long-wavelength (LWS)"
+      "relativeSensitivity": 1,
+      "label": "Long (LWS)"
     }
   ],
   "acuity": {
-    "value": 3,
+    "value": 0.3,
     "label": "ESTIMATED",
-    "sourceSpecies": "Myotis lucifugus"
+    "sourceSpecies": "Myotis behavioral acuity ~0.17–0.33 cpd (Suthers 1966)"
   },
   "fieldOfView": {
     "horizontal": 160,
     "vertical": null,
-    "label": "ESTIMATED",
+    "label": "INFERRED",
     "sourceSpecies": "Myotis lucifugus"
   },
   "lowLight": {
     "brightness": 1.22,
-    "noise": 0.18,
+    "noise": 0.16,
     "label": "ESTIMATED"
   },
   "effects": {
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Myotis lucifugus (Feller et al. 2009; exact peaks unconfirmed)"
+      "sourceSpecies": "Myotis lucifugus dichromatic SWS1+LWS cone opsins (Feller et al. 2009); rods ~500 nm excluded from cone array"
     },
     "sharpness": {
       "enabled": true,

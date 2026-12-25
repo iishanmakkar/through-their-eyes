@@ -17,12 +17,12 @@
     }
   ],
   "acuity": {
-    "value": 5,
+    "value": 2.6,
     "label": "ESTIMATED",
-    "sourceSpecies": "Crotalus atrox"
+    "sourceSpecies": "Inferred from pitviper Crotalus durissus RGC density (2.3–2.9 cpd)"
   },
   "fieldOfView": {
-    "horizontal": 180,
+    "horizontal": 270,
     "vertical": null,
     "label": "ESTIMATED",
     "sourceSpecies": "Crotalus atrox"

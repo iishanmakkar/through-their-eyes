@@ -27,15 +27,15 @@
     }
   ],
   "acuity": {
-    "value": 20,
+    "value": 12,
     "label": "ESTIMATED",
-    "sourceSpecies": "Anas platyrhynchos"
+    "sourceSpecies": "Anas platyrhynchos RGC estimate ~11.9 cpd (Lisney et al. 2013)"
   },
   "fieldOfView": {
-    "horizontal": 290,
+    "horizontal": 360,
     "vertical": null,
     "label": "INFERRED",
-    "sourceSpecies": "Avian relatives"
+    "sourceSpecies": "Anas platyrhynchos total 360° panoramic vision (Martin 1986)"
   },
   "lowLight": {
     "brightness": 0.95,
@@ -45,7 +45,7 @@
   "effects": {
     "color": {
       "enabled": true,
-      "label": "INFERRED",
+      "label": "MEASURED",
       "sourceSpecies": "Anas platyrhynchos MSP (Jane & Bowmaker 1988) — VS-tuned SWS1 (~420 nm)"
     },
     "sharpness": {

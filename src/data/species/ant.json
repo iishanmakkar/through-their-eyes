@@ -6,12 +6,12 @@
   "summary": "Ants have compound eyes with limited resolution but excellent motion detection. They navigate using polarized light patterns in the sky and pheromone trails.",
   "cones": [
     {
-      "peakNm": 355,
+      "peakNm": 350,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet (inferred)"
     },
     {
-      "peakNm": 525,
+      "peakNm": 510,
       "relativeSensitivity": 1,
       "label": "Green"
     }
@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Ant relatives (Cataglyphis navigation/opsin work); Atta cephalotes peaks unmeasured"
+      "sourceSpecies": "Leafcutter ant ERG green peak ~500–510 nm (Martinoya et al. 1975 did not test UV; UV retained genomically)"
     },
     "sharpness": {
       "enabled": true,

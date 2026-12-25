@@ -3,17 +3,22 @@
   "name": "Tokay Gecko",
   "scientificName": "Gekko gecko",
   "category": "reptile",
-  "summary": "Geckos have excellent night vision with color sensitivity in dim light. Unlike most nocturnal animals, they can distinguish colors at night, which helps them hunt insects after dark.",
+  "summary": "Nocturnal geckos lost typical rods and instead evolved three large, sensitive transmuted cone classes (UV, blue, and green — no red cone), letting them see color in dim moonlight far darker than humans can.",
   "cones": [
     {
-      "peakNm": 440,
+      "peakNm": 364,
       "relativeSensitivity": 1,
-      "label": "Short (blue)"
+      "label": "Ultraviolet (SWS1 rod-like)"
     },
     {
-      "peakNm": 540,
+      "peakNm": 467,
       "relativeSensitivity": 1,
-      "label": "Medium (green)"
+      "label": "Blue (SWS2 rod-like)"
+    },
+    {
+      "peakNm": 521,
+      "relativeSensitivity": 1,
+      "label": "Green (RH2 rod-like)"
     }
   ],
   "acuity": {
@@ -35,8 +40,8 @@
   "effects": {
     "color": {
       "enabled": true,
-      "label": "ESTIMATED",
-      "sourceSpecies": "Tarentola chazaliae (behavioral); Gekko gecko peaks unmeasured"
+      "label": "MEASURED",
+      "sourceSpecies": "Gekko gecko MSP (Loew 1994, 364/467/521 nm); nocturnal color vision confirmed in Tarentola (Roth & Kelber 2004)"
     },
     "sharpness": {
       "enabled": true,
@@ -48,7 +53,7 @@
       "label": "ESTIMATED"
     }
   },
-  "overallConfidence": "ESTIMATED",
+  "overallConfidence": "MEASURED",
   "citations": [
     {
       "title": "Nocturnal colour vision in geckos",

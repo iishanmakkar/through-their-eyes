@@ -6,22 +6,22 @@
   "summary": "Sea turtles have vision adapted for underwater life. They see well in water with sensitivity to blue-green light that penetrates ocean depths, and can see ultraviolet near the surface.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 368,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet (SWS1, predicted)"
     },
     {
-      "peakNm": 445,
+      "peakNm": 440,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 505,
+      "peakNm": 502,
       "relativeSensitivity": 1,
       "label": "Medium (green)"
     },
     {
-      "peakNm": 570,
+      "peakNm": 562,
       "relativeSensitivity": 1,
       "label": "Long (red)"
     }
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Chelonia mydas (Liebman & Granda 1971; peaks pending full-text check)"
+      "sourceSpecies": "Chelonia mydas MSP: 440/502/562 nm (Liebman & Granda 1971); UV predicted from SWS1 & ocular media"
     },
     "sharpness": {
       "enabled": true,

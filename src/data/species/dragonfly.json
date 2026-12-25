@@ -6,19 +6,24 @@
   "summary": "Dragonflies have enormous compound eyes with up to 30,000 facets each. They see nearly 360 degrees, have exceptional motion detection, and can see ultraviolet and polarized light.",
   "cones": [
     {
-      "peakNm": 340,
+      "peakNm": 355,
       "relativeSensitivity": 1,
       "label": "Ultraviolet"
     },
     {
-      "peakNm": 430,
+      "peakNm": 410,
       "relativeSensitivity": 1,
-      "label": "Blue"
+      "label": "Violet-blue"
     },
     {
       "peakNm": 520,
       "relativeSensitivity": 1,
       "label": "Green"
+    },
+    {
+      "peakNm": 620,
+      "relativeSensitivity": 1,
+      "label": "Red (LW)"
     }
   ],
   "acuity": {
@@ -41,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Sympetrum frequens & libellulid dragonflies have 15–33 opsin genes (Futahashi et al. 2015); this 3-peak summary is a simplification"
+      "sourceSpecies": "Sympetrum multi-opsin simplification (Futahashi et al. 2015: 15–33 opsins; ERG/Meinertzhagen ~355/410/520/620 nm)"
     },
     "sharpness": {
       "enabled": true,
