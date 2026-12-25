@@ -20,12 +20,14 @@ const categoryLabel: Record<string, string> = {
 };
 
 function seoTitle(name: string, id: string): string {
-  if (id === "human") return "Human Vision Baseline — Color, Acuity & FOV";
-  if (id === "trex") return "T. rex Vision Simulator — How Tyrannosaurus rex Saw";
-  if (id === "house-mouse") return "Mouse Vision Simulator — How a House Mouse Sees";
-  const lower = name.toLowerCase();
-  const article = /^[aeiou]/i.test(lower) ? "an" : "a";
-  return `${name} Vision Simulator — How ${article} ${name} Sees`;
+  if (id === "human") return "Human Vision Baseline — Color & Acuity";
+  if (id === "trex") return "T. rex Vision Simulator — How It Saw";
+  if (id === "house-mouse") return "Mouse Vision Simulator — How It Sees";
+  const withHow = `${name} Vision Simulator — How It Sees`;
+  if (withHow.length + 21 <= 62) return withHow;
+  const base = `${name} Vision Simulator`;
+  if (base.length + 21 <= 62) return base;
+  return `${name} Vision`;
 }
 
 function seoDescription(species: (typeof speciesRegistry)[number]): string {
