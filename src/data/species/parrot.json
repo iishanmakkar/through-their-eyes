@@ -3,25 +3,25 @@
   "name": "African Grey Parrot",
   "scientificName": "Psittacus erithacus",
   "category": "bird",
-  "summary": "Parrots are tetrachromats with ultraviolet vision. They see rich, vibrant colors and can distinguish subtle hue differences, important for choosing mates and identifying ripe fruit.",
+  "summary": "Parrots (such as budgerigars) are true UV-sensitive tetrachromats with four cone classes peaking near 371, 440, 508, and 566 nm — allowing them to see fluorescent and ultraviolet plumage patterns invisible to humans.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 371,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Ultraviolet (UVS)"
     },
     {
-      "peakNm": 445,
+      "peakNm": 440,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 505,
+      "peakNm": 508,
       "relativeSensitivity": 1,
       "label": "Medium (green)"
     },
     {
-      "peakNm": 570,
+      "peakNm": 566,
       "relativeSensitivity": 1,
       "label": "Long (red)"
     }
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Psittaciformes relatives; exact Psittacus erithacus peaks unmeasured"
+      "sourceSpecies": "Psittaciform MSP (budgerigar, Bowmaker et al. 1997) — true UVS (~371 nm)"
     },
     "sharpness": {
       "enabled": true,

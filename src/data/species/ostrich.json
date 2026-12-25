@@ -3,12 +3,12 @@
   "name": "Common Ostrich",
   "scientificName": "Struthio camelus",
   "category": "bird",
-  "summary": "Ostriches have enormous eyes with tetrachromatic vision including ultraviolet. Their large eyes give them excellent acuity to spot predators across open savannas.",
+  "summary": "Ostriches are tetrachromats with huge eyes and a violet-sensitive (VS) cone peaking near 405 nm alongside blue, green, and red cones, giving sharp panoramic daylight vision across open savannas.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Violet (VS)"
     },
     {
       "peakNm": 445,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Ratite relatives (emu MSP 376 nm UVS; ostrich MSP vs sequence conflict unresolved)"
+      "sourceSpecies": "Struthio camelus MSP (Wright & Bowmaker 2001) — VS-tuned SWS1 (~405 nm)"
     },
     "sharpness": {
       "enabled": true,

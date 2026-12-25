@@ -3,12 +3,12 @@
   "name": "American Crow",
   "scientificName": "Corvus brachyrhynchos",
   "category": "bird",
-  "summary": "Crows are tetrachromats with ultraviolet vision. Their sharp color discrimination helps them recognize individual faces, find food, and navigate complex social groups.",
+  "summary": "Unlike most songbirds, corvids such as crows and jackdaws have a violet-sensitive (VS) rather than deep-UV SWS1 cone (~405 nm), paired with blue, green, and red cones and sharp daytime acuity.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Violet (VS)"
     },
     {
       "peakNm": 445,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Avian relatives; no Corvus brachyrhynchos photoreceptor study located"
+      "sourceSpecies": "Corvid SWS1 sequencing (Ödeen & Håstad 2003) — VS-tuned exception among passerines"
     },
     "sharpness": {
       "enabled": true,

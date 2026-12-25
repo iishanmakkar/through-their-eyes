@@ -3,12 +3,12 @@
   "name": "Greater Flamingo",
   "scientificName": "Phoenicopterus roseus",
   "category": "bird",
-  "summary": "Flamingos are tetrachromats with ultraviolet vision. Their color vision helps them identify food sources and engage in colorful social displays in shallow water habitats.",
+  "summary": "Flamingos are tetrachromats with a violet-sensitive (VS) SWS1 cone predicted around 408 nm alongside blue, green, and red cones — tuned for bright open wetlands and colorful plumage signaling.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 408,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Violet (VS)"
     },
     {
       "peakNm": 445,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Avian relatives; no Phoenicopterus roseus MSP located"
+      "sourceSpecies": "Phoenicopterus SWS1 molecular tuning indicates VS (~408 nm), not deep UVS"
     },
     "sharpness": {
       "enabled": true,

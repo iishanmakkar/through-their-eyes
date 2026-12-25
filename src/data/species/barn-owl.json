@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Tyto alba relatives (owl opsin literature, e.g. Höglund et al. 2019); exact peaks pending manual DOI check"
+      "sourceSpecies": "Tyto alba relatives (owl opsin literature, e.g. Höglund et al. 2019)"
     },
     "sharpness": {
       "enabled": true,

@@ -3,12 +3,12 @@
   "name": "Bald Eagle",
   "scientificName": "Haliaeetus leucocephalus",
   "category": "bird",
-  "summary": "Eagles have among the sharpest vision in the animal kingdom, estimated at several times human acuity. They see fine detail at great distances, with full color vision.",
+  "summary": "Eagles have among the sharpest daylight vision in the animal kingdom, estimated at over twice human acuity. Like other accipitrid raptors, their SWS1 cone is violet-sensitive (~405 nm) rather than deep ultraviolet.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 405,
       "relativeSensitivity": 1,
-      "label": "Shortest-wavelength (violet/UV, unconfirmed)"
+      "label": "Violet (VS)"
     },
     {
       "peakNm": 445,
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Accipitrid relatives; no Haliaeetus leucocephalus MSP located (SWS1 may be violet, not UV)"
+      "sourceSpecies": "Accipitriformes SWS1 genomic studies indicate VS (~405 nm), not deep UVS"
     },
     "sharpness": {
       "enabled": true,

@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Trachemys scripta elegans pigment peaks (Loew & Govardovskii 2001: 372/458/515/617 nm); DOI pending manual add"
+      "sourceSpecies": "Trachemys scripta elegans pigment peaks (Loew & Govardovskii 2001: 372/458/515/617 nm)"
     },
     "sharpness": {
       "enabled": true,

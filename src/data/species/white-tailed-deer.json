@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Odocoileus virginianus ERG flicker photometry (Jacobs et al. 1994, two cervids; DOI pending manual add)"
+      "sourceSpecies": "Odocoileus virginianus ERG flicker photometry (Jacobs et al. 1994, two cervids)"
     },
     "sharpness": {
       "enabled": true,

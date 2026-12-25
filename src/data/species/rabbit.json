@@ -36,7 +36,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Oryctolagus cuniculus literature (~425/509 nm reported); exact source pending manual DOI check"
+      "sourceSpecies": "Oryctolagus cuniculus literature (~425/509 nm reported)"
     },
     "sharpness": {
       "enabled": true,

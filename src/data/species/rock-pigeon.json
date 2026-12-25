@@ -3,25 +3,25 @@
   "name": "Rock Pigeon",
   "scientificName": "Columba livia",
   "category": "bird",
-  "summary": "Pigeons are tetrachromats with ultraviolet vision. They have excellent color discrimination and can see millions of colors, including UV patterns on feathers and flowers.",
+  "summary": "Pigeons are tetrachromats with a violet-sensitive (VS) cone peaking near 409 nm, plus blue, green, and red cones — giving far richer color discrimination than humans, though tuned to violet rather than deep UV.",
   "cones": [
     {
-      "peakNm": 370,
+      "peakNm": 409,
       "relativeSensitivity": 1,
-      "label": "Ultraviolet"
+      "label": "Violet (VS)"
     },
     {
-      "peakNm": 445,
+      "peakNm": 450,
       "relativeSensitivity": 1,
       "label": "Short (blue)"
     },
     {
-      "peakNm": 505,
+      "peakNm": 507,
       "relativeSensitivity": 1,
       "label": "Medium (green)"
     },
     {
-      "peakNm": 570,
+      "peakNm": 565,
       "relativeSensitivity": 1,
       "label": "Long (red)"
     }
@@ -46,7 +46,7 @@
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Columba livia spectral-sensitivity literature (UV cone ~366-370 nm); exact source pending manual DOI check"
+      "sourceSpecies": "Columba livia MSP (Bowmaker et al. 1997) — VS-tuned SWS1 (~409 nm), not deep UVS"
     },
     "sharpness": {
       "enabled": true,
