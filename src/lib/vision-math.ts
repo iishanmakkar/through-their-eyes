@@ -179,24 +179,27 @@ export function buildConeMatrix(cones: Photoreceptor[]): number[] {
 }
 
 /**
- * Display-relative blur sigma in pixels (empirical, display-scaled).
- * Reference human acuity 60 cycles/degree. Species at/above human acuity are
- * never sharpened (sigma = 0).
+ * Display-relative blur sigma in pixels (perceptually & optically balanced).
+ * Reference human acuity 60 cycles/degree (20/20). Species at/above human
+ * acuity are never sharpened (sigma = 0). Uses a sublinear power scaling so
+ * moderate-acuity mammals (dog 20 cpd, cat 15 cpd, cow 12 cpd) look
+ * realistically softer without smearing into unrecognizable blobs, while
+ * very low-acuity eyes (rat 1 cpd, honey bee 0.5 cpd) remain very blurry.
  */
 export function blurSigmaPx(acuityCyclesPerDegree: number, widthPx: number): number {
   const ratio = 60 / Math.max(acuityCyclesPerDegree, 0.1);
   if (ratio <= 1) return 0;
-  const sigma = (ratio - 1) * widthPx * 0.0035;
-  return Math.min(sigma, widthPx * 0.03);
+  const sigma = Math.pow(ratio - 1, 0.8) * widthPx * 0.0011;
+  return Math.min(sigma, widthPx * 0.022);
 }
 
 export function describeAcuity(acuity: number): string {
   if (acuity >= 90) return "Far sharper than a human — resolves fine detail at great distances";
   if (acuity >= 55) return "About as sharp as a human's";
-  if (acuity >= 30) return "Moderately sharp — less detail than a human";
-  if (acuity >= 15) return "Noticeably blurrier than a human's";
-  if (acuity >= 6) return "Very blurry — fine detail is mostly lost";
-  return "Extremely blurry — shapes and motion dominate over detail";
+  if (acuity >= 30) return "Moderately sharp — slightly less detail than a human";
+  if (acuity >= 10) return "Softer than a human's — shapes clear, fine detail reduced";
+  if (acuity >= 4) return "Noticeably blurry — fine detail is mostly lost";
+  return "Extremely blurry — broad shapes and motion dominate over detail";
 }
 
 /** Approximate perceptual CSS color for a spectral wavelength (nm), including UV glow. */
