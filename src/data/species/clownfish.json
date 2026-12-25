@@ -59,7 +59,28 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "A detailed investigation of the visual system and visual ecology of the Barrier Reef anemonefish, Amphiprion akindynos",
+      "authors": [
+        "Stieb",
+        "de Busserolles",
+        "Carleton",
+        "Cortesi",
+        "Chung",
+        "Dalton",
+        "Hammond",
+        "Marshall"
+      ],
+      "year": 2019,
+      "doi": "10.1038/s41598-019-52297-0",
+      "measurementMethod": "MSP, opsin expression, and visual ecology (related anemonefish)",
+      "speciesTested": [
+        "Amphiprion akindynos"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

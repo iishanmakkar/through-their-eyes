@@ -55,7 +55,21 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Archelosaurian color vision, parietal eye loss and the crocodylian nocturnal bottleneck",
+      "authors": [
+        "Emerling"
+      ],
+      "year": 2016,
+      "doi": "10.1093/molbev/msw265",
+      "measurementMethod": "Phylogenetic opsin reconstruction (inferred from archosaurs)",
+      "speciesTested": [
+        "Crocodylians and turtles (extant archosaurs/relatives)"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

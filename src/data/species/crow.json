@@ -59,7 +59,21 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Complex Distribution of Avian Color Vision Systems Revealed by Sequencing the SWS1 Opsin from Total DNA",
+      "authors": [
+        "Odeen"
+      ],
+      "year": 2003,
+      "doi": "10.1093/molbev/msg108",
+      "measurementMethod": "SWS1 opsin gene sequencing (comparative avian survey)",
+      "speciesTested": [
+        "Multiple avian taxa"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

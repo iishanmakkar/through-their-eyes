@@ -59,7 +59,22 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "The visual pigments and oil droplets of the chicken retina",
+      "authors": [
+        "Bowmaker",
+        "Knowles"
+      ],
+      "year": 1977,
+      "doi": "10.1016/0042-6989(77)90117-1",
+      "measurementMethod": "Microspectrophotometry",
+      "speciesTested": [
+        "Gallus gallus domesticus"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

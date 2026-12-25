@@ -59,7 +59,24 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Gene Duplication and Spectral Diversification of Cone Visual Pigments of Zebrafish",
+      "authors": [
+        "Chinen",
+        "Hamaoka",
+        "Yamada",
+        "Kawamura"
+      ],
+      "year": 2003,
+      "doi": "10.1093/genetics/163.2.663",
+      "measurementMethod": "Opsin gene cloning and in vitro spectral reconstitution",
+      "speciesTested": [
+        "Danio rerio"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

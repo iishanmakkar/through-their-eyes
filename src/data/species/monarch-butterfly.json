@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Insect relatives; Danaus plexippus peaks unmeasured (monarch opsin work: Blackiston et al. 2011, DOI pending manual add)"
+      "sourceSpecies": "Danaus plexippus color vision & learning (Blackiston et al. 2011); peaks are simplified estimates"
     },
     "sharpness": {
       "enabled": true,
@@ -54,7 +54,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Color vision and learning in the monarch butterfly,Danaus plexippus(Nymphalidae)",
+      "authors": [
+        "Blackiston",
+        "Briscoe",
+        "Weiss"
+      ],
+      "year": 2011,
+      "doi": "10.1242/jeb.048728",
+      "measurementMethod": "Behavioral color-vision and learning assays",
+      "speciesTested": [
+        "Danaus plexippus"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

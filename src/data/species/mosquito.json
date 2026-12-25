@@ -54,7 +54,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Aedes aegypti (Diptera: Culicidae) Vision: Spectral Sensitivity and Other Perceptual Parameters of the Female Eye",
+      "authors": [
+        "Muir",
+        "Thorne",
+        "Kay"
+      ],
+      "year": 1992,
+      "doi": "10.1093/jmedent/29.2.278",
+      "measurementMethod": "Electroretinography (related culicid mosquito)",
+      "speciesTested": [
+        "Aedes aegypti"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

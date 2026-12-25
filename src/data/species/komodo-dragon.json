@@ -49,7 +49,50 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Genome of the Komodo dragon reveals adaptations in the cardiovascular and chemosensory systems of monitor lizards",
+      "authors": [
+        "Lind",
+        "Lai",
+        "Mostovoy",
+        "Holloway",
+        "Iannucci",
+        "Mak",
+        "Fondi",
+        "Orlandini",
+        "Eckalbar",
+        "Milan",
+        "Rovatsos",
+        "Kichigin",
+        "Makunin",
+        "Johnson Pokorná",
+        "Altmanová",
+        "Trifonov",
+        "Schijlen",
+        "Kratochvíl",
+        "Fani",
+        "Velenský",
+        "Rehák",
+        "Patarnello",
+        "Jessop",
+        "Hicks",
+        "Ryder",
+        "Mendelson",
+        "Ciofi",
+        "Kwok",
+        "Pollard",
+        "Bruneau"
+      ],
+      "year": 2019,
+      "doi": "10.1038/s41559-019-0945-8",
+      "measurementMethod": "Whole-genome sequencing (sensory & visual gene context)",
+      "speciesTested": [
+        "Varanus komodoensis"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

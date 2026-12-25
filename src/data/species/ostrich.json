@@ -59,7 +59,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Retinal photoreceptors of paleognathous birds: the ostrich (Struthio camelus) and rhea (Rhea americana)",
+      "authors": [
+        "Wright",
+        "Bowmaker"
+      ],
+      "year": 2001,
+      "doi": "10.1016/s0042-6989(00)00227-3",
+      "measurementMethod": "Microspectrophotometry of retinal photoreceptors",
+      "speciesTested": [
+        "Struthio camelus",
+        "Rhea americana"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

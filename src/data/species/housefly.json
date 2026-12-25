@@ -54,7 +54,21 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "The photoreceptor array of the dipteran retina",
+      "authors": [
+        "Hardie"
+      ],
+      "year": 1986,
+      "doi": "10.1016/0166-2236(86)90136-0",
+      "measurementMethod": "Review of dipteran photoreceptor array and spectral tuning",
+      "speciesTested": [
+        "Musca domestica and dipterans"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

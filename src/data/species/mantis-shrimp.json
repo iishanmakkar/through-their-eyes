@@ -64,7 +64,25 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "A Different Form of Color Vision in Mantis Shrimp",
+      "authors": [
+        "Thoen",
+        "How",
+        "Chiou",
+        "Marshall"
+      ],
+      "year": 2014,
+      "doi": "10.1126/science.1245824",
+      "measurementMethod": "Behavioral wavelength discrimination",
+      "speciesTested": [
+        "Haptosquilla trispinosa",
+        "Stomatopod relatives"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

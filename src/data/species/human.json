@@ -3,7 +3,7 @@
   "name": "Human",
   "scientificName": "Homo sapiens",
   "category": "mammal",
-  "summary": "Humans are trichromats with red, green, and blue cones. This is the reference view — unmodified, full color, typical daylight acuity. Cone peaks use the microspectrophotometry convention (Dartnall et al. 1983, DOI to be added after manual check); psychophysical fundamentals differ slightly.",
+  "summary": "Humans are trichromats with red, green, and blue cones. This is the reference view — unmodified, full color, typical daylight acuity. Cone peaks use the microspectrophotometry convention (Dartnall et al. 1983); psychophysical fundamentals differ slightly.",
   "cones": [
     {
       "peakNm": 420,
@@ -52,7 +52,23 @@
     }
   },
   "overallConfidence": "MEASURED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Human visual pigments: microspectrophotometric results from the eyes of seven persons",
+      "authors": [
+        "Dartnall",
+        "Bowmaker",
+        "Mollon"
+      ],
+      "year": 1983,
+      "doi": "10.1098/rspb.1983.0091",
+      "measurementMethod": "Microspectrophotometry",
+      "speciesTested": [
+        "Homo sapiens"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

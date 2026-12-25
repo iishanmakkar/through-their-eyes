@@ -44,7 +44,24 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Tuning of photoreceptor spectral sensitivity in fireflies (Coleoptera: Lampyridae)",
+      "authors": [
+        "Cronin",
+        "Järvilehto",
+        "Weckström",
+        "Lall"
+      ],
+      "year": 2000,
+      "doi": "10.1007/s003590050001",
+      "measurementMethod": "Microspectrophotometry and intracellular recording",
+      "speciesTested": [
+        "Photinus pyralis and lampyrids"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

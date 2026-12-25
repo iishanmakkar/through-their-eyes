@@ -43,7 +43,22 @@
     }
   },
   "overallConfidence": "UNKNOWN",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Spectral sensitivity of the cod, Gadus morhua L.",
+      "authors": [
+        "Anthony",
+        "Hawkins"
+      ],
+      "year": 1983,
+      "doi": "10.1080/10236248309378614",
+      "measurementMethod": "Behavioral spectral sensitivity",
+      "speciesTested": [
+        "Gadus morhua"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

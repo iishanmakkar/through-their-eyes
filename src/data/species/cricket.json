@@ -54,7 +54,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Spectral and polarized light sensitivity of photoreceptors in the compound eye of the cricket (Gryllus bimaculatus)",
+      "authors": [
+        "Zufall",
+        "Schmitt",
+        "Menzel"
+      ],
+      "year": 1989,
+      "doi": "10.1007/bf00614502",
+      "measurementMethod": "Intracellular photoreceptor recording (related cricket)",
+      "speciesTested": [
+        "Gryllus bimaculatus"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

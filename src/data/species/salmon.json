@@ -59,7 +59,26 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Seasonal cycle in vitamin A1/A2-based visual pigment composition during the life history of coho salmon (Oncorhynchus kisutch)",
+      "authors": [
+        "Temple",
+        "Plate",
+        "Ramsden",
+        "Haimberger",
+        "Roth",
+        "Hawryshyn"
+      ],
+      "year": 2005,
+      "doi": "10.1007/s00359-005-0068-3",
+      "measurementMethod": "Microspectrophotometry (related salmonid coho salmon)",
+      "speciesTested": [
+        "Oncorhynchus kisutch"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

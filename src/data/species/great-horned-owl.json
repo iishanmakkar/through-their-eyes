@@ -49,7 +49,21 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Anatomical and behavioral correlates of visual acuity in the great horned owl",
+      "authors": [
+        "Fite"
+      ],
+      "year": 1973,
+      "doi": "10.1016/0042-6989(73)90101-6",
+      "measurementMethod": "Retinal anatomy and behavioral visual acuity",
+      "speciesTested": [
+        "Bubo virginianus"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

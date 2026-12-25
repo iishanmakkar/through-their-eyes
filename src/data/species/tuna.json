@@ -59,7 +59,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Developmental Changes in the Visual Pigments of the Yellowfin Tuna, Thunnus Albacares",
+      "authors": [
+        "Loew",
+        "McFarland",
+        "Margulies"
+      ],
+      "year": 2002,
+      "doi": "10.1080/1023624021000003826",
+      "measurementMethod": "Microspectrophotometry (related yellowfin tuna)",
+      "speciesTested": [
+        "Thunnus albacares"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

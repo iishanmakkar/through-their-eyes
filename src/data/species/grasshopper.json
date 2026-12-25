@@ -54,7 +54,27 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Opsin expression, physiological characterization and identification of photoreceptor cells in the dorsal rim area and main retina of the desert locust,Schistocerca gregaria",
+      "authors": [
+        "Schmeling",
+        "Wakakuwa",
+        "Tegtmeier",
+        "Kinoshita",
+        "Bockhorst",
+        "Arikawa",
+        "Homberg"
+      ],
+      "year": 2014,
+      "doi": "10.1242/jeb.108514",
+      "measurementMethod": "Opsin expression and intracellular photoreceptor recording",
+      "speciesTested": [
+        "Schistocerca gregaria"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

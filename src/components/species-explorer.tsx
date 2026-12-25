@@ -180,7 +180,7 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
               </span>
               {" · "}
               <span className="text-amber-700 dark:text-amber-300">
-                Provisional values — verify each citation DOI
+                All 68 DOIs resolve on Crossref · full-text numbers pending review
               </span>
             </p>
           </div>

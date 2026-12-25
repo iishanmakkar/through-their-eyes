@@ -59,7 +59,22 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Photoreceptors and visual pigments in the red-eared turtle, Trachemys scripta elegans",
+      "authors": [
+        "LOEW",
+        "GOVARDOVSKII"
+      ],
+      "year": 2001,
+      "doi": "10.1017/s0952523801185081",
+      "measurementMethod": "Microspectrophotometry of photoreceptors and oil droplets",
+      "speciesTested": [
+        "Trachemys scripta elegans"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

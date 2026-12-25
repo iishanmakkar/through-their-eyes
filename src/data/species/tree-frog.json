@@ -49,7 +49,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "The scotopic and photopic visual sensitivity in the nocturnal tree frog Agalychnis callidryas",
+      "authors": [
+        "Liebau",
+        "Eisenberg",
+        "Esser"
+      ],
+      "year": 2015,
+      "doi": "10.1007/s00359-015-1028-1",
+      "measurementMethod": "Electroretinography (scotopic & photopic spectral sensitivity)",
+      "speciesTested": [
+        "Agalychnis callidryas"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

@@ -14,7 +14,7 @@ Explore how **68 species** — mammals, birds, reptiles, amphibians, fish, insec
 - **4 Built-In Test Scenes** (`Meadow`, `Coral reef`, `Night forest`, `Color chart`) plus **photo upload** and **live webcam** support (front/back flip).
 - **Comparison Modes:** Drag slider, 50/50 split view, or simulation-only mode.
 - **Shareable on X:** One-click **Save share card** exports a branded `1600×920` side-by-side PNG (`Human vs [Species]`), plus **Share on X**, **Copy link**, **Quick switch**, and OpenGraph / `summary_large_image` cards.
-- **Scientific Transparency:** Every species page shows an SVG cone sensitivity chart vs. human reference, polar FOV radar arc, confidence badges (`MEASURED`, `ESTIMATED`, `INFERRED`, `UNKNOWN`), honest UV/IR explanations, and Crossref-checked DOI links (`25` DOIs resolved and metadata-matched; full-text cone values remain pending manual review).
+- **Scientific Transparency:** Every species page shows an SVG cone sensitivity chart vs. human reference, polar FOV radar arc, confidence badges (`MEASURED`, `ESTIMATED`, `INFERRED`, `UNKNOWN`), honest UV/IR explanations, and **68/68 Crossref-verified peer-reviewed DOI links** (metadata confirmed against publisher records; full-text parameter values remain pending manual review).
 
 ## Getting Started
 

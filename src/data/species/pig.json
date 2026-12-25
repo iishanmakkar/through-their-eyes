@@ -49,7 +49,22 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Spectral sensitivity of cones in an ungulate",
+      "authors": [
+        "Neitz",
+        "Jacobs"
+      ],
+      "year": 1989,
+      "doi": "10.1017/s0952523800011949",
+      "measurementMethod": "Electroretinographic flicker photometry",
+      "speciesTested": [
+        "Sus scrofa domesticus"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

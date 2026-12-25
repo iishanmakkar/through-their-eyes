@@ -44,7 +44,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Adaptation in Retinal Rods of Axolotl: Intracellular Recordings",
+      "authors": [
+        "Grabowski",
+        "Pinto",
+        "Pak"
+      ],
+      "year": 1972,
+      "doi": "10.1126/science.176.4040.1240",
+      "measurementMethod": "Intracellular rod photoreceptor recordings",
+      "speciesTested": [
+        "Ambystoma mexicanum"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

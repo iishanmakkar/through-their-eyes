@@ -49,7 +49,23 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Spectral Sensitivity of the Compound Eye of Coccinella septempunctata (Coleoptera: Coccinellidae)",
+      "authors": [
+        "Agee",
+        "Mitchell",
+        "Flanders"
+      ],
+      "year": 1990,
+      "doi": "10.1093/aesa/83.4.817",
+      "measurementMethod": "Electroretinography of compound eye",
+      "speciesTested": [
+        "Coccinella septempunctata"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

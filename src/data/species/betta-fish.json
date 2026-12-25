@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Betta splendens opsin transcriptomics (Gerwin et al. 2024); no MSP peaks measured"
+      "sourceSpecies": "Betta splendens has expanded LWS opsin paralogs (Gerwin et al. 2024); 3-peak values are an illustrative simplification"
     },
     "sharpness": {
       "enabled": true,
@@ -54,7 +54,26 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Expansion and Functional Diversification of Long-Wavelength-Sensitive Opsin in Anabantoid Fishes",
+      "authors": [
+        "Gerwin",
+        "Torres-Dowdall",
+        "Brown",
+        "Meyer"
+      ],
+      "year": 2024,
+      "doi": "10.1007/s00239-024-10181-0",
+      "measurementMethod": "Comparative genomics & developmental eye transcriptomics (LWS opsin expansion)",
+      "speciesTested": [
+        "Betta splendens",
+        "Betta imbellis",
+        "Anabantoid relatives"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

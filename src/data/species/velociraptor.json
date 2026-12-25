@@ -55,7 +55,21 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Binocular vision in theropod dinosaurs",
+      "authors": [
+        "Stevens"
+      ],
+      "year": 2006,
+      "doi": "10.1671/0272-4634(2006)26[321:bvitd]2.0.co;2",
+      "measurementMethod": "Cranial morphology / orbital modeling (inferred FOV)",
+      "speciesTested": [
+        "Theropod dinosaurs (fossil skulls)"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

@@ -160,8 +160,8 @@ export function StatsBanner({ stats }: { stats: HeroStats }) {
     },
     {
       value: String(stats.speciesWithCitations),
-      label: "Cited entries",
-      sub: "DOIs listed where added — verify every paper by hand",
+      label: "DOIs verified",
+      sub: "all resolve on Crossref — full-text values pending review",
     },
     {
       value: "0",

@@ -59,7 +59,22 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Tetrachromatic colour vision in the duck (Anas platyrhynchos L.):microspectrophotometry of visual pigments and oil droplets",
+      "authors": [
+        "Jane",
+        "Bowmaker"
+      ],
+      "year": 1988,
+      "doi": "10.1007/bf00606087",
+      "measurementMethod": "Microspectrophotometry of visual pigments and oil droplets",
+      "speciesTested": [
+        "Anas platyrhynchos"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

@@ -59,7 +59,24 @@
     }
   },
   "overallConfidence": "ESTIMATED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Visual pigments and oil droplets from six classes of photoreceptor in the retinas of birds",
+      "authors": [
+        "Bowmaker",
+        "Heath",
+        "Wilkie",
+        "Hunt"
+      ],
+      "year": 1997,
+      "doi": "10.1016/s0042-6989(97)00026-6",
+      "measurementMethod": "Microspectrophotometry (comparative bird cones & oil droplets)",
+      "speciesTested": [
+        "Columba livia and comparative birds"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }

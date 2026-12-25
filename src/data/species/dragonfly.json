@@ -41,7 +41,7 @@
     "color": {
       "enabled": true,
       "label": "INFERRED",
-      "sourceSpecies": "Libellulid relatives have 15-33 opsin genes (Futahashi et al. 2015); this 3-peak summary is a simplification"
+      "sourceSpecies": "Sympetrum frequens & libellulid dragonflies have 15–33 opsin genes (Futahashi et al. 2015); this 3-peak summary is a simplification"
     },
     "sharpness": {
       "enabled": true,
@@ -54,7 +54,27 @@
     }
   },
   "overallConfidence": "INFERRED",
-  "citations": [],
+  "citations": [
+    {
+      "title": "Extraordinary diversity of visual opsin genes in dragonflies",
+      "authors": [
+        "Futahashi",
+        "Kawahara-Miki",
+        "Kinoshita",
+        "Yoshitake",
+        "Yajima",
+        "Arikawa",
+        "Fukatsu"
+      ],
+      "year": 2015,
+      "doi": "10.1073/pnas.1424670112",
+      "measurementMethod": "Comparative genomics and opsin expression",
+      "speciesTested": [
+        "Sympetrum frequens and dragonflies"
+      ],
+      "verified": false
+    }
+  ],
   "illustration": null,
   "live": false
 }
