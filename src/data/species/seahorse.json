@@ -28,14 +28,15 @@
     "sourceSpecies": "Hippocampus erectus"
   },
   "lowLight": {
-    "brightness": 0.9,
-    "noise": 0.15,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {
     "color": {
-      "enabled": false,
-      "label": "UNKNOWN"
+      "enabled": true,
+      "label": "INFERRED",
+      "sourceSpecies": "Hippocampus subelongatus / barbouri relatives (Mosk et al. 2007)"
     },
     "sharpness": {
       "enabled": true,

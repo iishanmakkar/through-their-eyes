@@ -29,7 +29,7 @@
   },
   "lowLight": {
     "brightness": 1,
-    "noise": 0.1,
+    "noise": 0.03,
     "label": "UNKNOWN"
   },
   "effects": {

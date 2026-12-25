@@ -28,8 +28,8 @@
     "sourceSpecies": "Bubo virginianus"
   },
   "lowLight": {
-    "brightness": 1.5,
-    "noise": 0.3,
+    "brightness": 1.22,
+    "noise": 0.18,
     "label": "ESTIMATED"
   },
   "effects": {

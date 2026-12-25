@@ -71,12 +71,12 @@ export function buildConeMatrix(cones: Photoreceptor[]): number[] {
   const maxPeak = sorted[sorted.length - 1].peakNm;
 
   const hasS = vis.some((c) => c.peakNm < 475);
-  const hasM = vis.some((c) => c.peakNm >= 485 && c.peakNm <= 548);
-  const hasL = vis.some((c) => c.peakNm >= 550);
+  const hasM = vis.some((c) => c.peakNm >= 485 && c.peakNm <= 540);
+  const hasL = vis.some((c) => c.peakNm >= 545);
 
   let mat: number[][];
 
-  if (hasS && hasM && hasL) {
+  if (vis.length >= 3 && hasS && hasM && hasL) {
     const findBest = (target: number) =>
       vis.reduce((best, c) =>
         Math.abs(c.peakNm - target) < Math.abs(best.peakNm - target) ? c : best
@@ -189,8 +189,8 @@ export function buildConeMatrix(cones: Photoreceptor[]): number[] {
 export function blurSigmaPx(acuityCyclesPerDegree: number, widthPx: number): number {
   const ratio = 60 / Math.max(acuityCyclesPerDegree, 0.1);
   if (ratio <= 1) return 0;
-  const sigma = Math.pow(ratio - 1, 0.8) * widthPx * 0.0011;
-  return Math.min(sigma, widthPx * 0.022);
+  const sigma = Math.pow(ratio - 1, 0.72) * widthPx * 0.0011;
+  return Math.min(sigma, widthPx * 0.0115);
 }
 
 export function describeAcuity(acuity: number): string {

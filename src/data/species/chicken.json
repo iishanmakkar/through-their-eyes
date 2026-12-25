@@ -38,15 +38,15 @@
     "sourceSpecies": "Gallus gallus domesticus"
   },
   "lowLight": {
-    "brightness": 0.7,
-    "noise": 0.25,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {
     "color": {
       "enabled": true,
       "label": "ESTIMATED",
-      "sourceSpecies": "Gallus gallus domesticus MSP literature (violet SWS1 ~415 nm); exact source to be added after manual DOI check"
+      "sourceSpecies": "Gallus gallus domesticus MSP literature (violet SWS1 ~415 nm)"
     },
     "sharpness": {
       "enabled": true,

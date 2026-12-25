@@ -33,8 +33,8 @@
     "sourceSpecies": "Alligator mississippiensis / Gallus gallus"
   },
   "lowLight": {
-    "brightness": 0.85,
-    "noise": 0.15,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "INFERRED"
   },
   "effects": {

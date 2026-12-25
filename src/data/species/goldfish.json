@@ -38,8 +38,8 @@
     "sourceSpecies": "Carassius auratus"
   },
   "lowLight": {
-    "brightness": 0.8,
-    "noise": 0.15,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {

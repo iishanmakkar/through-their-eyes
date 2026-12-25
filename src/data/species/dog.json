@@ -28,8 +28,8 @@
     "sourceSpecies": "Canis lupus familiaris"
   },
   "lowLight": {
-    "brightness": 0.9,
-    "noise": 0.15,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {

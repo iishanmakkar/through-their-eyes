@@ -38,8 +38,8 @@
     "sourceSpecies": "Chamaeleo relatives; turret eyes move independently so instantaneous field is smaller"
   },
   "lowLight": {
-    "brightness": 0.8,
-    "noise": 0.1,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {

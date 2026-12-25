@@ -33,8 +33,8 @@
     "sourceSpecies": "Gallus gallus / Falco peregrinus"
   },
   "lowLight": {
-    "brightness": 0.9,
-    "noise": 0.1,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "INFERRED"
   },
   "effects": {

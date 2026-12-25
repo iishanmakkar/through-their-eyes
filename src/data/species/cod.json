@@ -29,8 +29,9 @@
   },
   "effects": {
     "color": {
-      "enabled": false,
-      "label": "UNKNOWN"
+      "enabled": true,
+      "label": "ESTIMATED",
+      "sourceSpecies": "Gadus morhua spectral sensitivity (Anthony & Hawkins 1983)"
     },
     "sharpness": {
       "enabled": true,
@@ -42,7 +43,7 @@
       "label": "ESTIMATED"
     }
   },
-  "overallConfidence": "UNKNOWN",
+  "overallConfidence": "ESTIMATED",
   "citations": [
     {
       "title": "Spectral sensitivity of the cod, Gadus morhua L.",

@@ -28,8 +28,8 @@
     "sourceSpecies": "Agalychnis callidryas"
   },
   "lowLight": {
-    "brightness": 1.3,
-    "noise": 0.25,
+    "brightness": 1.22,
+    "noise": 0.18,
     "label": "ESTIMATED"
   },
   "effects": {

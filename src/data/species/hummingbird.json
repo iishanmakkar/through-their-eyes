@@ -38,8 +38,8 @@
     "sourceSpecies": "Archilochus colubris"
   },
   "lowLight": {
-    "brightness": 0.7,
-    "noise": 0.2,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {

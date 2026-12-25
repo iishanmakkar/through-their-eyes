@@ -28,8 +28,8 @@
     "sourceSpecies": "Per-eye fields ~190 deg with posterior blind wedge (estimate)"
   },
   "lowLight": {
-    "brightness": 0.85,
-    "noise": 0.15,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {

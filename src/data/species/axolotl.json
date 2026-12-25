@@ -24,7 +24,7 @@
   },
   "lowLight": {
     "brightness": 1.1,
-    "noise": 0.3,
+    "noise": 0.18,
     "label": "ESTIMATED"
   },
   "effects": {

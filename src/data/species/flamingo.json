@@ -38,8 +38,8 @@
     "sourceSpecies": "Phoenicopterus roseus"
   },
   "lowLight": {
-    "brightness": 0.85,
-    "noise": 0.1,
+    "brightness": 0.95,
+    "noise": 0.03,
     "label": "ESTIMATED"
   },
   "effects": {

@@ -23,7 +23,7 @@
     "sourceSpecies": "Photinus pyralis"
   },
   "lowLight": {
-    "brightness": 1.3,
+    "brightness": 1.22,
     "noise": 0.2,
     "label": "ESTIMATED"
   },
