@@ -12,6 +12,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { ArrowRight, Microscope, UploadCloud, ShieldCheck, Share2 } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
 import { BrandLogo } from "@/components/brand-logo";
+import { HumanConditionsSection } from "@/components/human-conditions-section";
 import { HOME_FAQS } from "@/lib/site";
 import { ChevronDown } from "lucide-react";
 
@@ -237,6 +238,9 @@ export function SpeciesExplorer({ species, categories, stats }: SpeciesExplorerP
             </div>
           </div>
         </section>
+
+        {/* Human Vision & Eye Conditions section (additive — all 68 animals preserved above) */}
+        <HumanConditionsSection />
 
         {/* Trust / Scientific transparency */}
         <section className="mx-auto max-w-7xl px-4 py-20 md:px-8 lg:px-12">

@@ -43,6 +43,16 @@ export const HOME_FAQS = [
     answer:
       "Dinosaur entries are explicitly labelled INFERRED because fossilized retinas rarely preserve cone pigments. Parameters are conservatively inferred from phylogenetic bracketing with living archosaurs (birds and crocodilians), orbit geometry, and published paleobiology papers.",
   },
+  {
+    question: "How does myopia differ from hyperopia (hypermetropia)?",
+    answer:
+      "In myopia (nearsightedness), light focuses in front of the retina so distant objects blur while close objects remain clear. In hyperopia / hypermetropia (farsightedness), light focuses behind the retina so close-up reading and near focus blur more easily (though higher prescriptions can blur all distances). Our Human Eye Conditions section lets you slide both prescriptions interactively.",
+  },
+  {
+    question: "How are color blindness and eye diseases simulated?",
+    answer:
+      "Color vision deficiencies (protanopia, deuteranopia, tritanopia, protanomaly, deuteranomaly) use the published Machado, Oliveira & Fernandes (2009) linearized sRGB matrices. Eye diseases such as cataracts (haze, yellowing, glare), glaucoma and retinitis pigmentosa (peripheral tunnel vision), macular degeneration / AMD (central scotoma and wavy distortion), diabetic retinopathy (patchy blotches), and floaters are rendered in real time as educational approximations — never as medical diagnoses.",
+  },
 ] as const;
 
 export function absoluteUrl(path = "/"): string {

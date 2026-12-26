@@ -1,4 +1,5 @@
 import type { Species } from "@/types/species";
+import type { HumanCondition } from "@/data/human-conditions";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export type ExportMode = "card" | "photo";
@@ -408,4 +409,138 @@ export async function shareImageOrDownload({
   }
   triggerDownload(blob, filename);
   return "downloaded";
+}
+
+/**
+ * Build a 1600×940 side-by-side comparison PNG ("Normal vs <Condition>") with
+ * the branded bottom watermark bar.
+ */
+export async function buildConditionCardBlob({
+  condition,
+  severityLabel,
+  origSource,
+  simCanvas,
+  flipOriginal,
+}: {
+  condition: HumanCondition;
+  severityLabel: string;
+  origSource: unknown;
+  simCanvas: HTMLCanvasElement;
+  flipOriginal: boolean;
+}): Promise<Blob | null> {
+  const card = document.createElement("canvas");
+  const W = 1600;
+  const H = 940;
+  const barH = 88;
+  card.width = W;
+  card.height = H;
+  const ctx = card.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.fillStyle = "#0e0c0b";
+  ctx.fillRect(0, 0, W, H);
+
+  const grad = ctx.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, "rgba(251, 191, 36, 0.14)");
+  grad.addColorStop(0.5, "rgba(96, 165, 250, 0.06)");
+  grad.addColorStop(1, "rgba(167, 139, 250, 0.14)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, 122);
+
+  const padX = 48;
+  ctx.fillStyle = "#f5efe2";
+  ctx.font = "600 44px Georgia, serif";
+  ctx.fillText(`20/20 vs ${condition.shortName}`, padX, 64);
+
+  ctx.fillStyle = "#a8a29e";
+  ctx.font = "italic 22px Georgia, serif";
+  ctx.fillText(
+    `${condition.medicalTerm}  ·  ${severityLabel}  ·  ${condition.prevalence}`,
+    padX,
+    102
+  );
+
+  const gap = 24;
+  const panelW = (W - padX * 2 - gap) / 2;
+  const panelY = 140;
+  const panelH = H - barH - panelY - 28;
+  const { w: ow, h: oh } = getSourceDimensions(origSource);
+
+  drawCover(ctx, origSource as CanvasImageSource | null, ow, oh, padX, panelY, panelW, panelH, 20, flipOriginal);
+  drawCover(ctx, simCanvas, simCanvas.width, simCanvas.height, padX + panelW + gap, panelY, panelW, panelH, 20, false);
+
+  drawPill(ctx, "20/20 · BASELINE", padX + 18, panelY + 18, "rgba(0,0,0,0.7)", "#ffffff", 17);
+  drawPill(
+    ctx,
+    `${condition.shortName.toUpperCase()} · ${severityLabel.toUpperCase()}`,
+    padX + panelW + gap + 18,
+    panelY + 18,
+    "rgba(0,0,0,0.74)",
+    "#fcd34d",
+    16
+  );
+
+  drawWatermarkBar(
+    ctx,
+    W,
+    H - barH,
+    barH,
+    "Educational approximation · not a medical diagnosis · github.com/iishanmakkar"
+  );
+
+  return canvasToPngBlob(card);
+}
+
+/**
+ * Build a watermarked single human-condition photo PNG preserving aspect ratio.
+ */
+export async function buildConditionPhotoBlob({
+  condition,
+  severityLabel,
+  simCanvas,
+}: {
+  condition: HumanCondition;
+  severityLabel: string;
+  simCanvas: HTMLCanvasElement;
+}): Promise<Blob | null> {
+  const sw = simCanvas.width;
+  const sh = simCanvas.height;
+  if (sw <= 0 || sh <= 0) return null;
+
+  const maxSide = 1600;
+  const scale = Math.min(1, maxSide / Math.max(sw, sh));
+  const outW = Math.max(640, Math.round(sw * scale));
+  const outH = Math.round((sh / sw) * outW);
+  const barH = Math.round(Math.max(58, Math.min(84, outW * 0.068)));
+
+  const out = document.createElement("canvas");
+  out.width = outW;
+  out.height = outH + barH;
+  const ctx = out.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.fillStyle = "#0b0a09";
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(simCanvas, 0, 0, sw, sh, 0, 0, outW, outH);
+
+  const pillSize = Math.round(Math.max(12, Math.min(17, outW * 0.014)));
+  drawPill(
+    ctx,
+    `${condition.shortName.toUpperCase()} · ${severityLabel.toUpperCase()}`,
+    Math.round(Math.max(14, outW * 0.02)),
+    Math.round(Math.max(14, outW * 0.02)),
+    "rgba(0,0,0,0.7)",
+    "#fcd34d",
+    pillSize
+  );
+
+  drawWatermarkBar(
+    ctx,
+    outW,
+    outH,
+    barH,
+    "Educational approximation · not a medical diagnosis"
+  );
+
+  return canvasToPngBlob(out);
 }

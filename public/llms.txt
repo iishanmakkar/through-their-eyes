@@ -80,3 +80,23 @@
 - [Velociraptor (Velociraptor mongoliensis)](https://through-their-eyes-lime.vercel.app/view/velociraptor): reptile, 4 cone(s) [405 nm, 445 nm, 505 nm, 565 nm], 25 cpd, 220° FOV — INFERRED.
 - [White-tailed Deer (Odocoileus virginianus)](https://through-their-eyes-lime.vercel.app/view/white-tailed-deer): mammal, 2 cone(s) [455 nm, 537 nm], 5 cpd, 310° FOV — ESTIMATED.
 - [Zebrafish (Danio rerio)](https://through-their-eyes-lime.vercel.app/view/zebrafish): fish, 4 cone(s) [355 nm, 416 nm, 486 nm, 558 nm], 0.6 cpd, 180° FOV — ESTIMATED.
+
+## Human Eye Conditions & Color Blindness Simulator
+Educational real-time WebGL2 approximations (not medical diagnoses) with live severity / diopter sliders, photo upload, live camera, and watermarked PNG downloads:
+- [Normal Vision (20/20)](https://through-their-eyes-lime.vercel.app/human/normal): Baseline human trichromatic vision.
+- [Myopia (Nearsightedness)](https://through-their-eyes-lime.vercel.app/human/myopia): Distant blur (-0.75 D to -8.00 D approx.).
+- [Hyperopia (Hypermetropia / Farsightedness)](https://through-their-eyes-lime.vercel.app/human/hyperopia): Near blur & strain (+0.75 D to +6.00 D approx.).
+- [Astigmatism](https://through-their-eyes-lime.vercel.app/human/astigmatism): Directional streaking & glare from uneven corneal curvature.
+- [Presbyopia](https://through-their-eyes-lime.vercel.app/human/presbyopia): Age-related near focusing loss (+0.75 D to +3.50 D add).
+- [Protanopia (Red-Blind)](https://through-their-eyes-lime.vercel.app/human/protanopia): L-cone dichromacy (Machado 2009 matrix).
+- [Deuteranopia (Green-Blind)](https://through-their-eyes-lime.vercel.app/human/deuteranopia): M-cone dichromacy (Machado 2009 matrix).
+- [Tritanopia (Blue-Yellow)](https://through-their-eyes-lime.vercel.app/human/tritanopia): S-cone dichromacy (Machado 2009 matrix).
+- [Protanomaly (Red-Weak)](https://through-their-eyes-lime.vercel.app/human/protanomaly): L-cone anomalous trichromacy (Machado 2009).
+- [Deuteranomaly (Green-Weak)](https://through-their-eyes-lime.vercel.app/human/deuteranomaly): Most common CVD (Machado 2009).
+- [Achromatopsia](https://through-their-eyes-lime.vercel.app/human/achromatopsia): Rod-only monochromacy with daylight glare.
+- [Cataracts](https://through-their-eyes-lime.vercel.app/human/cataracts): Lens clouding, yellowing, haze, and glare halos.
+- [Glaucoma](https://through-their-eyes-lime.vercel.app/human/glaucoma): Progressive peripheral tunnel vision.
+- [Macular Degeneration (AMD)](https://through-their-eyes-lime.vercel.app/human/macular-degeneration): Central scotoma and wavy metamorphopsia distortion.
+- [Diabetic Retinopathy](https://through-their-eyes-lime.vercel.app/human/diabetic-retinopathy): Patchy retinal blotches and haze.
+- [Retinitis Pigmentosa](https://through-their-eyes-lime.vercel.app/human/retinitis-pigmentosa): Night blindness and steep tunnel vision.
+- [Eye Floaters](https://through-their-eyes-lime.vercel.app/human/floaters): Drifting translucent vitreous opacities.

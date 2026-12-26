@@ -101,6 +101,16 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
               Species
             </Link>
             <Link
+              href="/#human-eye"
+              className={`font-mono text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors hover:underline hover:underline-offset-4 ${
+                heroMode
+                  ? "text-white/85 hover:text-amber-200"
+                  : "text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-amber-200"
+              }`}
+            >
+              Eye Conditions
+            </Link>
+            <Link
               href="/#how-it-works"
               className={`font-mono text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors hover:underline hover:underline-offset-4 ${
                 heroMode
@@ -213,6 +223,13 @@ export function Nav({ isScrolled = false, overDarkHero = false }: NavProps) {
                 onClick={() => setOpen(false)}
               >
                 Method &amp; science
+              </Link>
+              <Link
+                href="/#human-eye"
+                className="border-b border-stone-900/10 py-4 font-serif text-2xl text-stone-900 dark:border-stone-100/10 dark:text-stone-50"
+                onClick={() => setOpen(false)}
+              >
+                Human eye conditions
               </Link>
               <Link
                 href="/view/dog"
