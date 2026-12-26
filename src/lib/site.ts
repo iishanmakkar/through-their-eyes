@@ -1,7 +1,7 @@
 export const SITE_NAME = "Through Their Eyes";
-export const SITE_TAGLINE = "Animal Vision Simulator";
+export const SITE_TAGLINE = "Animal & Human Vision Simulator";
 export const SITE_DESCRIPTION =
-  "See the world through 68 animal eyes — dogs, cats, honey bees, eagles, owls, sharks, and dinosaurs. Free real-time WebGL simulator of color, sharpness, field of view, and dim light built on Crossref-verified vision science.";
+  "Simulate 68 animal eyes & 17 human eye conditions: myopia, hyperopia, astigmatism, color blindness, cataracts & glaucoma. Free on-device WebGL.";
 export const AUTHOR_NAME = "Ishan Makkar";
 export const GITHUB_URL = "https://github.com/iishanmakkar";
 export const REPO_URL = "https://github.com/iishanmakkar/through-their-eyes";
@@ -15,7 +15,7 @@ export const SITE_URL = (
     : FALLBACK_PRODUCTION_URL)
 ).replace(/\/$/, "");
 
-export const SITE_LAST_UPDATED = new Date("2026-12-25");
+export const SITE_LAST_UPDATED = new Date("2026-12-26");
 
 export const HOME_FAQS = [
   {

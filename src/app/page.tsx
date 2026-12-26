@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { speciesRegistry, allCategories } from "@/data/species/registry";
+import { humanConditions } from "@/data/human-conditions";
 import { SpeciesExplorer } from "@/components/species-explorer";
 import {
   AUTHOR_NAME,
@@ -78,22 +79,30 @@ export default function PickerPage() {
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/#collection`,
-        name: "68 Simulated Animal Eyes — Field Atlas",
+        name: "68 Animal Eyes & 17 Human Eye Conditions — Vision Atlas",
         url: SITE_URL,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: {
           "@type": "Thing",
-          name: "Animal color vision and visual acuity",
+          name: "Animal vision, visual acuity, color blindness, and human eye conditions",
         },
         mainEntity: {
           "@type": "ItemList",
-          numberOfItems: speciesRegistry.length,
-          itemListElement: speciesRegistry.map((s, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            name: `${s.name} Vision Simulator`,
-            url: absoluteUrl(`/view/${s.id}`),
-          })),
+          numberOfItems: speciesRegistry.length + humanConditions.length,
+          itemListElement: [
+            ...speciesRegistry.map((s, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: `${s.name} Vision Simulator`,
+              url: absoluteUrl(`/view/${s.id}`),
+            })),
+            ...humanConditions.map((c, idx) => ({
+              "@type": "ListItem",
+              position: speciesRegistry.length + idx + 1,
+              name: `${c.name} Vision Simulator`,
+              url: absoluteUrl(`/human/${c.id}`),
+            })),
+          ],
         },
       },
       {

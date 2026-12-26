@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE} (68 Species)`,
+    default: `${SITE_NAME} — Animal & Human Vision Simulator`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -45,8 +45,15 @@ export const metadata: Metadata = {
     "mantis shrimp color vision",
     "barn owl night vision",
     "t rex vision",
+    "myopia simulator",
+    "hyperopia hypermetropia simulator",
+    "astigmatism vision simulator",
+    "color blindness simulator",
+    "cataracts vision simulator",
+    "glaucoma tunnel vision simulator",
+    "macular degeneration simulator",
+    "diopter vision simulator",
     "photoreceptor wavelengths",
-    "visual acuity cpd",
     "WebGL vision simulator",
   ],
   authors: [{ name: AUTHOR_NAME, url: GITHUB_URL }],
@@ -70,7 +77,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "Upload a photo or open your live camera and see how 68 animals — from dogs and honey bees to eagles, sharks, and T. rex — perceive the world.",
+      "Simulate 68 animal eyes & 17 human eye conditions (myopia, hyperopia, astigmatism, color blindness, cataracts, glaucoma) — free real-time WebGL on your device.",
     url: SITE_URL,
     type: "website",
     locale: "en_US",
@@ -80,7 +87,7 @@ export const metadata: Metadata = {
         url: "/images/hero-wildlife.jpg",
         width: 1408,
         height: 768,
-        alt: "Golden eagle overlooking a misty valley — Through Their Eyes animal vision simulator",
+        alt: "Golden eagle overlooking a misty valley — Through Their Eyes animal and human vision simulator",
       },
     ],
   },
@@ -88,11 +95,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "See the world through 68 animal eyes — dogs, bees, eagles, owls, sharks & T. rex. Free real-time WebGL simulator, 100% on your device.",
+      "See through 68 animal eyes & 17 human eye conditions (myopia, hyperopia, color blindness, cataracts, glaucoma) — free on-device WebGL simulator.",
     images: [
       {
         url: "/images/hero-wildlife.jpg",
-        alt: "Golden eagle overlooking a misty valley — Through Their Eyes animal vision simulator",
+        alt: "Golden eagle overlooking a misty valley — Through Their Eyes animal and human vision simulator",
       },
     ],
   },
