@@ -188,8 +188,8 @@ export const humanConditions: HumanCondition[] = [
     mechanism:
       "The eyeball is slightly too long (or the cornea curves too steeply), so parallel light rays from far objects converge before reaching the retina.",
     prevalence: "~28–30% globally (~50% projected by 2050)",
-    defaultSeverity: 0.58,
-    diopterScale: { min: -0.75, max: -8.0, sign: "-", unit: "D" },
+    defaultSeverity: 0.48,
+    diopterScale: { min: 0, max: 12.0, sign: "-", unit: "D" },
     previewKind: "myopia",
     accentHex: "#60a5fa",
     shader: {
@@ -211,8 +211,8 @@ export const humanConditions: HumanCondition[] = [
     mechanism:
       "The eyeball is slightly too short (or corneal power too low). Young eyes can partially compensate by flexing the lens (accommodation).",
     prevalence: "Common worldwide (~14M+ US adults age 40+)",
-    defaultSeverity: 0.55,
-    diopterScale: { min: 0.75, max: 6.0, sign: "+", unit: "D" },
+    defaultSeverity: 0.5,
+    diopterScale: { min: 0, max: 8.0, sign: "+", unit: "D" },
     previewKind: "hyperopia",
     accentHex: "#38bdf8",
     shader: {
@@ -234,8 +234,8 @@ export const humanConditions: HumanCondition[] = [
     mechanism:
       "Instead of a spherical dome, the cornea curves more steeply along one meridian (more like a rugby ball than a basketball).",
     prevalence: "Very common (~1 in 3 adults in many populations)",
-    defaultSeverity: 0.62,
-    diopterScale: { min: 0.5, max: 5.0, sign: "-", unit: "D cyl" },
+    defaultSeverity: 0.52,
+    diopterScale: { min: 0, max: 6.0, sign: "-", unit: "D cyl" },
     previewKind: "astigmatism",
     accentHex: "#818cf8",
     shader: {
@@ -258,8 +258,8 @@ export const humanConditions: HumanCondition[] = [
     mechanism:
       "Loss of elasticity in the natural lens reduces the eye's ability to thicken and increase optical power for near distances.",
     prevalence: "Nearly universal after age 40–45 (leading near-vision cause)",
-    defaultSeverity: 0.55,
-    diopterScale: { min: 0.75, max: 3.5, sign: "+", unit: "D add" },
+    defaultSeverity: 0.5,
+    diopterScale: { min: 0, max: 4.0, sign: "+", unit: "D add" },
     previewKind: "presbyopia",
     accentHex: "#2dd4bf",
     shader: {
@@ -598,16 +598,54 @@ export function getHumanCondition(id: string): HumanCondition | undefined {
   return humanConditions.find((c) => c.id === id);
 }
 
+/** Convert a diopter magnitude (0..max) into a perceptually smooth shader severity (0..1). */
+export function diopterToSeverity(condition: HumanCondition, diopterAbs: number): number {
+  if (!condition.diopterScale) return Math.max(0, Math.min(1, diopterAbs));
+  const clamped = Math.max(0, Math.min(condition.diopterScale.max, Math.abs(diopterAbs)));
+  if (clamped <= 0) return 0;
+  return Math.pow(clamped / condition.diopterScale.max, 0.76);
+}
+
+/** Convert shader severity (0..1) back to a quarter-diopter magnitude. */
+export function severityToDiopter(condition: HumanCondition, severity: number): number {
+  if (!condition.diopterScale) return 0;
+  const s = Math.max(0, Math.min(1, severity));
+  if (s <= 0) return 0;
+  const raw = Math.pow(s, 1 / 0.76) * condition.diopterScale.max;
+  return Math.round(raw * 4) / 4;
+}
+
+/** Approximate uncorrected Snellen distance acuity for myopia (varies by pupil/lighting). */
+export function approxMyopiaSnellen(diopterAbs: number): string {
+  if (diopterAbs < 0.25) return "≈ 20/20";
+  if (diopterAbs < 0.75) return "≈ 20/25–20/30";
+  if (diopterAbs < 1.25) return "≈ 20/40–20/50";
+  if (diopterAbs < 1.75) return "≈ 20/60–20/80";
+  if (diopterAbs < 2.5) return "≈ 20/100–20/125";
+  if (diopterAbs < 3.5) return "≈ 20/160–20/200";
+  if (diopterAbs < 5.0) return "≈ 20/250–20/400";
+  if (diopterAbs < 7.0) return "≈ 20/400–20/600";
+  return "< 20/600 (high myopia)";
+}
+
+/** Preset diopter buttons per refractive condition. */
+export function diopterPresets(condition: HumanCondition): number[] {
+  if (condition.id === "myopia") return [1, 2.5, 5, 8, 12];
+  if (condition.id === "hyperopia") return [1, 2.5, 4, 6, 8];
+  if (condition.id === "astigmatism") return [1, 2, 3.5, 5];
+  if (condition.id === "presbyopia") return [1, 1.75, 2.5, 3.5];
+  return [];
+}
+
 /** Format clinical severity label (diopters or %) for the interactive slider. */
 export function formatConditionSeverity(condition: HumanCondition, severity: number): string {
   const s = Math.max(0, Math.min(1, severity));
   if (condition.id === "normal") return "20/20 baseline";
-  if (s <= 0.01) return "Normal (0%)";
+  if (s <= 0.005) return "0.00 D (normal)";
   if (condition.diopterScale) {
-    const { min, max, sign, unit } = condition.diopterScale;
-    const raw = min + (max - min) * s;
-    const absRounded = Math.round(Math.abs(raw) * 4) / 4; // quarter-diopter steps
-    return `${sign}${absRounded.toFixed(2)} ${unit}`;
+    const { sign, unit } = condition.diopterScale;
+    const d = severityToDiopter(condition, s);
+    return d === 0 ? "0.00 D (normal)" : `${sign}${d.toFixed(2)} ${unit}`;
   }
   return `${Math.round(s * 100)}% severity`;
 }

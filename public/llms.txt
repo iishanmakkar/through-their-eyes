@@ -84,10 +84,10 @@
 ## Human Eye Conditions & Color Blindness Simulator
 Educational real-time WebGL2 approximations (not medical diagnoses) with live severity / diopter sliders, photo upload, live camera, and watermarked PNG downloads:
 - [Normal Vision (20/20)](https://through-their-eyes-lime.vercel.app/human/normal): Baseline human trichromatic vision.
-- [Myopia (Nearsightedness)](https://through-their-eyes-lime.vercel.app/human/myopia): Distant blur (-0.75 D to -8.00 D approx.).
-- [Hyperopia (Hypermetropia / Farsightedness)](https://through-their-eyes-lime.vercel.app/human/hyperopia): Near blur & strain (+0.75 D to +6.00 D approx.).
-- [Astigmatism](https://through-their-eyes-lime.vercel.app/human/astigmatism): Directional streaking & glare from uneven corneal curvature.
-- [Presbyopia](https://through-their-eyes-lime.vercel.app/human/presbyopia): Age-related near focusing loss (+0.75 D to +3.50 D add).
+- [Myopia (Nearsightedness)](https://through-their-eyes-lime.vercel.app/human/myopia): Distant blur (0.00 D to -12.00 D in 0.25 D steps, approx.).
+- [Hyperopia (Hypermetropia / Farsightedness)](https://through-their-eyes-lime.vercel.app/human/hyperopia): Near blur & strain (0.00 D to +8.00 D in 0.25 D steps, approx.).
+- [Astigmatism](https://through-their-eyes-lime.vercel.app/human/astigmatism): Directional streaking & glare (0.00 to -6.00 D cyl, 0°–180° axis).
+- [Presbyopia](https://through-their-eyes-lime.vercel.app/human/presbyopia): Age-related near focusing loss (0.00 to +4.00 D add).
 - [Protanopia (Red-Blind)](https://through-their-eyes-lime.vercel.app/human/protanopia): L-cone dichromacy (Machado 2009 matrix).
 - [Deuteranopia (Green-Blind)](https://through-their-eyes-lime.vercel.app/human/deuteranopia): M-cone dichromacy (Machado 2009 matrix).
 - [Tritanopia (Blue-Yellow)](https://through-their-eyes-lime.vercel.app/human/tritanopia): S-cone dichromacy (Machado 2009 matrix).

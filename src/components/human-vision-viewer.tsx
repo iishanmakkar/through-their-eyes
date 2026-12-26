@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  approxMyopiaSnellen,
+  diopterPresets,
+  diopterToSeverity,
   formatConditionSeverity,
+  severityToDiopter,
   type HumanCondition,
 } from "@/data/human-conditions";
 import {
@@ -138,6 +142,7 @@ export function HumanVisionViewer({ condition }: { condition: HumanCondition }) 
   const [mode, setMode] = useState<ViewMode>("slider");
   const [sliderPos, setSliderPos] = useState(50);
   const [severity, setSeverity] = useState(condition.defaultSeverity);
+  const [axisDeg, setAxisDeg] = useState(24);
   const [facing, setFacing] = useState<"user" | "environment">("user");
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraBusy, setCameraBusy] = useState(false);
@@ -147,13 +152,24 @@ export function HumanVisionViewer({ condition }: { condition: HumanCondition }) 
   const [exportBusy, setExportBusy] = useState<null | "card" | "photo" | "share">(null);
   const [shareNotice, setShareNotice] = useState<string | null>(null);
 
-  const severityLabel = formatConditionSeverity(condition, severity);
+  const diopterVal = condition.diopterScale ? severityToDiopter(condition, severity) : 0;
+  const severityLabel = condition.diopterScale && condition.id === "astigmatism" && diopterVal > 0
+    ? `${formatConditionSeverity(condition, severity)} × ${axisDeg}°`
+    : formatConditionSeverity(condition, severity);
   const severityRef = useRef(severity);
+  const axisDegRef = useRef(axisDeg);
   const conditionRef = useRef(condition);
   useEffect(() => {
     severityRef.current = severity;
+    axisDegRef.current = axisDeg;
     conditionRef.current = condition;
-  }, [severity, condition]);
+  }, [severity, axisDeg, condition]);
+
+  const setExactDiopter = (nextAbs: number) => {
+    if (!condition.diopterScale) return;
+    const clamped = Math.max(0, Math.min(condition.diopterScale.max, Math.round(nextAbs * 4) / 4));
+    setSeverity(diopterToSeverity(condition, clamped));
+  };
 
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
@@ -172,7 +188,13 @@ export function HumanVisionViewer({ condition }: { condition: HumanCondition }) 
     if (src instanceof HTMLVideoElement && src.readyState < 2) return;
     r.uploadSource(src);
     r.render({
-      params: conditionRef.current.shader,
+      params:
+        conditionRef.current.id === "astigmatism"
+          ? {
+              ...conditionRef.current.shader,
+              astigmatismAngle: (axisDegRef.current * Math.PI) / 180,
+            }
+          : conditionRef.current.shader,
       severity: severityRef.current,
       flipX: cameraOnRef.current && facingRef.current === "user",
       time: tSec,
@@ -292,11 +314,11 @@ export function HumanVisionViewer({ condition }: { condition: HumanCondition }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Re-render whenever severity or condition changes
+  // Re-render whenever severity, axis, or condition changes
   useEffect(() => {
     if (!ready) return;
     renderNow(performance.now() / 1000);
-  }, [ready, severity, condition, renderNow]);
+  }, [ready, severity, axisDeg, condition, renderNow]);
 
   const startCamera = async (nextFacing: "user" | "environment") => {
     setCameraBusy(true);
@@ -641,15 +663,156 @@ export function HumanVisionViewer({ condition }: { condition: HumanCondition }) 
         </div>
       )}
 
-      {/* Interactive severity / diopter control */}
-      {condition.id !== "normal" && (
+      {/* Interactive diopter / severity control */}
+      {condition.id !== "normal" && condition.diopterScale ? (
+        <div className="glass mt-4 rounded-2xl p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <label
+                htmlFor="diopter-slider"
+                className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400"
+              >
+                Adjust prescription (exact 0.25 D steps)
+              </label>
+              <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
+                <span className="font-serif text-2xl font-medium text-amber-800 dark:text-amber-300">
+                  {severityLabel}
+                </span>
+                {condition.id === "myopia" && (
+                  <span className="rounded-full border border-sky-300/50 bg-sky-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-900 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-200">
+                    {approxMyopiaSnellen(diopterVal)} approx.
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Direct -0.25 / typed value / +0.25 stepper */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setExactDiopter(diopterVal - 0.25)}
+                disabled={diopterVal <= 0}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-900/15 bg-white/80 font-mono text-sm font-bold text-stone-800 transition-colors hover:border-amber-500 disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-stone-100"
+                aria-label="Decrease strength by 0.25 diopters"
+              >
+                −
+              </button>
+              <input
+                type="number"
+                inputMode="decimal"
+                step={0.25}
+                min={0}
+                max={condition.diopterScale.max}
+                value={diopterVal.toFixed(2)}
+                onChange={(e) => {
+                  const v = parseFloat(e.target.value);
+                  if (!Number.isNaN(v)) setExactDiopter(v);
+                }}
+                aria-label="Diopter strength magnitude"
+                className="h-9 w-20 rounded-full border border-stone-900/15 bg-white/90 px-2 text-center font-mono text-xs font-semibold text-stone-900 outline-none focus:border-amber-500 dark:border-white/20 dark:bg-stone-900/80 dark:text-stone-100"
+              />
+              <button
+                type="button"
+                onClick={() => setExactDiopter(diopterVal + 0.25)}
+                disabled={diopterVal >= condition.diopterScale.max}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-900/15 bg-white/80 font-mono text-sm font-bold text-stone-800 transition-colors hover:border-amber-500 disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-stone-100"
+                aria-label="Increase strength by 0.25 diopters"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <input
+            id="diopter-slider"
+            type="range"
+            min={0}
+            max={condition.diopterScale.max}
+            step={0.25}
+            value={diopterVal}
+            onChange={(e) => setExactDiopter(Number(e.target.value))}
+            className="mt-3.5 h-2 w-full cursor-pointer appearance-none rounded-full bg-stone-300 accent-amber-500 dark:bg-stone-700"
+          />
+
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setExactDiopter(0)}
+              className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
+                diopterVal === 0
+                  ? "border-amber-400 bg-amber-300 text-stone-950"
+                  : "border-stone-900/12 bg-white/60 text-stone-600 hover:border-amber-500/60 dark:border-white/15 dark:bg-white/5 dark:text-stone-300"
+              }`}
+            >
+              0.00 D
+            </button>
+            {diopterPresets(condition).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setExactDiopter(p)}
+                className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
+                  Math.abs(diopterVal - p) < 0.05
+                    ? "border-amber-400 bg-amber-300 text-stone-950"
+                    : "border-stone-900/12 bg-white/60 text-stone-600 hover:border-amber-500/60 dark:border-white/15 dark:bg-white/5 dark:text-stone-300"
+                }`}
+              >
+                {condition.diopterScale!.sign}
+                {p.toFixed(2)} D
+              </button>
+            ))}
+          </div>
+
+          {condition.id === "astigmatism" && (
+            <div className="mt-4 border-t border-stone-900/10 pt-3.5 dark:border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label
+                  htmlFor="axis-slider"
+                  className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400"
+                >
+                  Cylinder axis
+                </label>
+                <div className="flex items-center gap-1.5">
+                  {[0, 45, 90, 135, 180].map((deg) => (
+                    <button
+                      key={deg}
+                      type="button"
+                      onClick={() => setAxisDeg(deg)}
+                      className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
+                        axisDeg === deg
+                          ? "border-amber-400 bg-amber-300 text-stone-950"
+                          : "border-stone-900/12 bg-white/60 text-stone-600 hover:border-amber-500/60 dark:border-white/15 dark:bg-white/5 dark:text-stone-300"
+                      }`}
+                    >
+                      {deg}°
+                    </button>
+                  ))}
+                  <span className="ml-1 font-mono text-xs font-bold text-amber-800 dark:text-amber-300">
+                    {axisDeg}°
+                  </span>
+                </div>
+              </div>
+              <input
+                id="axis-slider"
+                type="range"
+                min={0}
+                max={180}
+                step={1}
+                value={axisDeg}
+                onChange={(e) => setAxisDeg(Number(e.target.value))}
+                className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-stone-300 accent-amber-500 dark:bg-stone-700"
+              />
+            </div>
+          )}
+        </div>
+      ) : condition.id !== "normal" ? (
         <div className="glass mt-4 rounded-2xl p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="severity-slider"
               className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400"
             >
-              {condition.diopterScale ? "Prescription strength (approx.)" : "Condition severity"}
+              Condition severity
             </label>
             <div className="flex items-center gap-1.5">
               {(
@@ -687,7 +850,7 @@ export function HumanVisionViewer({ condition }: { condition: HumanCondition }) 
             className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-stone-300 accent-amber-500 dark:bg-stone-700"
           />
         </div>
-      )}
+      ) : null}
 
       {/* Action buttons */}
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
